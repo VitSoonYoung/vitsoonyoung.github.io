@@ -1,4 +1,5 @@
-import * as THREE from 'three';
+import { ballColor, skyBodies } from './chain.js';
+import * as THREE from './vendor/three.module.min.js';
 
 export const designs = {
   satin: { edge: '#ee94bc', light: '#ffd1de', ink: '#582744', ghost: '#fff1f7', ball: '#f34250', ring: ['#ff91d3', '#8feafa', '#edbeff', '#ffda96'], style: 'smooth' },
@@ -10,7 +11,7 @@ export const designs = {
 
 const TAU = Math.PI * 2;
 const BALL_GEOMETRY = new THREE.SphereGeometry(1, 96, 64);
-const BEAD_GEOMETRY = new THREE.SphereGeometry(1, 20, 14);
+
 const soccerPanels = makeSoccerPanels();
 const ballMaps = new Map();
 
@@ -147,133 +148,223 @@ function makeFur(kind, hex) {
   return new THREE.LineSegments(geometry, material);
 }
 
+const planetSurfaces = new Map();
+const mapFiles = {Earth:'earth_daymap', Venus:'venus_atmosphere'};
+export function planetSurface(kind) {
+  if (!skyBodies.some(([name]) => name === kind)) return null;
+  if (!planetSurfaces.has(kind)) {
+    const image = new Image();
+    image.src = new URL('./textures/' + (mapFiles[kind] ?? kind.toLowerCase()) + '.jpg', import.meta.url);
+    planetSurfaces.set(kind, image);
+  }
+  return planetSurfaces.get(kind);
+}
+
+export const ringBands = {
+  Saturn:[[1.22,1.52,'#afa28e',.72],[1.53,1.91,'#eedbb2',.94],[1.97,2.22,'#c9bdab',.8]],
+  Uranus:[[1.58,1.60,'#bccbd2',.72],[1.82,1.86,'#d7e0e4',.8]],
+  Neptune:[[1.6,1.62,'#a0a6ae',.46],[1.94,1.97,'#c1bdb8',.52]],
+  Jupiter:[[1.35,1.39,'#c8b4a5',.36],[1.52,1.55,'#cebbaa',.32]]
+};
+
+// Keep the mirror atlas shared between the GPU material and canvas renderer.
+let mirrorAtlas;
+export function discoAtlas() {
+  if (mirrorAtlas) return mirrorAtlas;
+  mirrorAtlas = document.createElement('canvas');
+  mirrorAtlas.width = 512;
+  mirrorAtlas.height = 256;
+  const ctx = mirrorAtlas.getContext('2d');
+  ctx.fillStyle = '#516e91';
+  ctx.fillRect(0, 0, 512, 256);
+  const silver = ['#b7d8ef', '#e5f5ff', '#93bddc', '#ffffff', '#c8e7ff'];
+  for (let y = 0; y < 16; y++) {
+    for (let x = 0; x < 32; x++) {
+      const n = Math.sin(17*x + 37*y) * 43758.5453;
+      ctx.fillStyle = silver[Math.floor((n - Math.floor(n))*silver.length)];
+      ctx.fillRect(x*16+1,y*16+1,15,15);
+      ctx.fillStyle = '#ffffff99';
+      ctx.fillRect(x*16+1,y*16+1,15,1);
+    }
+  }
+  return mirrorAtlas;
+}
+
+const squashAmount = {rubber:.07, tennis:.055, soccer:.045, gridiron:.045, pingpong:.025};
+
+export function ballStretch(ball, centerDistance, radius) {
+  const amount = ball.bonus ? 0 : squashAmount[ball.kind] ?? 0;
+  const depth = Math.max(0, 1 - (centerDistance / radius) ** 2);
+  return 1 + amount * depth ** 2;
+}
+
 export function makeBall(kind) {
-  const design = designs[kind];
+  if (kind === 'disco') {
+    const map = new THREE.CanvasTexture(discoAtlas());
+    map.colorSpace = THREE.SRGBColorSpace;
+    const material = new THREE.MeshStandardMaterial({
+      map, emissiveMap: map, emissive: 0xcceaff, emissiveIntensity: .8, metalness: .72, roughness: .14, flatShading: true, envMapIntensity: 1.7
+    });
+    return new THREE.Mesh(new THREE.SphereGeometry(1,32,16), material);
+  }
+  const color = ballColor(kind);
   const ball = new THREE.Group();
   const sports = kind === 'tennis' || kind === 'soccer';
-  const fur = kind === 'tennis' || kind === 'fuzz';
+  const pearl = kind.startsWith('pearl');
+  let map = sports ? surfaceMap(kind) : null;
+  if (kind === 'gridiron' || kind === 'marble') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512; canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, 512, 256);
+    if (kind === 'gridiron') {
+      ctx.fillStyle = '#fff2d4';
+      for (const x of [42, 205]) ctx.fillRect(x, 0, 9, 256);
+      ctx.fillRect(90, 105, 78, 4);
+      for (let x = 94; x < 168; x += 11) ctx.fillRect(x, 98, 4, 17);
+    } else {
+      for (let i = 0; i < 5; i++) {
+        ctx.beginPath(); ctx.moveTo(-10, i*52);
+        ctx.bezierCurveTo(150, i*52+130, 220, i*52-125, 522, i*52);
+        ctx.strokeStyle = i%2 ? '#ffe7ca' : '#198b96'; ctx.lineWidth = 10; ctx.stroke();
+      }
+    }
+    map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+  }
+  const planet = planetSurface(kind);
+  if (planet) {
+    map = new THREE.Texture(planet);
+    if (planet.complete && planet.naturalWidth) map.needsUpdate = true;
+    else planet.addEventListener("load", () => { map.needsUpdate = true; }, {once:true});
+    map.colorSpace = THREE.SRGBColorSpace;
+  }
   const material = new THREE.MeshPhysicalMaterial({
-    color: sports ? '#ffffff' : design.ball,
-    map: sports ? surfaceMap(kind) : null,
-    roughness: fur ? 0.96 : kind === 'soccer' ? 0.52 : 0.37,
-    clearcoat: fur ? 0 : 0.15,
-    clearcoatRoughness: 0.43,
-    sheen: fur ? 0.8 : 0,
-    sheenColor: design.ball,
-    sheenRoughness: 0.94,
+    emissive: kind === 'Sun' ? '#ff9100' : '#000000',
+    emissiveIntensity: .48,
+    color: map ? '#ffffff' : color, map,
+    roughness: pearl || kind === 'marble' ? .18 : kind === 'tennis' ? .94 : .54,
+    clearcoat: pearl || kind === 'marble' ? .8 : .08,
+    iridescence: pearl ? .78 : 0, iridescenceIOR: 1.35,
+    sheen: pearl ? .55 : 0, sheenColor: color
   });
   ball.add(new THREE.Mesh(BALL_GEOMETRY, material));
-  if (fur) ball.add(makeFur(kind, design.ball));
+  for (const [inner, outer, color, opacity] of ringBands[kind] ?? []) {
+    const band = new THREE.Mesh(new THREE.RingGeometry(inner,outer,128),
+      new THREE.MeshBasicMaterial({color,opacity,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
+    band.rotation.x = Math.PI / 2;
+    ball.add(band);
+  }
+  if (kind === 'tennis') ball.add(makeFur(kind, color));
   return ball;
 }
 
-function bubbleMaterial(color, vertexColors = false) {
-  return new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(color).multiplyScalar(0.54), vertexColors, roughness: 0.2, metalness: 0.14,
-    transmission: 0.67, thickness: 0.24, ior: 1.38,
-    clearcoat: 0.64, clearcoatRoughness: 0.14,
-    iridescence: 0.83, iridescenceIOR: 1.34,
-    iridescenceThicknessRange: [135, 485],
-    envMapIntensity: 0.68,
-  });
+// Every style shares the same vertices so the surface can change shape in place.
+export function profile(style, angle, section) {
+  switch (style) {
+    case 'petal': return .16 + .035 * Math.cos(5 * angle) + .025 * Math.cos(3 * section - 10 * angle);
+    case 'lace': return .16 + .035 * Math.cos(18 * angle) + .03 * Math.cos(3 * section + 9 * angle);
+    case 'crown': return .155 + .03 * Math.cos(16 * angle) + .025 * Math.cos(32 * angle - 3 * section);
+    case 'beads': return .065 + .15 * Math.sqrt(.5 + .5 * Math.cos(20 * angle));
+    case 'flute': return .15 + .033 * Math.cos(32 * angle);
+    case 'braid': return .15 + .045 * Math.cos(2 * section - 12 * angle);
+    case 'scallop': return .16 + .05 * Math.cos(8 * angle);
+    default: return .147;
+  }
 }
 
-function makeTube(colors, style, phase = 0) {
-  const segments = 104;
-  const sides = 18;
+// Increase the separation between pastel channels while preserving their hue.
+export function deepenRingColor(color, strength) {
+  const exponent = 1 + 2 * strength;
+  return color.setRGB(color.r ** exponent, color.g ** exponent, color.b ** exponent);
+}
+
+export function makeRing(palettes) {
+  const segments = 160, sides = 20;
   const geometry = new THREE.BufferGeometry();
-  const positions = new Float32Array((segments + 1) * (sides + 1) * 3);
-  const shades = new Float32Array(positions.length);
+  const count = (segments + 1) * (sides + 1);
+  const positions = new THREE.Float32BufferAttribute(count * 3, 3).setUsage(THREE.DynamicDrawUsage);
+  const colors = new THREE.Float32BufferAttribute(count * 3, 3).setUsage(THREE.DynamicDrawUsage);
+  geometry.setAttribute('position', positions);
+  geometry.setAttribute('color', colors);
   const indices = [];
-  const color = new THREE.Color();
-  for (let i = 0; i <= segments; i++) {
-    const hue = ((i / segments + phase * 0.13) % 1) * colors.length;
-    const index = Math.floor(hue);
-    color.copy(colors[index]).lerp(colors[(index + 1) % colors.length], hue - index);
-    for (let j = 0; j <= sides; j++) {
-      const vertex = i * (sides + 1) + j;
-      color.toArray(shades, vertex * 3);
-      if (i < segments && j < sides) {
-        const next = vertex + sides + 1;
-        indices.push(vertex, vertex + 1, next, next, vertex + 1, next + 1);
-      }
-    }
-  }
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
-  geometry.setAttribute('color', new THREE.BufferAttribute(shades, 3));
-  geometry.setIndex(indices);
-
-  const mesh = new THREE.Mesh(geometry, bubbleMaterial('#ffffff', true));
-  mesh.frustumCulled = false;
-  const angles = Array.from({ length: segments + 1 }, (_, i) => i / segments * TAU);
-  const crossSection = Array.from({ length: sides + 1 }, (_, i) => i / sides * TAU);
-  return {
-    mesh,
-    update(opening, y, wave, phaseTime, thickness) {
-      let offset = 0;
-      for (const angle of angles) {
-        const twist = angle * 6 + phase;
-        const rib = style === 'flute' ? 0.017 * Math.cos(angle * 36) : 0;
-        const lobe = style === 'scallop' ? 0.044 * (1 + Math.cos(angle * 8)) : 0;
-        const tube = (style === 'braid' ? 0.103 : style === 'beads' ? 0.069 : 0.147 + rib + lobe) * thickness;
-        const major = opening + tube + (style === 'braid' ? 0.071 * thickness * (1 + Math.cos(twist)) : 0);
-        const height = y + wave * Math.sin(angle * 2 - phaseTime) + (style === 'braid' ? 0.071 * thickness * Math.sin(twist) : 0);
-        const x = Math.cos(angle);
-        const z = Math.sin(angle);
-        for (const section of crossSection) {
-          const radius = major + tube * Math.cos(section);
-          positions[offset++] = radius * x;
-          positions[offset++] = height + tube * Math.sin(section);
-          positions[offset++] = radius * z;
-        }
-      }
-      geometry.attributes.position.needsUpdate = true;
-      geometry.computeVertexNormals();
-      // Join the averaged normals at the duplicated loop and cross-section seams.
-      const normals = geometry.attributes.normal;
-      const from = new THREE.Vector3();
-      const to = new THREE.Vector3();
-      const join = (first, last) => {
-        from.fromBufferAttribute(normals, first);
-        to.fromBufferAttribute(normals, last);
-        from.add(to).normalize();
-        normals.setXYZ(first, from.x, from.y, from.z);
-        normals.setXYZ(last, from.x, from.y, from.z);
+  const angles = Array.from({length: segments + 1}, (_, i) => i * TAU / segments);
+  const sections = Array.from({length: sides + 1}, (_, i) => i * TAU / sides);
+  const profiles = palettes.map(design => {
+    const palette = design.ring.map(hex => new THREE.Color(hex));
+    return angles.map(angle => {
+      const hue = (angle / TAU % 1) * palette.length;
+      const base = Math.floor(hue);
+      return {
+        color: palette[base].clone().lerp(palette[(base + 1) % palette.length], hue - base),
+        radii: sections.map(section => profile(design.style, angle, section))
       };
-      for (let i = 0; i <= segments; i++) join(i * (sides + 1), i * (sides + 1) + sides);
-      for (let j = 0; j <= sides; j++) join(j, segments * (sides + 1) + j);
-      normals.needsUpdate = true;
-    },
-  };
-}
-
-export function makeRing(design) {
-  const group = new THREE.Group();
-  const colors = design.ring.map(hex => new THREE.Color(hex));
-  const tubes = design.style === 'braid'
-    ? [makeTube(colors, 'braid'), makeTube([...colors].reverse(), 'braid', Math.PI)]
-    : [makeTube(colors, design.style)];
-  group.add(...tubes.map(tube => tube.mesh));
-  const beads = [];
-  if (design.style === 'beads') {
-    const materials = design.ring.map(color => bubbleMaterial(color));
-    for (let i = 0; i < 22; i++) {
-      const bead = new THREE.Mesh(BEAD_GEOMETRY, materials[i % materials.length]);
-      group.add(bead);
-      beads.push(bead);
-    }
+    });
+  });
+  for (let i = 0; i < segments; i++) for (let j = 0; j < sides; j++) {
+    const a = i * (sides + 1) + j, b = a + sides + 1;
+    indices.push(a, a+1, b, b, a+1, b+1);
   }
-  return {
-    group,
-    update(opening, y, wave, time, thickness) {
-      for (const tube of tubes) tube.update(opening, y, wave, time, thickness);
-      const beadRadius = Math.min(0.24, (opening + 0.16) * 0.153) * thickness;
-      beads.forEach((bead, i) => {
-        const angle = i / beads.length * TAU;
-        const major = opening + beadRadius;
-        bead.scale.setScalar(beadRadius);
-        bead.position.set(Math.cos(angle) * major, y + wave * Math.sin(angle * 2 - time), Math.sin(angle) * major);
-      });
-    },
+  geometry.setIndex(indices);
+  const mesh = new THREE.Mesh(geometry, new THREE.MeshPhysicalMaterial({
+    vertexColors: true, roughness: .035, metalness: .08, transmission: .91,
+    thickness: .08, ior: 1.33, clearcoat: 1, clearcoatRoughness: .02,
+    iridescence: 1, iridescenceIOR: 1.36, iridescenceThicknessRange: [120, 650],
+    envMapIntensity: 1.6
+  }));
+  mesh.frustumCulled = false;
+  // Parametric coordinates stay attached to the tube as its shape morphs.
+  const surface = [];
+  for (const a of angles) for (const b of sections) surface.push(Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b));
+  geometry.setAttribute('tileCoord', new THREE.Float32BufferAttribute(surface, 4));
+  const warning = { value: 0 };
+  const burn = { value: 0 }, clock = { value: 0 };
+  mesh.material.onBeforeCompile = shader => {
+    shader.uniforms.warningTint = warning;
+    shader.uniforms.discoAmount = burn;
+    shader.uniforms.discoTime = clock;
+    shader.vertexShader = 'attribute vec4 tileCoord; varying vec4 vTile;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTile = tileCoord;');
+    shader.fragmentShader = 'uniform float warningTint, discoAmount, discoTime; varying vec4 vTile;\n' + shader.fragmentShader.replace(
+      '#include <color_fragment>', `#include <color_fragment>
+      {
+        vec2 uv = vec2(atan(vTile.y,vTile.x),atan(vTile.w,vTile.z)) / 6.2831853;
+        vec2 tiles = (uv + vec2(discoTime*.115,discoTime*.045)) * vec2(64.,12.);
+        vec2 cell = floor(tiles);
+        vec2 edge = abs(fract(tiles)-.5);
+        float face = 1.0-smoothstep(.39,.49,max(edge.x,edge.y));
+        float phase = cell.x*.09817477 + discoTime*.84;
+        vec3 silver = mix(vec3(.42,.64,.86), vec3(.88,.96,1.), .5+.5*cos(phase*3.+cell.y*.52));
+        float highlight = pow(max(0.,cos(phase*4.-cell.y*.524)),22.);
+        diffuseColor.rgb = mix(diffuseColor.rgb, silver*(.24+.76*face), discoAmount);
+        totalEmissiveRadiance += discoAmount*face*(silver*1.35+vec3(2.6)*highlight);
+
+      }
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.,.014,.039), warningTint);
+      totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(.28,.003,.012), warningTint);`);
   };
+  const tint = new THREE.Color();
+  return { mesh, update(opening, y, wave, time, thickness, from, to, t, strength = .65, heat = 0, seconds = 0, warningTint = 0) {
+    warning.value = warningTint;
+    burn.value = heat;
+    clock.value = seconds;
+    mesh.material.transmission = (.91 - .47 * strength) * (1 - .96 * heat) * (1 - .75 * warningTint);
+    mesh.material.iridescence = 1 - .999 * heat;
+    mesh.material.metalness = .08 + .78 * heat;
+    let k = 0;
+    angles.forEach((angle, i) => {
+      const a = profiles[from][i], b = profiles[to][i];
+      deepenRingColor(tint.copy(a.color).lerp(b.color, t), strength);
+      const height = y + wave * Math.sin(angle * 2 - time);
+      const x = Math.cos(angle), z = Math.sin(angle);
+      sections.forEach((section, j) => {
+        const tube = thickness * THREE.MathUtils.lerp(a.radii[j], b.radii[j], t);
+        const radius = opening + tube * (1 + Math.cos(section));
+        positions.setXYZ(k, radius * x, height + tube * Math.sin(section), radius * z);
+        colors.setXYZ(k++, tint.r, tint.g, tint.b);
+      });
+    });
+    positions.needsUpdate = colors.needsUpdate = true;
+    geometry.computeVertexNormals();
+  }};
 }
