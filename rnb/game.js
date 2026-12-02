@@ -49,6 +49,17 @@ let elasticity = el('elastic').valueAsNumber / 100;
 let ringColorStrength = el('tintStrength').valueAsNumber / 100;
 let thickness = el('thick').valueAsNumber / 100;
 let practice = false;
+let previousRecord = best;
+let scoreFrom = 0, scoreTarget = 0, scoreStart = 0;
+function displayedScore(now) {
+  const t = Math.min(1, Math.max(0, (now - scoreStart) / 650));
+  return scoreTarget - (scoreTarget - scoreFrom) * (1 - t) ** 3;
+}
+function paintScores(now) {
+  const value = reducedMotion.matches ? scoreTarget : displayedScore(now);
+  showDiameter('score', value);
+  showDiameter('best', practice ? best : Math.max(previousRecord, value));
+}
 let pointer;
 const collectionKey = 'ring-and-balls-v2-collection';
 let collection = { level:0, selected:0, fresh:[] };
@@ -120,6 +131,7 @@ if (flat) {
   requestAnimationFrame(frame);
 }
 if (renderer) setup();
+paintScores(performance.now());
 
 function setup() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
@@ -162,8 +174,8 @@ function showDiameter(id, cm) {
   const meters = cm > 100;
   const value = Math.round(cm >= 100000 ? cm / 100000 : meters ? cm / 100 : cm).toLocaleString('en-US');
   const unit = cm >= 100000 ? 'km' : meters ? 'm' : 'cm';
-  el(id).textContent = value;
-  el(id + 'Unit').textContent = unit;
+  if (el(id).textContent !== value) el(id).textContent = value;
+  if (el(id + 'Unit').textContent !== unit) el(id + 'Unit').textContent = unit;
   return value + ' ' + unit;
 }
 const starField = el('space');
@@ -182,8 +194,12 @@ populateStars();
 function updateHud() {
   arena.style.setProperty('--space-depth',THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
   el('body-name').textContent = '';
-  showDiameter('score', run.score);
-  showDiameter('best', best);
+  if (scoreTarget !== run.score) {
+    const now = performance.now();
+    scoreFrom = displayedScore(now);
+    scoreStart = now;
+    scoreTarget = run.score;
+  }
   el('units').textContent = number(Math.abs(run.lastImpulse)) + (run.lastImpulse > 0 ? ' ↓' : run.lastImpulse < 0 ? ' ↑' : '');
 }
 function updatePicker() {
@@ -559,6 +575,10 @@ function frame(now) {
       }
     }
   }
+  if (scoreFrom !== scoreTarget) {
+    paintScores(now);
+    if (now >= scoreStart + 650) scoreFrom = scoreTarget;
+  }
   el('elapsed').textContent = elapsedText(run.elapsed);
   const progress = run.phase === 'won' ? 1 : run.index > Math.round(.95 * finishIndex) ? run.index / finishIndex : .95 * railPosition(run.score);
   el('rail').style.setProperty('--progress', progress*100+'%');
@@ -656,6 +676,9 @@ function reset(index = 0, chain = null) {
   run.index = index;
   run.started = index > 0;
   run.score = index ? Math.max(...Array.from({length:index}, (_, i) => run.ball(i).diameter)) : 0;
+  previousRecord = best;
+  scoreFrom = scoreTarget = run.score;
+  paintScores(performance.now());
   run.ringRadius = restOpening(index, run.ringDiameter) * chainScale(run.ball(index));
   zoom = Math.min(1, index / 35);
   viewRadius = chainScale(run.ball(index));

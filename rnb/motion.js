@@ -120,7 +120,9 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
     const loadWeight = depth * depth * (3 - 2 * depth);
     const progress = run.index / finishIndex;
     const finale = Math.max(0, (run.index - (finishIndex - 5)) / 5);
-    const normalEntryTime = .12 + 5 * progress ** 2;
+    // Add sustained resistance around midcourse and taper it toward the finale.
+    const midcourseLoad = 2.2 * Math.sin(Math.PI * progress) ** 2 * progress;
+    const normalEntryTime = .12 + 5 * progress ** 2 + midcourseLoad;
     // Establish oversized resistance early, then let the existing size curve take over.
     const earlyLoad = Math.max(0, 1 - progress / .65) ** 2;
     const entryTime = isOversized(ball) ? normalEntryTime * 2.5 + 2.8 * earlyLoad : normalEntryTime;
