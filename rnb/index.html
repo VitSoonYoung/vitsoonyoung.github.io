@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#efa0c5">
+    <meta name="description" content="A swipe-controlled game about squeezing bigger balls through a soft, iridescent ring.">
+    <title>Ring &amp; Balls</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="importmap">
+      {"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+    </script>
+  </head>
+  <body>
+    <main id="game" aria-label="Ring &amp; Balls">
+      <div id="backdrop" aria-hidden="true"></div>
+      <div id="viewport" aria-hidden="true"></div>
+      <header class="hud">
+        <p class="best"><span>Best</span><strong id="best">0 cm</strong></p>
+        <div class="hud-actions" data-control>
+          <button id="restart" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/></svg>
+            <span>Restart</span>
+          </button>
+          <details id="debug">
+            <summary>Debug</summary>
+            <div class="debug-panel">
+              <label for="ring-thickness">Ring thickness <output id="ring-thickness-value" for="ring-thickness">240%</output></label>
+              <input id="ring-thickness" type="range" min="50" max="300" step="5" value="240">
+              <label for="initial-diameter">Starting ball diameter <output id="initial-diameter-value" for="initial-diameter">1 cm</output></label>
+              <input id="initial-diameter" type="range" min="0.1" max="30" step="0.1" value="1" aria-describedby="diameter-help">
+              <p id="diameter-help">Drag to preview the starting diameter and restart the run.</p>
+            </div>
+          </details>
+        </div>
+      </header>
+      <div id="score" class="score" role="img" aria-label="Current score 0 cm"><span id="current" aria-hidden="true">0</span><span class="unit" aria-hidden="true">cm</span></div>
+      <footer class="footer">
+        <p id="hint" class="hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <span id="instruction">Swipe down</span>
+        </p>
+        <p id="footer-score" class="footer-score">0 cm</p>
+      </footer>
+      <p id="announcement" class="sr-only" role="status"></p>
+      <noscript>Enable JavaScript to play Ring &amp; Balls.</noscript>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
