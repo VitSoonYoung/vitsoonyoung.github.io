@@ -126,7 +126,8 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
     // Establish oversized resistance early, then let the existing size curve take over.
     const earlyLoad = Math.max(0, 1 - progress / .65) ** 2;
     const entryTime = isOversized(ball) ? normalEntryTime * 2.5 + 2.8 * earlyLoad : normalEntryTime;
-    const seconds = (entryTime + (145 - entryTime) * finale ** 2) * Math.sqrt((run.difficulty ?? 17.1) / 17.1);
+    const lateOversizeLoad = progress >= .5 && isOversized(ball) && ball.kind !== 'Uranus' ? 1.5 : 1;
+    const seconds = lateOversizeLoad * (entryTime + (145 - entryTime) * finale ** 2) * Math.sqrt((run.difficulty ?? 17.1) / 17.1);
     const driveSpeed = Math.max(0, run.drive) / (referenceRate * .32);
     const loadedSpeed = driveSpeed / (seconds * (.28 + 1.65 * depth ** 2));
     const engagement = loadWeight * Math.min(1, seconds / .8);
