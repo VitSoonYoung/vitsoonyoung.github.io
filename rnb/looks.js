@@ -280,6 +280,12 @@ export function deepenRingColor(color, strength) {
   return color.setRGB(color.r ** exponent, color.g ** exponent, color.b ** exponent);
 }
 
+export function ringHeightScale(opening, rest, progress) {
+  const relaxed = 1 - .16 * THREE.MathUtils.smoothstep(progress, 0, 1);
+  const extension = THREE.MathUtils.smoothstep(opening / rest, 1, 2.6);
+  return relaxed - .20 * extension;
+}
+
 export function makeRing(palettes) {
   const segments = 160, sides = 20;
   const geometry = new THREE.BufferGeometry();
@@ -344,7 +350,7 @@ export function makeRing(palettes) {
       totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(.28,.003,.012), warningTint);`);
   };
   const tint = new THREE.Color();
-  return { mesh, update(opening, y, wave, time, thickness, from, to, t, strength = .65, heat = 0, seconds = 0, warningTint = 0) {
+  return { mesh, update(opening, y, wave, time, thickness, from, to, t, strength = .65, heat = 0, seconds = 0, warningTint = 0, heightScale = 1) {
     warning.value = warningTint;
     burn.value = heat;
     clock.value = seconds;
@@ -360,7 +366,7 @@ export function makeRing(palettes) {
       sections.forEach((section, j) => {
         const tube = thickness * THREE.MathUtils.lerp(a.radii[j], b.radii[j], t);
         const radius = opening + tube * (1 + Math.cos(section));
-        positions.setXYZ(k, radius * x, height + tube * Math.sin(section), radius * z);
+        positions.setXYZ(k, radius * x, height + tube * heightScale * Math.sin(section), radius * z);
         colors.setXYZ(k++, tint.r, tint.g, tint.b);
       });
     });

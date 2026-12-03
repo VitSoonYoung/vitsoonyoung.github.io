@@ -3,7 +3,7 @@ import { milestones, ringNames, railPosition, unlockLevel, elapsedText } from '.
 import { chainScale, isOversized, ballColor, skyBodies, finishIndex } from './chain.js';
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { designs, ballStretch, discoAtlas, makeBall, makeRing, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
+import { designs, ballStretch, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
 import { discoDurationMs, createRun, input, advance, restOpening, contactOpening, intensityLimit, swipe, spacing } from './motion.js';
 
 const el = id => document.getElementById(id);
@@ -96,6 +96,7 @@ preview.onchange = () => {
 let previousTime;
 let viewRadius = 1;
 let displayedOpening = null;
+let tubeHeightScale = 1;
 let breath = 0, breathSpeed = 0;
 const replayDialog = el('replay-dialog');
 let replayOpenedAt = 0, closingReplay = false;
@@ -321,6 +322,9 @@ function draw(dt) {
     displayedOpening ?? targetOpening, targetOpening, 32, dt
   ));
   opening = displayedOpening * halfHeight;
+  const relaxedOpening = restOpening(origin, run.ringDiameter) * viewRadius;
+  const targetHeight = ringHeightScale(opening, relaxedOpening, cursor / finishIndex);
+  tubeHeightScale = THREE.MathUtils.damp(tubeHeightScale, targetHeight, 12, dt);
   updatePicker();
   if (!el('picker').hidden) {
     const px = arena.clientHeight / (2 * halfHeight);
@@ -354,6 +358,10 @@ function draw(dt) {
     const paintRing = (from, to) => {
       if (lost) return;
       const color = new THREE.Color();
+      const cy = h / 2 + (cameraCenter - run.dip) * scale;
+      ctx.save();
+      ctx.translate(0, cy);
+      ctx.scale(1, tubeHeightScale);
       for (let i = 0; i < 128; i++) {
         const angle = from + (to - from) * i / 128;
         const next = angle + (to - from) / 128;
@@ -361,14 +369,14 @@ function draw(dt) {
         const b = profile(palettes[theme].style, angle, 0);
         const tube = THREE.MathUtils.lerp(a, b, blend) * tubeScale * scale * .8;
         const radius = opening * scale + tube;
-        const cx = w / 2, cy = h / 2 + (cameraCenter - run.dip) * scale;
+        const cx = w / 2;
         color.copy(flatColors[previousTheme][Math.floor(i / 32) % flatColors[previousTheme].length]);
         const target = flatColors[theme][Math.floor(i / 32) % flatColors[theme].length];
         deepenRingColor(color.lerp(target, blend), ringColorStrength);
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(cx + radius * Math.cos(angle), cy + radius * .1 * Math.sin(angle) - scale * wave * Math.sin(2 * angle - run.wavePhase));
-        ctx.lineTo(cx + radius * Math.cos(next), cy + radius * .1 * Math.sin(next) - scale * wave * Math.sin(2 * next - run.wavePhase));
+        ctx.moveTo(cx + radius * Math.cos(angle), (radius * .1 * Math.sin(angle) - scale * wave * Math.sin(2 * angle - run.wavePhase)) / tubeHeightScale);
+        ctx.lineTo(cx + radius * Math.cos(next), (radius * .1 * Math.sin(next) - scale * wave * Math.sin(2 * next - run.wavePhase)) / tubeHeightScale);
         ctx.lineWidth = Math.max(1, tube * 2);
         if (heat) color.lerp(flatSilver.setHSL(.575, .42, .82 + .15 * Math.cos(Math.floor(angle * 12) - seconds * 3)), heat);
         color.lerp(warningColor, warningTint);
@@ -378,6 +386,7 @@ function draw(dt) {
         ctx.strokeStyle = 'rgba(255,255,255,.66)';
         ctx.stroke();
       }
+      ctx.restore();
     };
     paintRing(Math.PI, 2 * Math.PI);
     for (const [index, {x: offsetX, y, radius, width, height}] of wanted) {
@@ -463,7 +472,7 @@ function draw(dt) {
     mesh.position.set(x, y, 0);
   }
   ring.mesh.visible = !lost;
-  ring.update(opening, run.dip, wave, run.wavePhase, tubeScale * .8, previousTheme, theme, blend, ringColorStrength, heat, seconds, warningTint);
+  ring.update(opening, run.dip, wave, run.wavePhase, tubeScale * .8, previousTheme, theme, blend, ringColorStrength, heat, seconds, warningTint, tubeHeightScale);
   renderer.render(scene, camera);
 }
 function burstRing() {
