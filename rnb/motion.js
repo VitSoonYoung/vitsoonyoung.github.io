@@ -1,4 +1,5 @@
 import { makeChain, chainScale, isOversized, finishIndex } from './chain.js';
+import { defaultSlope } from './settings.js';
 // Positions and velocities use the active ball's radius as their unit.
 export const growth = 1.1;
 export const spacing = (a, b) => a + b + 0.1 * Math.min(a, b);
@@ -11,7 +12,7 @@ const difficultyCurves = {
   'ease-in-out': progress => progress ** 2 * (3 - 2 * progress),
 };
 export const defaultDifficultyCurve = 'ease-out';
-export const baseEntryTime = (progress, slope = 5, curve = defaultDifficultyCurve) =>
+export const baseEntryTime = (progress, slope = defaultSlope, curve = defaultDifficultyCurve) =>
   .12 + slope * difficultyCurves[curve](progress);
 export const difficultyScale = (difficulty = 17.1) => (difficulty / 17.1) ** .9;
 export const referenceRate = 2.5;
@@ -19,11 +20,14 @@ const smoothRamp = (value, start, end) => {
   const t = Math.min(1, Math.max(0, (value - start) / (end - start)));
   return t * t * (3 - 2 * t);
 };
-const resistanceTime = index => {
+const resistanceTime = (index, slope = defaultSlope) => {
   const progress = index / finishIndex;
   const midgame = smoothRamp(progress, .20, .36) * (1 - smoothRamp(progress, .78, .98));
   const finale = Math.max(0, (index - (finishIndex - 5)) / 5);
-  return (10 + 140 * progress) / (1 + 1.05 * midgame) + 190 * finale;
+  // Steeper slopes hold the ring open longer, so allow more time to push through.
+  const extraSlope = Math.max(0, slope / 10 - 1);
+  const allowance = 1 + extraSlope * smoothRamp(progress, .015, .22) * (1 - smoothRamp(progress, .80, 1));
+  return (10 + 140 * progress) * allowance / (1 + 1.05 * midgame) + 190 * finale;
 };
 export function createRun(start = 1, ringDiameter = .50) {
   const ball = makeChain(start);
@@ -106,7 +110,7 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
     ? run.ball(run.index - 1).width * Math.sqrt(Math.max(0, previousRadius ** 2 - previousHeight ** 2)) : 0;
   const stretchedOpening = Math.max(rest, activeSection, trailingSection);
   run.intensity = 1 - rest / stretchedOpening;
-  const fillRate = run.intensity * resistanceFill / resistanceTime(run.index);
+  const fillRate = run.intensity * resistanceFill / resistanceTime(run.index, run.slope);
   run.resistance = Math.min(1, Math.max(0, run.resistance + frameDt * (run.intensity > 0 ? fillRate : -6)));
   const shakeTarget = run.intensity * (.12 + .88 * run.resistance);
   run.shake += (shakeTarget - run.shake) * (1 - Math.exp(-6 * frameDt));

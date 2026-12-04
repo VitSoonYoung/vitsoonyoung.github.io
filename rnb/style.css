@@ -23,7 +23,7 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 .settings{max-height:65dvh;overflow:auto}
 .settings .timer-option{display:flex;align-items:center;gap:8px;margin:14px 0}
 .settings .timer-option input{width:auto}
-#copy{margin:0}
+#copy,#load-preset{margin:0 0 6px}
 #params{width:100%;height:7em;user-select:text;margin-top:8px}
 #copy-status{display:block;margin-top:5px}
 .current{left:var(--pad);top:max(var(--pad),env(safe-area-inset-top));color:#fffafa;filter:blur(.45px);text-shadow:0 1px 4px #7e325360}
@@ -186,44 +186,12 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 #sky,.sky-swatch{background:radial-gradient(ellipse at 52% 42%,var(--sky-light),var(--sky-edge) 96%)}
 #sky{position:absolute;inset:0;pointer-events:none;transition:--sky-light 1s,--sky-edge 1s}
 #clouds{position:absolute;inset:0;overflow:hidden;opacity:var(--cloud-opacity,0);pointer-events:none}
-/* The game and picker use the same cloud patterns at different scales. */
-.cloud-field>i{position:absolute;inset:-12% auto -12% 0;width:var(--cloud-width,40%);filter:blur(var(--cloud-blur,12px));
-  background-image:var(--cloud-pattern);background-size:100% var(--cloud-repeat,420px);background-repeat:repeat-y;
-  background-position:0 var(--cloud-offset,0px);mask-image:linear-gradient(90deg,#000 15%,transparent 98%);
-  transform:rotate(var(--cloud-slant,0deg));transform-origin:left center;pointer-events:none}
-.cloud-field>i+i{left:auto;right:0;scale:-1 1;transform-origin:center;
-  background-position:0 calc(var(--cloud-repeat,420px) * .35 + var(--cloud-offset,0px) * .64)}
-.cloud-field[data-sky=rose]{--cloud-pattern:
-  radial-gradient(ellipse 57% 16% at 20% 20%,#fff9,transparent),
-  radial-gradient(ellipse 38% 17% at 41% 16%,#fff8,transparent),
-  radial-gradient(ellipse 60% 15% at 18% 67%,#fff9,transparent),
-  radial-gradient(ellipse 43% 19% at 42% 61%,#fff8,transparent)}
-.cloud-field[data-sky=peach]{--cloud-width:47%;--cloud-pattern:
-  radial-gradient(ellipse 88% 10% at 16% 29%,#fff9,transparent),
-  radial-gradient(ellipse 64% 5% at 44% 33%,#fff8,transparent),
-  radial-gradient(ellipse 96% 13% at 11% 81%,#fff9,transparent),
-  radial-gradient(ellipse 64% 5% at 43% 87%,#fff8,transparent)}
-.cloud-field[data-sky=mint]{--cloud-width:46%;--cloud-pattern:
-  radial-gradient(ellipse 60% 31% at 8% 22%,#edfff8a8,transparent),
-  radial-gradient(ellipse 72% 28% at 12% 70%,#edfff897,transparent),
-  radial-gradient(ellipse 49% 15% at 37% 59%,#edfff85e,transparent)}
-.cloud-field[data-sky=blue]{--cloud-width:49%;--cloud-slant:-10deg;--cloud-pattern:
-  radial-gradient(ellipse 60% 5% at 34% 23%,#f4fbffc7,transparent),
-  radial-gradient(ellipse 53% 3% at 48% 28%,#f4fbff9e,transparent),
-  radial-gradient(ellipse 62% 5% at 24% 70%,#f4fbffc7,transparent),
-  radial-gradient(ellipse 55% 3% at 45% 75%,#f4fbff9e,transparent)}
-.cloud-field[data-sky=lilac]{--cloud-pattern:
-  radial-gradient(ellipse 35% 9% at 16% 15%,#fbf4ffc4,transparent),
-  radial-gradient(ellipse 32% 7% at 38% 24%,#fbf4ffac,transparent),
-  radial-gradient(ellipse 39% 9% at 20% 35%,#fbf4ff98,transparent),
-  radial-gradient(ellipse 38% 9% at 25% 64%,#fbf4ffc4,transparent),
-  radial-gradient(ellipse 34% 7% at 43% 73%,#fbf4ffac,transparent),
-  radial-gradient(ellipse 41% 9% at 17% 83%,#fbf4ff98,transparent)}
-.cloud-field[data-sky=twilight]{--cloud-width:47%;--cloud-slant:8deg;--cloud-pattern:
-  radial-gradient(ellipse 81% 7% at 20% 24%,#e7eaffd4,transparent),
-  radial-gradient(ellipse 70% 14% at 25% 19%,#a9b6f28c,transparent),
-  radial-gradient(ellipse 90% 7% at 25% 68%,#e7eaffd4,transparent),
-  radial-gradient(ellipse 79% 16% at 18% 62%,#a9b6f28c,transparent)}
+/* Duplicate each strip to keep its clouds continuous as the parallax wraps. */
+.cloud-track{position:absolute;inset:0;transform:translateY(var(--offset,0%));will-change:transform}
+.cloud-track.cloud-previous{transform:translateY(calc(var(--offset,0%) - 100%))}
+.cloud-track img{position:absolute;height:auto;pointer-events:none}
+.cloud-far{--offset:var(--far-offset,0%);opacity:.57;filter:blur(2.8px)}
+.cloud-near{--offset:var(--near-offset,0%);opacity:.78;filter:blur(1.4px)}
 #choose-sky{position:fixed;z-index:5;left:clamp(18px,3.3vw,56px);bottom:calc(16px + env(safe-area-inset-bottom));margin:0;padding:8px 14px;background:#38273b99;cursor:pointer}
 #sky-dialog{width:min(540px,calc(100% - 32px));box-sizing:border-box;border:0;border-radius:24px;padding:22px;color:#392337;background:#fff9f6;text-align:center;box-shadow:0 20px 50px #37264455}
 #sky-dialog::backdrop{background:#31283b70;backdrop-filter:blur(6px)}
@@ -233,5 +201,5 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 #sky-options button[aria-pressed=true]{border-color:#934473;background:#f5ddeb}
 .sky-swatch{display:block;position:relative;overflow:hidden;border-radius:8px;height:clamp(44px,14vw,80px);margin-bottom:5px}
 #sky-options small{display:block;margin-top:3px;font-size:12px;color:#654d60}
-.sky-swatch.cloud-field{--cloud-repeat:70px;--cloud-blur:1.5px}
+.sky-swatch img{width:94%;height:100%;object-fit:contain}
 @media(prefers-reduced-motion:reduce){#sky{transition:none}}

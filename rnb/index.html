@@ -7,7 +7,7 @@
 <label>Resistance fill rate <output id="resistanceFillVal">3×</output><input id="resistanceFill" type="range" min=".25" max="10" step=".05" value="3"></label>
 <label>Preview ring <select id="preview-ring"></select></label><label>Jump to progress <select id="progress-jump"><option disabled selected>Choose a checkpoint</option></select></label><label>Ring opening diameter <output id="boreVal">50%</output><input id="bore" type="range" min="50" max="110" step="1" value="50"></label><label>Elasticity sensitivity <output id="elasticVal">75%</output><input id="elastic" type="range" min="0" max="100" step="1" value="75"></label><label>Ring color intensity <output id="tintStrengthVal">65%</output><input id="tintStrength" type="range" min="0" max="100" step="1" value="65"></label><label>Ring thickness <output id="thickVal">240%</output><input id="thick" type="range" min="50" max="300" step="5" value="240"></label>
 <label>Slippery <output id="slipVal">100%</output><input id="slip" type="range" min="0" max="100" value="100"></label>
-<label>Base difficulty slope <output id="slopeVal">5</output><input id="slope" type="range" min="0" max="10" step=".1" value="5"></label>
+<label>Base difficulty slope <output id="slopeVal">40</output><input id="slope" type="range" min="0" max="100" step=".1" value="40"></label>
 <figure style="margin:0"><figcaption>Base resistance · start to finish</figcaption>
 <svg id="curve-graph" role="img" viewBox="0 0 220 70" style="display:block;width:100%;height:70px" fill="none">
 <path d="M8 5V63H212" stroke="#a397a1"/><path id="curve-line" stroke="#a33573" stroke-width="3"/><circle id="curve-point" r="4" fill="#6b284d"/></svg></figure>
@@ -22,10 +22,11 @@
 <div class="power"><span class="label">Last impulse</span><b id="units">0</b></div>
 <button id="win-now" type="button">Win immediately</button><button id="clear-data" type="button">Clear game data</button><span id="clear-data-status" role="status"></span><button id="clear-rings" type="button">Clear unlocked rings</button><label>Test swipes per second <output id="cadenceVal">2.5/s</output><input id="cadence" type="range" min="1" max="6" step=".25" value="2.5"></label>
 <small>Hold ↓ with Debug open to test this cadence.</small><p id="forecast"></p>
+<button id="load-preset" type="button">Load saved preset</button>
 <button id="copy" type="button">Copy parameters</button><textarea id="params" aria-label="Select and copy game parameters" readonly hidden></textarea><small id="copy-status" role="status"></small></div></details>
 <main id="arena" aria-label="Ring and Balls play area">
 <div id="sky" aria-hidden="true"></div><div class="grid"></div><div id="space" aria-hidden="true"></div>
-<div id="clouds" class="cloud-field" aria-hidden="true"><i></i><i></i></div><div id="disco-lights" aria-hidden="true"></div>
+<div id="clouds" class="cloud-field" aria-hidden="true"></div><div id="disco-lights" aria-hidden="true"></div>
 <div class="current hud"><strong><span id="score">0</span><small id="scoreUnit">cm</small></strong><time id="elapsed">00:00</time><span class="label" id="body-name"></span></div><div id="view"></div>
 <h1 id="end-title" class="hud">Ring and Balls</h1>
 <div class="best hud"><span class="label">BEST</span><strong><span id="best">0</span> <small id="bestUnit">cm</small></strong></div>

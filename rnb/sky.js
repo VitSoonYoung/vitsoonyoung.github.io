@@ -8,6 +8,38 @@ export const skyStyles = [
   { id:'twilight', name:'Twilight', clouds:'Silver ribbons', shift:330, light:76, edge:51 },
 ];
 
+export const cloudSprite = id => new URL('./clouds/' + id + '.webp', import.meta.url).href;
+
+export function populateClouds(layer, style, seed) {
+  const random = () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+  const tiles = [];
+  for (const depth of ['far', 'near']) {
+    const track = document.createElement('div');
+    track.className = 'cloud-track cloud-' + depth;
+    for (const side of ['left', 'right']) {
+      for (let row = 0; row < 2; row++) {
+        const puff = document.createElement('img');
+        const variant = random() < .68 ? style : skyStyles[Math.floor(random() * skyStyles.length)];
+        puff.src = cloudSprite(variant.id);
+        puff.alt = '';
+        puff.decoding = 'async';
+        puff.style[side] = (-12 + random() * 16) + '%';
+        puff.style.top = (row * 50 + 10 + random() * 30) + '%';
+        puff.style.width = ((depth === 'near' ? 28 : 17) + random() * 17) + '%';
+        puff.style.transform = `translateY(-50%) rotate(${random() * 19 - 9.5}deg) scaleX(${side === 'left' ? 1 : -1})`;
+        track.append(puff);
+      }
+    }
+    const previous = track.cloneNode(true);
+    previous.classList.add('cloud-previous');
+    tiles.push(previous, track);
+  }
+  layer.replaceChildren(...tiles);
+}
+
 export function paintSky(layer, style, milestone) {
   const hue = (milestoneHues[milestone] + style.shift) % 360;
   layer.style.setProperty('--sky-light', `hsl(${hue + 9} 83% ${style.light}%)`);

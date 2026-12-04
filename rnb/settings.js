@@ -1,0 +1,38 @@
+export const defaultSlope = 40;
+
+// Map the Debug controls to the keys used in copied parameters.
+export const parameterNames = {
+  resistanceFill: 'resistanceFillMultiplier',
+  elastic: 'ringElasticityPercent',
+  tintStrength: 'ringColorIntensityPercent',
+  bore: 'ringOpeningDiameterPercent',
+  thick: 'ringThicknessPercent',
+  slope: 'difficultySlope',
+  difficulty: 'difficulty',
+  slip: 'slipperyPercent',
+  force: 'forceScale',
+  growth: 'nextBallSizeIncreasePercent',
+  zoom: 'cameraZoomPercent',
+  arc: 'arcPercent',
+  size: 'startingDiameterCm',
+  cadence: 'testSwipesPerSecond',
+};
+
+export const savedPreset = {
+  game: 'Ring & Balls v2',
+  resistanceFillMultiplier: 1.7,
+  ringElasticityPercent: 69,
+  ringColorIntensityPercent: 42,
+  ringOpeningDiameterPercent: 50,
+  ringThicknessPercent: 85,
+  difficultySlope: 10,
+  difficulty: 30,
+  difficultyCurve: 'ease-out',
+  slipperyPercent: 100,
+  forceScale: 2,
+  nextBallSizeIncreasePercent: 16,
+  cameraZoomPercent: -1,
+  arcPercent: 64,
+  startingDiameterCm: 1,
+  testSwipesPerSecond: 2.5,
+};

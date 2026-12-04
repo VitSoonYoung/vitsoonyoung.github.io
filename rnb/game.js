@@ -5,7 +5,8 @@ import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { designs, ballStretch, ballPortrait, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
 import { baseEntryTime, defaultDifficultyCurve, difficultyScale, discoDurationMs, createRun, input, advance, restOpening, contactOpening, swipe, spacing } from './motion.js';
-import { paintSky, skyStyles } from './sky.js';
+import { cloudSprite, paintSky, populateClouds, skyStyles } from './sky.js';
+import { defaultSlope, parameterNames, savedPreset } from './settings.js';
 
 const el = id => document.getElementById(id);
 const arena = el('arena');
@@ -34,6 +35,7 @@ let best = 0;
 try { best = Math.max(0, Number(localStorage.getItem(key)) || 0); } catch {}
 const settingsKey = 'ring-and-balls-v2-settings';
 const sliders = { slope:"", resistanceFill:'×', cadence: '/s', growth: '%', elastic: '%', tintStrength: '%', bore: '%', thick: '%', slip: '%', force: '×', size: ' cm', arc: '%', difficulty: '×', zoom: '%' };
+el('slope').defaultValue = defaultSlope;
 let saved;
 try { saved = JSON.parse(localStorage.getItem(settingsKey)); } catch {}
 if (Number.isFinite(saved?.intensitySpeed) && !Number.isFinite(saved.resistanceFill)) {
@@ -52,15 +54,20 @@ const skyKey = 'ring-and-balls-sky-style';
 const skyDialog = el('sky-dialog');
 let skyStyle = skyStyles[0];
 let paintedMilestone = -1;
+let cloudLayoutSeed = Math.floor(Math.random() * 2 ** 32);
+const clouds = el('clouds');
+let currentCloudStyle;
 try { skyStyle = skyStyles.find(style => style.id === localStorage.getItem(skyKey)) ?? skyStyle; } catch {}
 const skyButtons = skyStyles.map(style => {
   const button = document.createElement('button');
   button.type = 'button';
   const swatch = document.createElement('span');
-  swatch.className = 'sky-swatch cloud-field';
-  swatch.dataset.sky = style.id;
+  swatch.className = 'sky-swatch';
   swatch.setAttribute('aria-hidden', 'true');
-  swatch.append(document.createElement('i'), document.createElement('i'));
+  const sprite = document.createElement('img');
+  sprite.alt = '';
+  sprite.src = cloudSprite(style.id);
+  swatch.append(sprite);
   const cloudName = document.createElement('small');
   cloudName.textContent = style.clouds;
   button.append(swatch, style.name, cloudName);
@@ -258,10 +265,13 @@ function updateHud() {
   el('units').textContent = number(Math.abs(run.lastImpulse)) + (run.lastImpulse > 0 ? ' ↓' : run.lastImpulse < 0 ? ' ↑' : '');
 }
 function updateSky() {
+  if (currentCloudStyle !== skyStyle) {
+    populateClouds(clouds, skyStyle, cloudLayoutSeed);
+    currentCloudStyle = skyStyle;
+  }
   const milestone = unlockLevel(run.score);
   if (milestone !== paintedMilestone) {
     paintSky(el('sky'), skyStyle, milestone);
-    el('clouds').dataset.sky = skyStyle.id;
     paintedMilestone = milestone;
   }
   arena.style.setProperty('--space-depth', THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
@@ -303,7 +313,8 @@ function refreshForecast() {
   if (!el('debug').open) return;
   const progress = run.index / finishIndex;
   const entryTime = fraction => baseEntryTime(fraction, run.slope, run.difficultyCurve) * difficultyScale(run.difficulty);
-  const graphY = fraction => 63 - 56 * entryTime(fraction) / (10.12 * difficultyScale(Number(el('difficulty').max)));
+  const graphMax = baseEntryTime(1, Number(el('slope').max)) * difficultyScale(Number(el('difficulty').max));
+  const graphY = fraction => 63 - 56 * entryTime(fraction) / graphMax;
   const points = Array.from({ length: 33 }, (_, i) => (8 + 204 * i / 32) + ' ' + graphY(i / 32));
   el('curve-line').setAttribute('d', 'M' + points.join(' L'));
   el('curve-point').setAttribute('cx', 8 + 204 * progress);
@@ -329,10 +340,11 @@ function draw(dt) {
   const progressThroughCourse = ascent / finishIndex;
   const cloudOpacity = THREE.MathUtils.smoothstep(progressThroughCourse, .50, .57) *
     (1 - THREE.MathUtils.smoothstep(progressThroughCourse, .62, .80));
-  const clouds = el('clouds');
   clouds.style.setProperty('--cloud-opacity', cloudOpacity);
   if (cloudOpacity && !reducedMotion.matches) {
-    clouds.style.setProperty('--cloud-offset', (ascent - finishIndex / 2) * 32 + 'px');
+    const travel = (ascent - finishIndex / 2) * 32 / Math.max(1, arena.clientHeight);
+    clouds.style.setProperty('--far-offset', (travel * .55 % 1) * 100 + '%');
+    clouds.style.setProperty('--near-offset', (travel % 1) * 100 + '%');
   }
   const progress = Math.min(1, (performance.now() - morphStart) / 1000);
   const blend = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
@@ -850,6 +862,8 @@ function reset(index = 0, chain = null) {
   victoryBursts = 0;
 
   displayedOpening = null;
+  cloudLayoutSeed = Math.floor(Math.random() * 2 ** 32);
+  currentCloudStyle = undefined;
   practice = index > 0;
   run = newRun();
   if (index) {
@@ -963,19 +977,34 @@ el('growth').oninput = () => {
 };
 el('arc').oninput = () => { el('arcVal').value = el('arc').value + '%'; };
 el('cadence').oninput = () => { el('cadenceVal').value = el('cadence').value + '/s'; };
-el('debug').addEventListener('input', () => {
+function saveDebugSettings() {
   const values = Object.fromEntries(Object.keys(sliders).map(id => [id, el(id).valueAsNumber]));
   values.difficultyCurve = difficultyCurve.value;
   refreshForecast();
   try { localStorage.setItem(settingsKey, JSON.stringify(values)); } catch {}
   el('params').hidden = true;
   el('copy-status').textContent = '';
-});
+}
+el('debug').addEventListener('input', saveDebugSettings);
+el('load-preset').onclick = () => {
+  const resizeBall = el('size').valueAsNumber !== savedPreset.startingDiameterCm;
+  for (const [id, parameter] of Object.entries(parameterNames)) {
+    el(id).value = savedPreset[parameter];
+  }
+  difficultyCurve.value = savedPreset.difficultyCurve;
+  difficultyCurve.oninput();
+  for (const id of Object.keys(parameterNames)) {
+    if (id !== 'size') el(id).oninput();
+  }
+  if (resizeBall) el('size').oninput();
+  saveDebugSettings();
+  el('copy-status').textContent = 'Saved preset loaded.';
+};
 el('copy').onclick = async () => {
   const params = JSON.stringify({
-    game: 'Ring & Balls v2', resistanceFillMultiplier: el('resistanceFill').valueAsNumber, ringElasticityPercent: el('elastic').valueAsNumber, ringColorIntensityPercent: el('tintStrength').valueAsNumber, ringOpeningDiameterPercent: el('bore').valueAsNumber, ringThicknessPercent: el('thick').valueAsNumber,
-    difficultySlope: el('slope').valueAsNumber, difficulty: el('difficulty').valueAsNumber, difficultyCurve: difficultyCurve.value, slipperyPercent: el('slip').valueAsNumber, forceScale,
-    nextBallSizeIncreasePercent: el('growth').valueAsNumber, cameraZoomPercent: el('zoom').valueAsNumber, arcPercent: el('arc').valueAsNumber, startingDiameterCm: el('size').valueAsNumber, testSwipesPerSecond: el('cadence').valueAsNumber
+    game: savedPreset.game,
+    ...Object.fromEntries(Object.entries(parameterNames).map(([id, parameter]) => [parameter, el(id).valueAsNumber])),
+    difficultyCurve: difficultyCurve.value,
   }, null, 2);
   const field = el('params');
   try {
