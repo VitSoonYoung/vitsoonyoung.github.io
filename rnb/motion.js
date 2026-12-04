@@ -15,9 +15,15 @@ export const baseEntryTime = (progress, slope = 5, curve = defaultDifficultyCurv
   .12 + slope * difficultyCurves[curve](progress);
 export const difficultyScale = (difficulty = 17.1) => (difficulty / 17.1) ** .9;
 export const referenceRate = 2.5;
+const smoothRamp = (value, start, end) => {
+  const t = Math.min(1, Math.max(0, (value - start) / (end - start)));
+  return t * t * (3 - 2 * t);
+};
 const resistanceTime = index => {
+  const progress = index / finishIndex;
+  const midgame = smoothRamp(progress, .20, .36) * (1 - smoothRamp(progress, .78, .98));
   const finale = Math.max(0, (index - (finishIndex - 5)) / 5);
-  return 10 + 140 * index / finishIndex + 190 * finale;
+  return (10 + 140 * progress) / (1 + 1.05 * midgame) + 190 * finale;
 };
 export function createRun(start = 1, ringDiameter = .50) {
   const ball = makeChain(start);

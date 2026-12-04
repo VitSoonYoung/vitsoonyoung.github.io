@@ -191,7 +191,7 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
   background-image:var(--cloud-pattern);background-size:100% var(--cloud-repeat,420px);background-repeat:repeat-y;
   background-position:0 var(--cloud-offset,0px);mask-image:linear-gradient(90deg,#000 15%,transparent 98%);
   transform:rotate(var(--cloud-slant,0deg));transform-origin:left center;pointer-events:none}
-.cloud-field>i+i{left:auto;right:0;scale:-1 1;transform-origin:right center;
+.cloud-field>i+i{left:auto;right:0;scale:-1 1;transform-origin:center;
   background-position:0 calc(var(--cloud-repeat,420px) * .35 + var(--cloud-offset,0px) * .64)}
 .cloud-field[data-sky=rose]{--cloud-pattern:
   radial-gradient(ellipse 57% 16% at 20% 20%,#fff9,transparent),
