@@ -3,7 +3,7 @@ import { milestones, ringNames, ringIDs, railPosition, unlockLevel, elapsedText 
 import { chainScale, isOversized, ballColor, newBalls, skyBodies, finishIndex } from './chain.js';
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { designs, ballStretch, ballPortrait, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
+import { ringPalettes as palettes, ballStretch, ballPortrait, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
 import { baseEntryTime, defaultDifficultyCurve, difficultyScale, discoDurationMs, createRun, input, advance, restOpening, contactOpening, swipe, spacing } from './motion.js';
 import { moveClouds, paintSky, populateClouds } from './sky.js';
 import { defaultSlope, parameterNames, savedPreset } from './settings.js';
@@ -26,9 +26,6 @@ for (let i = 0; i < 3; i++) {
   discoLights.append(light);
 }
 
-const colors = [designs.satin, designs.fuzz, designs.soccer, designs.orange, designs.tennis];
-const styles = ['smooth','beads','scallop','flute','beads','braid','petal','lace','crown','lace'];
-const palettes = styles.map((style, i) => ({ ...colors[i % colors.length], style }));
 const number = value => Number(value.toFixed(2)).toLocaleString('en-US', { maximumFractionDigits: 2 });
 const key = 'ring-and-balls-v2-best-cm';
 let best = 0;

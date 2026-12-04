@@ -1,4 +1,5 @@
 import { ballColor, newBalls, skyBodies } from './chain.js';
+import { rings } from './progress.js';
 import * as THREE from './vendor/three.module.min.js';
 
 export const designs = {
@@ -8,6 +9,16 @@ export const designs = {
   tennis: { edge: '#a684eb', light: '#e1c9ff', ink: '#452674', ghost: '#f4e8ff', ball: '#b3d514', ring: ['#fa88df', '#9fc5ff', '#b98dff'], style: 'scallop' },
   soccer: { edge: '#ff9e7e', light: '#ffd1ad', ink: '#673426', ghost: '#ffeddb', ball: '#106164', ring: ['#ffbd61', '#fa86cf', '#ffe098'], style: 'flute' },
 };
+const ringColors = [designs.satin, designs.fuzz, designs.soccer, designs.orange, designs.tennis];
+const newRingColors = {
+  cushion: ['#75efbf', '#7ee0ff', '#b5ffe5'],
+  crescent: ['#ff8f86', '#ffd28f', '#f599db'],
+  spikes: ['#bd94fa', '#87dfff', '#bbaaf9'],
+};
+export const ringPalettes = rings.map(({ style }, i) => ({
+  ring: newRingColors[style] ?? ringColors[i % ringColors.length].ring,
+  style,
+}));
 
 const TAU = Math.PI * 2;
 const BALL_GEOMETRY = new THREE.SphereGeometry(1, 96, 64);
@@ -314,6 +325,19 @@ export function makeBall(kind) {
 // Every style shares the same vertices so the surface can change shape in place.
 export function profile(style, angle, section) {
   switch (style) {
+    case 'cushion': {
+      const corner = Math.sqrt(1 - Math.sin(2 * angle) ** 2 * .45);
+      return .12 + .42 * (1 - corner);
+    }
+    case 'crescent': {
+      const shoulder = .5 + .5 * Math.cos(angle + .26);
+      return .069 + .176 * shoulder ** 1.6;
+    }
+    case 'spikes': {
+      const tip = 1 - Math.acos(Math.cos(9 * angle)) / Math.PI;
+      const outside = .67 + .33 * Math.cos(section);
+      return .123 + .084 * tip ** 2 * outside;
+    }
     case 'petal': return .16 + .035 * Math.cos(5 * angle) + .025 * Math.cos(3 * section - 10 * angle);
     case 'lace': return .16 + .035 * Math.cos(18 * angle) + .03 * Math.cos(3 * section + 9 * angle);
     case 'crown': return .155 + .03 * Math.cos(16 * angle) + .025 * Math.cos(32 * angle - 3 * section);

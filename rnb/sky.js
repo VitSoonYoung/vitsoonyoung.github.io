@@ -1,4 +1,4 @@
-const milestoneHues = [333, 18, 42, 147, 183, 211, 258, 290, 326, 230];
+const milestoneHues = [333, 18, 42, 147, 183, 211, 258, 290, 326, 230, 248];
 
 export function populateClouds(layer) {
   const firstSide = Math.random() < .5 ? 'left' : 'right';
