@@ -4,9 +4,21 @@ export const growth = 1.1;
 export const spacing = (a, b) => a + b + 0.1 * Math.min(a, b);
 export const kinds = ['satin', 'fuzz', 'orange', 'tennis', 'satin', 'orange', 'soccer', 'fuzz'];
 export const discoDurationMs = 8000;
-export const baseEntryTime = (progress, slope = 5) => .12 + slope * progress;
+const difficultyCurves = {
+  linear: progress => progress,
+  'ease-in': progress => progress ** 2,
+  'ease-out': progress => 1 - (1 - progress) ** 2,
+  'ease-in-out': progress => progress ** 2 * (3 - 2 * progress),
+};
+export const defaultDifficultyCurve = 'ease-out';
+export const baseEntryTime = (progress, slope = 5, curve = defaultDifficultyCurve) =>
+  .12 + slope * difficultyCurves[curve](progress);
+export const difficultyScale = (difficulty = 17.1) => (difficulty / 17.1) ** .9;
 export const referenceRate = 2.5;
-export const intensityLimit = index => 3 + 57 * index / finishIndex;
+const resistanceTime = index => {
+  const finale = Math.max(0, (index - (finishIndex - 5)) / 5);
+  return 8 + 142 * index / finishIndex + 135 * finale;
+};
 export function createRun(start = 1, ringDiameter = .50) {
   const ball = makeChain(start);
   ball.markDisco(49);
@@ -14,20 +26,23 @@ export function createRun(start = 1, ringDiameter = .50) {
     pressure: 0, lastPush: -Infinity, lastImpulse: 0, score: 0, y: .86, velocity: 0, dip: 0,
     ringRadius: restOpening(0, ringDiameter), wave: 0, wavePhase: .86, waveVelocity: 0,
     radialVelocity: 0, dipVelocity: 0, released: false, phase: 'ready',
-    intensity: 0, shake: 0, elapsed: 0, swipes: 0, started: false, drive: 0 };
+    intensity: 0, resistance: 0, shake: 0, elapsed: 0, swipes: 0, ballSwipes: 0,
+    previousBallSwipes: null, started: false, drive: 0 };
 }
-export function input(run, units, now, difficulty = 17.1) {
+export function input(run, units, now) {
 
   if (run.phase === 'over' || run.released) return;
   if (units > 0 && run.phase === 'ready') run.phase = 'playing';
   if (run.phase !== 'playing') return;
-  if (units > 0) run.swipes++;
+  if (units > 0) {
+    run.swipes++;
+    run.ballSwipes++;
+  }
   run.pulling = units < 0;
-  run.difficulty = difficulty;
   const bonus = isOversized(run.ball(run.index));
   const effectiveIndex = run.index + (bonus ? 24 : 0);
   const progression = effectiveIndex / (effectiveIndex + 35);
-  const resistance = 1 + progression * Math.sqrt(difficulty) * 1.25;
+  const resistance = 1 + progression * Math.sqrt(run.difficulty ?? 17.1) * 1.25;
   const mass = bonus ? 2.35 : 1;
   const gain = units > 0 && now < run.powerUntil ? 10 : 1;
   const impulse = (run.index === 0 ? units * 2.2 : units) * (units > 0 ? (gain * 9) / (resistance * mass) : 5);
@@ -67,7 +82,8 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
     if (!run.forecast) run.ball.markDisco(run.discoIndex);
   }
   const stretch = Math.max(0, opening - rest);
-  const squeeze = (isOversized(ball) ? 90 * Math.min(1, scale * scale) : 65) * forceScale * stretch * height / Math.max(0.1, opening + 0.13 * thickness);
+  // The equator is a neutral band spanning 45–55% of the passage.
+  const recoil = Math.abs(height) > .10 ? 85 * forceScale * stretch * Math.sign(height) : 0;
   run.elapsed += frameDt;
   const previousRadius = run.index ? run.ball(run.index - 1).height / ball.height : 1;
   const previousHeight = height - spacing(1, previousRadius);
@@ -78,15 +94,17 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
   const contactHeight = trailing ? previousHeight : height;
   const width = trailing ? run.ball(run.index - 1).width : ball.width;
   const strain = Math.max(0, clearance - rest) / rest;
-  // The thick rim can brush adjacent balls while its center plane is in the gap.
-  const section = ball.width * Math.sqrt(Math.max(0, 1 - height * height));
-  const stretchFraction = section > rest ? 1 - rest / section : 0;
-  const gain = intensitySpeed * stretchFraction ** 3;
-  run.intensity = Math.max(0, run.intensity + frameDt * (stretchFraction > 0 ? gain : -3));
-  const limit = intensityLimit(run.index);
-  const shakeTarget = stretchFraction * (.12 + .88 * run.intensity / limit);
+  // Measure stretch at the ring's center plane, where the ball loads the ring.
+  const activeSection = ball.width * Math.sqrt(Math.max(0, 1 - height ** 2));
+  const trailingSection = run.index
+    ? run.ball(run.index - 1).width * Math.sqrt(Math.max(0, previousRadius ** 2 - previousHeight ** 2)) : 0;
+  const stretchedOpening = Math.max(rest, activeSection, trailingSection);
+  run.intensity = 1 - rest / stretchedOpening;
+  const fillRate = run.intensity * intensitySpeed / resistanceTime(run.index);
+  run.resistance = Math.min(1, Math.max(0, run.resistance + frameDt * (run.intensity > 0 ? fillRate : -6)));
+  const shakeTarget = run.intensity * (.12 + .88 * run.resistance);
   run.shake += (shakeTarget - run.shake) * (1 - Math.exp(-6 * frameDt));
-  if (run.intensity >= limit) { run.phase = 'over'; return false; }
+  if (run.resistance >= 1) { run.phase = 'over'; return false; }
   const openingRate = strain > 0
     ? -width * contactHeight * (run.velocity - run.dipVelocity) / Math.max(.1, clearance / width + .13 * thickness)
     : 0;
@@ -110,23 +128,25 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
   const target = run.released ? -1.4 : seat;
   const spring = run.released ? 80 : 12;
   const damping = run.released ? 8 : isOversized(ball) ? 7 : 3;
-  if (now - run.lastPush > 550) run.pressure *= Math.exp(-2.5 * dt);
+  const sincePush = now - run.lastPush;
+  if (sincePush > 550) run.pressure *= Math.exp(-12 * dt);
+  if (sincePush > 250) run.pulling = false;
   const entryVelocity = run.velocity;
   if (run.pulling) run.velocity *= Math.exp(-12 * dt);
-  else run.velocity += ((target - run.y) * spring - run.velocity * (damping + friction) + squeeze - run.pressure) * dt;
+  else run.velocity += ((target - run.y) * spring - run.velocity * (damping + friction) - run.pressure) * dt;
   // Blend into a load-limited travel speed as the contact patch widens.
   // Oversized balls keep the ring under load across a longer surface.
-  if (!run.pulling && !run.released && stretch > 0 && height >= 0) {
+  if (!run.pulling && !run.released && stretch > 0 && height >= -.10 && sincePush < 800) {
     const depth = Math.min(1, Math.max(0, 1 - height / 1.12));
     const loadWeight = depth * depth * (3 - 2 * depth);
     const progress = run.index / finishIndex;
     const finale = Math.max(0, (run.index - (finishIndex - 5)) / 5);
-    const normalEntryTime = baseEntryTime(progress, run.slope);
+    const normalEntryTime = baseEntryTime(progress, run.slope, run.difficultyCurve);
     // Establish oversized resistance early, then let the existing size curve take over.
     const earlyLoad = Math.max(0, 1 - progress / .65) ** 2;
     const entryTime = isOversized(ball) ? normalEntryTime * 2.5 + 2.8 * earlyLoad : normalEntryTime;
     const lateOversizeLoad = progress >= .5 && isOversized(ball) && ball.kind !== 'Uranus' ? 1.5 : 1;
-    const seconds = lateOversizeLoad * (entryTime + (145 - entryTime) * finale ** 2) * Math.sqrt((run.difficulty ?? 17.1) / 17.1);
+    const seconds = lateOversizeLoad * (entryTime + (145 - entryTime) * finale ** 2) * difficultyScale(run.difficulty);
     const driveSpeed = Math.max(0, run.drive) / (referenceRate * .32);
     const loadedSpeed = driveSpeed / (seconds * (.28 + 1.65 * depth ** 2));
     const engagement = loadWeight * Math.min(1, seconds / .8);
@@ -134,6 +154,10 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
     const coupling = 1 - Math.exp(-90 * engagement * frameDt);
     run.velocity += (run.dipVelocity - loadedSpeed - run.velocity) * coupling;
   }
+  // Keep recoil in the velocity update after applying the entry speed limit.
+  const swipeControl = !run.pulling && height > 0 && run.drive > 0
+    ? Math.min(1, Math.max(0, (800 - sincePush) / 350)) : 0;
+  run.velocity += recoil * (1 - .995 * swipeControl) * dt;
   run.drive *= Math.exp(-frameDt);
   const displacement = run.velocity * dt;
   run.y += displacement;
@@ -142,14 +166,15 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
   const contact = Math.max(0, 1 - Math.abs(run.y));
   run.dipVelocity += ((-(.09 + .19 * response) * contact - run.dip) * 125 - run.dipVelocity * (10 - 7 * response)) * dt;
   run.dip += run.dipVelocity * dt;
-  if (!run.pulling && !run.released && height >= 0 && run.y < run.dip) {
+  if (!run.pulling && !run.released && run.y - run.dip < -.10) {
     run.released = true;
   }
   if (!run.released || run.y > -1.08) return false;
   run.score = Math.max(run.score, ball.diameter);
   run.started = true;
   run.drive = 0;
-  run.intensity = 0;
+  run.previousBallSwipes = run.ballSwipes;
+  run.ballSwipes = 0;
   if (run.index === run.discoIndex) { run.powerUntil = now + discoDurationMs; run.discoIndex = Infinity; }
   if (ball.kind === 'Uranus') {
     run.phase = 'won';

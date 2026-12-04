@@ -4,7 +4,7 @@ import { chainScale, isOversized, ballColor, skyBodies, finishIndex } from './ch
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { designs, ballStretch, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
-import { baseEntryTime, discoDurationMs, createRun, input, advance, restOpening, contactOpening, intensityLimit, swipe, spacing } from './motion.js';
+import { baseEntryTime, defaultDifficultyCurve, difficultyScale, discoDurationMs, createRun, input, advance, restOpening, contactOpening, swipe, spacing } from './motion.js';
 
 const el = id => document.getElementById(id);
 const arena = el('arena');
@@ -40,8 +40,18 @@ for (const [id, unit] of Object.entries(sliders)) {
   el(id + 'Val').value = el(id).value + unit;
 }
 el('zoomVal').value = el('zoom').valueAsNumber < 0 ? 'Auto' : el('zoom').value + '%';
+const difficultyCurve = el('difficulty-curve');
+difficultyCurve.value = saved?.difficultyCurve ?? defaultDifficultyCurve;
+if (!difficultyCurve.value) difficultyCurve.value = defaultDifficultyCurve;
 
-let run = createRun(el('size').valueAsNumber, el('bore').valueAsNumber / 100);
+function newRun() {
+  return Object.assign(createRun(el('size').valueAsNumber, el('bore').valueAsNumber / 100), {
+    slope: el('slope').valueAsNumber,
+    difficulty: el('difficulty').valueAsNumber,
+    difficultyCurve: difficultyCurve.value,
+  });
+}
+let run = newRun();
 run.ball.setGrowthPercent(el('growth').valueAsNumber);
 let slippery = el('slip').valueAsNumber / 100;
 let forceScale = el('force').valueAsNumber;
@@ -198,7 +208,6 @@ function populateStars() {
 }
 populateStars();
 function updateHud() {
-  run.slope = el('slope').valueAsNumber;
   arena.style.setProperty('--space-depth',THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
   el('body-name').textContent = '';
   if (scoreTarget !== run.score) {
@@ -245,25 +254,27 @@ el('debug-remove-ads').onchange = e => nativeMessage({action:'debugRemoveAds', e
 function refreshForecast() {
   if (!el('debug').open) return;
   const progress = run.index / finishIndex;
-  const graphY = fraction => 63 - 56 * baseEntryTime(fraction, run.slope) / 10.12;
-  el('curve-line').setAttribute('d', 'M8 ' + graphY(0) + ' L212 ' + graphY(1));
+  const entryTime = fraction => baseEntryTime(fraction, run.slope, run.difficultyCurve) * difficultyScale(run.difficulty);
+  const graphY = fraction => 63 - 56 * entryTime(fraction) / (10.12 * difficultyScale(Number(el('difficulty').max)));
+  const points = Array.from({ length: 33 }, (_, i) => (8 + 204 * i / 32) + ' ' + graphY(i / 32));
+  el('curve-line').setAttribute('d', 'M' + points.join(' L'));
   el('curve-point').setAttribute('cx', 8 + 204 * progress);
   el('curve-point').setAttribute('cy', graphY(progress));
-  el('curve-graph').setAttribute('aria-label', 'Linear base resistance from 0.12 to ' + baseEntryTime(1, run.slope).toFixed(2));
+  el('curve-graph').setAttribute('aria-label', difficultyCurve.selectedOptions[0].text + ' base resistance, from ' + entryTime(0).toFixed(2) + ' to ' + entryTime(1).toFixed(2));
   const hz = el('cadence').valueAsNumber;
   const trial = { ...run, phase:'playing', forecast:true };
   const start = performance.now();
   let count = 0, next = 0;
   for (let tick=0; tick<120*90; tick++) {
     const t = tick/90;
-    if (t >= next) { input(trial, 1, start+t*1000, el('difficulty').valueAsNumber); next += 1/hz; count++; }
+    if (t >= next) { input(trial, 1, start+t*1000); next += 1/hz; count++; }
     if (advance(trial,1/90,start+t*1000,thickness,slippery,forceScale,elasticity,el('intensitySpeed').valueAsNumber)) {
       el('forecast').textContent = count + (count === 1 ? ' swipe in ' : ' swipes in ') + t.toFixed(1) + ' s at ' + hz + '/s';
       return;
     }
     if (trial.phase === 'over') break;
   }
-  el('forecast').textContent = 'This cadence does not clear the ball within the stretch limit.';
+  el('forecast').textContent = trial.phase === 'over' ? 'The resistance bar fills before this ball clears.' : 'This cadence does not clear the ball within two minutes.';
 }
 function draw(dt) {
   const progress = Math.min(1, (performance.now() - morphStart) / 1000);
@@ -623,12 +634,15 @@ function frame(now) {
   el('rail').style.setProperty('--progress', progress*100+'%');
   el('rail').classList.toggle('urgent', progress >= .88);
   el('rail').setAttribute('aria-valuenow',Math.round(progress*100));
-  const intensity = run.intensity/intensityLimit(run.index);
-  const level = run.phase === 'playing' ? Math.min(1, intensity) : 0;
+  const level = run.phase === 'playing' ? run.resistance : 0;
   warningTint = THREE.MathUtils.damp(warningTint, THREE.MathUtils.smoothstep(level, .5, .95), 3, dt);
-  el('strain').style.setProperty('--intensity', intensity);
-  el('strain').setAttribute('aria-valuenow', Math.round(intensity*100));
-  el('strain').classList.toggle('urgent',intensity>.75);
+  el('strain').style.setProperty('--intensity', run.resistance);
+  el('strain').setAttribute('aria-valuenow', Math.round(run.resistance * 100));
+  el('strain').classList.toggle('urgent', run.resistance > .75);
+  if (el('debug').open) {
+    el('stretch-intensity').textContent = (run.intensity * 100).toFixed(1) + '%';
+    el('previous-swipes').textContent = run.previousBallSwipes ?? '—';
+  }
   el('unlock').hidden = now > unlockUntil;
   if (!reducedMotion.matches) {
     const amplitude = run.phase === 'over' ? 24 * Math.exp(-Math.max(0, now - (endedAt ?? now)) / 210) : run.phase === 'won' ? 0 : 5 * run.shake + (now < run.powerUntil ? 5 : 0);
@@ -667,7 +681,7 @@ function frame(now) {
 function act(units) {
   if (nativeBridge && !run.started && !ringUnlocked(theme)) return;
   const previousPhase = run.phase;
-  input(run, units, performance.now(), el('difficulty').valueAsNumber);
+  input(run, units, performance.now());
   if (previousPhase === 'ready' && run.phase === 'playing') nativeMessage({action:'gameStarted'});
   updateHud();
 }
@@ -777,7 +791,7 @@ function reset(index = 0, chain = null) {
 
   displayedOpening = null;
   practice = index > 0;
-  run = createRun(el('size').valueAsNumber, el('bore').valueAsNumber / 100);
+  run = newRun();
   if (index) {
     run.discoIndex = chain?.(index)?.bonus ? index : index + 49;
     run.ball.markDisco(run.discoIndex);
@@ -875,7 +889,11 @@ el('slope').oninput = () => {
   run.slope = el('slope').valueAsNumber;
   el('slopeVal').value = run.slope.toFixed(1);
 };
-el('difficulty').oninput = () => { el('difficultyVal').value = el('difficulty').value + '×'; };
+el('difficulty').oninput = () => {
+  run.difficulty = el('difficulty').valueAsNumber;
+  el('difficultyVal').value = el('difficulty').value + '×';
+};
+difficultyCurve.oninput = () => { run.difficultyCurve = difficultyCurve.value; };
 el('force').oninput = () => { forceScale = el('force').valueAsNumber; el('forceVal').value = forceScale + '×'; };
 
 el('zoom').oninput = () => { el('zoomVal').value = el('zoom').valueAsNumber < 0 ? 'Auto' : el('zoom').value + '%'; };
@@ -887,6 +905,7 @@ el('arc').oninput = () => { el('arcVal').value = el('arc').value + '%'; };
 el('cadence').oninput = () => { el('cadenceVal').value = el('cadence').value + '/s'; };
 el('debug').addEventListener('input', () => {
   const values = Object.fromEntries(Object.keys(sliders).map(id => [id, el(id).valueAsNumber]));
+  values.difficultyCurve = difficultyCurve.value;
   refreshForecast();
   try { localStorage.setItem(settingsKey, JSON.stringify(values)); } catch {}
   el('params').hidden = true;
@@ -895,7 +914,7 @@ el('debug').addEventListener('input', () => {
 el('copy').onclick = async () => {
   const params = JSON.stringify({
     game: 'Ring & Balls v2', intensityGainMultiplier: el('intensitySpeed').valueAsNumber, ringElasticityPercent: el('elastic').valueAsNumber, ringColorIntensityPercent: el('tintStrength').valueAsNumber, ringOpeningDiameterPercent: el('bore').valueAsNumber, ringThicknessPercent: el('thick').valueAsNumber,
-    difficultySlope: el('slope').valueAsNumber, difficulty: el('difficulty').valueAsNumber, slipperyPercent: el('slip').valueAsNumber, forceScale,
+    difficultySlope: el('slope').valueAsNumber, difficulty: el('difficulty').valueAsNumber, difficultyCurve: difficultyCurve.value, slipperyPercent: el('slip').valueAsNumber, forceScale,
     nextBallSizeIncreasePercent: el('growth').valueAsNumber, cameraZoomPercent: el('zoom').valueAsNumber, arcPercent: el('arc').valueAsNumber, startingDiameterCm: el('size').valueAsNumber, testSwipesPerSecond: el('cadence').valueAsNumber
   }, null, 2);
   const field = el('params');
