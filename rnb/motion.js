@@ -17,7 +17,7 @@ export const difficultyScale = (difficulty = 17.1) => (difficulty / 17.1) ** .9;
 export const referenceRate = 2.5;
 const resistanceTime = index => {
   const finale = Math.max(0, (index - (finishIndex - 5)) / 5);
-  return 8 + 142 * index / finishIndex + 135 * finale;
+  return 10 + 140 * index / finishIndex + 190 * finale;
 };
 export function createRun(start = 1, ringDiameter = .50) {
   const ball = makeChain(start);
@@ -66,7 +66,7 @@ export function contactOpening(radius, height, thickness) {
   const tube = 0.13 * thickness;
   return Math.sqrt(Math.max(0, (radius + tube) ** 2 - height ** 2)) - tube;
 }
-export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale = 2, elasticity = .75, intensitySpeed = 2) {
+export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale = 2, elasticity = .75, resistanceFill = 3) {
   if (run.phase !== 'playing') return false;
   const frameDt = dt;
   dt *= .32;
@@ -100,7 +100,7 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
     ? run.ball(run.index - 1).width * Math.sqrt(Math.max(0, previousRadius ** 2 - previousHeight ** 2)) : 0;
   const stretchedOpening = Math.max(rest, activeSection, trailingSection);
   run.intensity = 1 - rest / stretchedOpening;
-  const fillRate = run.intensity * intensitySpeed / resistanceTime(run.index);
+  const fillRate = run.intensity * resistanceFill / resistanceTime(run.index);
   run.resistance = Math.min(1, Math.max(0, run.resistance + frameDt * (run.intensity > 0 ? fillRate : -6)));
   const shakeTarget = run.intensity * (.12 + .88 * run.resistance);
   run.shake += (shakeTarget - run.shake) * (1 - Math.exp(-6 * frameDt));

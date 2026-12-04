@@ -1,4 +1,4 @@
-import { ballColor, skyBodies } from './chain.js';
+import { ballColor, newBalls, skyBodies } from './chain.js';
 import * as THREE from './vendor/three.module.min.js';
 
 export const designs = {
@@ -53,6 +53,10 @@ function makeSoccerPanels() {
   return [...pentagons, ...hexagons];
 }
 
+const tennisKind = kind => kind.startsWith('tennis');
+const tennisSeam = phi => .55 * Math.sin(phi * 2 + .65);
+const surfaceColors = kind => ballColor(kind).slice(1).match(/../g).map(channel => parseInt(channel, 16));
+const beachPanels = [[255,218,100], [254,249,235], [243,115,130], [254,249,235], [83,188,234], [254,249,235]];
 function surfaceMap(kind) {
   if (ballMaps.has(kind)) return ballMaps.get(kind);
   const canvas = document.createElement('canvas');
@@ -61,6 +65,8 @@ function surfaceMap(kind) {
   const context = canvas.getContext('2d');
   const data = context.createImageData(canvas.width, canvas.height);
   const seam = [248, 244, 212];
+  const base = surfaceColors(kind);
+  const darkPanels = newBalls[kind]?.panels ?? [17, 78, 77];
   for (let y = 0; y < canvas.height; y++) {
     const latitude = Math.PI * (0.5 - (y + 0.5) / canvas.height);
     const radial = Math.cos(latitude);
@@ -68,10 +74,18 @@ function surfaceMap(kind) {
     for (let x = 0; x < canvas.width; x++) {
       const phi = TAU * (x + 0.5) / canvas.width;
       let color;
-      if (kind === 'tennis') {
-        const curve = 0.55 * Math.sin(phi * 2 + 0.65);
-        const blend = THREE.MathUtils.smoothstep(Math.abs(latitude - curve), 0.022, 0.035);
-        color = seam.map((channel, i) => THREE.MathUtils.lerp(channel, [179, 213, 27][i], blend));
+      if (tennisKind(kind)) {
+        const blend = THREE.MathUtils.smoothstep(Math.abs(latitude - tennisSeam(phi)), 0.022, 0.035);
+        color = seam.map((channel, i) => THREE.MathUtils.lerp(channel, base[i], blend));
+      } else if (kind === 'basketball') {
+        const distance = Math.min(Math.abs(latitude), Math.abs(Math.sin(phi) * radial),
+          Math.abs(latitude - .85 * Math.cos(phi * 2)));
+        const blend = THREE.MathUtils.smoothstep(distance, .015, .028);
+        color = base.map(channel => THREE.MathUtils.lerp(55, channel, blend));
+      } else if (kind === 'beachball') {
+        const panel = phi * beachPanels.length / TAU;
+        const blend = THREE.MathUtils.smoothstep(Math.abs(Math.sin(panel * Math.PI)) * radial, .01, .035);
+        color = radial < .13 ? seam : beachPanels[Math.floor(panel)].map(channel => THREE.MathUtils.lerp(channel * .75, channel, blend));
       } else {
         const dx = -Math.cos(phi) * radial;
         const dz = Math.sin(phi) * radial;
@@ -89,7 +103,7 @@ function surfaceMap(kind) {
           }
         }
         const blend = THREE.MathUtils.smoothstep(max - next, 0.0018, 0.012);
-        const leather = dark ? [17, 78, 77] : [239, 226, 198];
+        const leather = dark ? darkPanels : base;
         color = leather.map((channel, i) => THREE.MathUtils.lerp([80, 68, 61][i], channel, blend));
       }
       const grain = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
@@ -107,6 +121,43 @@ function surfaceMap(kind) {
   texture.anisotropy = 8;
   ballMaps.set(kind, texture);
   return texture;
+}
+
+const portraits = new Map();
+export function ballPortrait(kind) {
+  if (portraits.has(kind)) return portraits.get(kind);
+  const source = surfaceMap(kind).image;
+  const pixels = source.getContext('2d').getImageData(0, 0, source.width, source.height).data;
+  const canvas = document.createElement('canvas');
+  const size = canvas.width = canvas.height = 224;
+  const ctx = canvas.getContext('2d');
+  const portrait = ctx.createImageData(size, size);
+  const sinTilt = Math.sin(.35);
+  const cosTilt = Math.cos(.35);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const nx = (x + .5) * 2 / size - 1;
+      const ny = 1 - (y + .5) * 2 / size;
+      const radiusSquared = nx * nx + ny * ny;
+      if (radiusSquared >= 1) continue;
+      const nz = Math.sqrt(1 - radiusSquared);
+      const latitude = Math.asin(ny * cosTilt - nz * sinTilt);
+      const azimuth = Math.atan2(nz * cosTilt + ny * sinTilt, -nx) + .57;
+      const u = Math.floor(azimuth / TAU * source.width + source.width) % source.width;
+      const v = Math.floor((.5 - latitude / Math.PI) * source.height);
+      const texel = (v * source.width + u) * 4;
+      const offset = (y * size + x) * 4;
+      const diffuse = .50 + .57 * Math.max(0, -.41 * nx + .50 * ny + .76 * nz);
+      const gloss = Math.max(0, -.25 * nx + .33 * ny + .91 * nz) ** 52 * (tennisKind(kind) ? 12 : 62);
+      for (let channel = 0; channel < 3; channel++) {
+        portrait.data[offset + channel] = pixels[texel + channel] * diffuse + gloss;
+      }
+      portrait.data[offset + 3] = 255 * Math.min(1, (1 - Math.sqrt(radiusSquared)) * size / 2);
+    }
+  }
+  ctx.putImageData(portrait, 0, 0);
+  portraits.set(kind, canvas);
+  return canvas;
 }
 
 function makeFur(kind, hex) {
@@ -129,8 +180,8 @@ function makeFur(kind, hex) {
     const phi = random() * TAU;
     const radial = Math.sqrt(1 - y * y);
     normal.set(-Math.cos(phi) * radial, y, Math.sin(phi) * radial);
-    const isSeam = kind === 'tennis' && Math.abs(Math.asin(y) - 0.55 * Math.sin(phi * 2 + 0.65)) < 0.028;
-    const length = (0.004 + 0.014 * random()) * (kind === 'tennis' ? 0.56 : 1);
+    const isSeam = tennisKind(kind) && Math.abs(Math.asin(y) - tennisSeam(phi)) < 0.028;
+    const length = (0.004 + 0.014 * random()) * (tennisKind(kind) ? 0.56 : 1);
     tip.copy(normal).multiplyScalar(1 + length);
     tip.x += (random() - 0.5) * length;
     tip.z += (random() - 0.5) * length;
@@ -193,7 +244,7 @@ export function discoAtlas() {
 const squashAmount = {rubber:.07, tennis:.055, soccer:.045, gridiron:.045, pingpong:.025};
 
 export function ballStretch(ball, centerDistance, radius) {
-  const amount = ball.bonus ? 0 : squashAmount[ball.kind] ?? 0;
+  const amount = ball.bonus ? 0 : squashAmount[ball.kind.split('-')[0]] ?? 0;
   const depth = Math.max(0, 1 - (centerDistance / radius) ** 2);
   return 1 + amount * depth ** 2;
 }
@@ -209,9 +260,9 @@ export function makeBall(kind) {
   }
   const color = ballColor(kind);
   const ball = new THREE.Group();
-  const sports = kind === 'tennis' || kind === 'soccer';
+  const patterned = tennisKind(kind) || kind.startsWith('soccer') || kind === 'basketball' || kind === 'beachball';
   const pearl = kind.startsWith('pearl');
-  let map = sports ? surfaceMap(kind) : null;
+  let map = patterned ? surfaceMap(kind) : null;
   if (kind === 'gridiron' || kind === 'marble') {
     const canvas = document.createElement('canvas');
     canvas.width = 512; canvas.height = 256;
@@ -244,8 +295,8 @@ export function makeBall(kind) {
     emissive: kind === 'Sun' ? '#ff9100' : '#000000',
     emissiveIntensity: .48,
     color: map ? '#ffffff' : color, map,
-    roughness: pearl || kind === 'marble' ? .18 : kind === 'tennis' ? .94 : .54,
-    clearcoat: pearl || kind === 'marble' ? .8 : .08,
+    roughness: pearl || kind === 'marble' ? .18 : tennisKind(kind) ? .94 : kind === 'beachball' ? .28 : .54,
+    clearcoat: pearl || kind === 'marble' ? .8 : kind === 'beachball' ? .55 : .08,
     iridescence: pearl ? .78 : 0, iridescenceIOR: 1.35,
     sheen: pearl ? .55 : 0, sheenColor: color
   });
@@ -256,7 +307,7 @@ export function makeBall(kind) {
     band.rotation.x = Math.PI / 2;
     ball.add(band);
   }
-  if (kind === 'tennis') ball.add(makeFur(kind, color));
+  if (tennisKind(kind)) ball.add(makeFur(kind, color));
   return ball;
 }
 

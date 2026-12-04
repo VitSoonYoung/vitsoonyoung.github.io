@@ -17,11 +17,19 @@ export const bonusSize = 1.95;
 export const isOversized = ball => ball.bonus || !ball.kind.startsWith("pearl");
 export const chainScale = ball => ball.width / (isOversized(ball) ? bonusSize : 1);
 const pearlColors = ['#f0b046', '#d83e86', '#08ad95', '#eb663b', '#397cd7', '#9651ce'];
+export const newBalls = {
+  'soccer-midnight': { name:'Midnight Soccer', color:'#dceaff', panels:[46, 55, 138] },
+  'soccer-coral': { name:'Coral Soccer', color:'#fff0df', panels:[228, 83, 99] },
+  'tennis-pink': { name:'Raspberry Tennis', color:'#ea559d' },
+  'tennis-blue': { name:'Blue Tennis', color:'#4caff0' },
+  basketball: { name:'Basketball', color:'#ed853f' },
+  beachball: { name:'Beach Ball', color:'#ffce66' },
+};
 export function ballColor(kind) {
   if (kind.startsWith('pearl')) return pearlColors[Number(kind.slice(5))];
   const body = skyBodies.find(([name]) => name === kind);
   if (body) return body[2];
-  return {rubber:'#e66572', marble:'#62c7ba', pingpong:'#fff4db', tennis:'#b3d514', soccer:'#fbf6dc', gridiron:'#98502e'}[kind];
+  return newBalls[kind]?.color ?? {rubber:'#e66572', marble:'#62c7ba', pingpong:'#fff4db', tennis:'#b3d514', soccer:'#fbf6dc', gridiron:'#98502e'}[kind];
 }
 export function makeChain(start) {
   const balls = [];
@@ -33,12 +41,17 @@ export function makeChain(start) {
   skyBodies.forEach(([kind, km], i) => stops.push({
     index: Math.round(finishIndex * (.60 + .05 * i)), cm: km * 100000, kind
   }));
-  // Each 4% of the course contains all six special designs among the pearls.
+  // Rotate special designs without changing the spacing of special encounters.
+  const specialDesigns = [
+    ['rubber', 'basketball'], ['marble', 'beachball'], ['pingpong'],
+    ['tennis', 'tennis-pink', 'tennis-blue'], ['soccer', 'soccer-midnight', 'soccer-coral'], ['gridiron'],
+  ];
   const specials = new Map();
   for (let slot = 0; ; slot++) {
     const index = Math.round(finishIndex * (.003 + slot * .04 / landmarks.length));
     if (index >= finishIndex) break;
-    specials.set(index, landmarks[slot % landmarks.length][1]);
+    const family = specialDesigns[slot % specialDesigns.length];
+    specials.set(index, family[Math.floor(slot / specialDesigns.length) % family.length]);
   }
 
   balls.push({diameter:start, height:1, width:1, kind:'pearl0', bonus:false});

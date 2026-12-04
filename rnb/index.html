@@ -4,6 +4,7 @@
 <body>
 <details id="debug" hidden><summary><svg viewBox="0 0 24 24"><path d="M4 8h6m4 0h6M4 16h10m4 0h2"/><circle cx="12" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg> Debug</summary>
 <div class="settings"><p>Stretch intensity <span id="stretch-intensity">0.0%</span><br>Swipes to clear previous ball <span id="previous-swipes">—</span></p>
+<label>Resistance fill rate <output id="resistanceFillVal">3×</output><input id="resistanceFill" type="range" min=".25" max="10" step=".05" value="3"></label>
 <label>Preview ring <select id="preview-ring"></select></label><label>Jump to progress <select id="progress-jump"><option disabled selected>Choose a checkpoint</option></select></label><label>Ring opening diameter <output id="boreVal">50%</output><input id="bore" type="range" min="50" max="110" step="1" value="50"></label><label>Elasticity sensitivity <output id="elasticVal">75%</output><input id="elastic" type="range" min="0" max="100" step="1" value="75"></label><label>Ring color intensity <output id="tintStrengthVal">65%</output><input id="tintStrength" type="range" min="0" max="100" step="1" value="65"></label><label>Ring thickness <output id="thickVal">240%</output><input id="thick" type="range" min="50" max="300" step="5" value="240"></label>
 <label>Slippery <output id="slipVal">100%</output><input id="slip" type="range" min="0" max="100" value="100"></label>
 <label>Base difficulty slope <output id="slopeVal">5</output><input id="slope" type="range" min="0" max="10" step=".1" value="5"></label>
@@ -19,11 +20,12 @@
 <label>Arc <output id="arcVal">100%</output><input id="arc" type="range" min="0" max="100" value="100"></label>
 <label><input id="debug-remove-ads" type="checkbox"> Debug: Remove Ads</label>
 <div class="power"><span class="label">Last impulse</span><b id="units">0</b></div>
-<button id="win-now" type="button">Win immediately</button><button id="clear-data" type="button">Clear game data</button><span id="clear-data-status" role="status"></span><button id="clear-rings" type="button">Clear unlocked rings</button><label>Intensity gain <output id="intensitySpeedVal">2×</output><input id="intensitySpeed" type="range" min=".25" max="5" step=".05" value="2"></label><label>Test swipes per second <output id="cadenceVal">2.5/s</output><input id="cadence" type="range" min="1" max="6" step=".25" value="2.5"></label>
+<button id="win-now" type="button">Win immediately</button><button id="clear-data" type="button">Clear game data</button><span id="clear-data-status" role="status"></span><button id="clear-rings" type="button">Clear unlocked rings</button><label>Test swipes per second <output id="cadenceVal">2.5/s</output><input id="cadence" type="range" min="1" max="6" step=".25" value="2.5"></label>
 <small>Hold ↓ with Debug open to test this cadence.</small><p id="forecast"></p>
 <button id="copy" type="button">Copy parameters</button><textarea id="params" aria-label="Select and copy game parameters" readonly hidden></textarea><small id="copy-status" role="status"></small></div></details>
 <main id="arena" aria-label="Ring and Balls play area">
-<div id="tint"></div><div class="grid"></div><div id="space" aria-hidden="true"></div><div id="disco-lights" aria-hidden="true"></div>
+<div id="sky" aria-hidden="true"></div><div class="grid"></div><div id="space" aria-hidden="true"></div>
+<div id="clouds" aria-hidden="true"><i></i><i></i></div><div id="disco-lights" aria-hidden="true"></div>
 <div class="current hud"><strong><span id="score">0</span><small id="scoreUnit">cm</small></strong><time id="elapsed">00:00</time><span class="label" id="body-name"></span></div><div id="view"></div>
 <div class="best hud"><span class="label">BEST</span><strong><span id="best">0</span> <small id="bestUnit">cm</small></strong></div>
 <div id="rail" role="progressbar" aria-label="Journey to Uranus" aria-valuemin="0" aria-valuemax="100"><i id="rail-fill"></i><i class="origin"></i><i class="sun" title="Uranus">♅</i><i id="traveler"></i></div>
@@ -46,4 +48,10 @@
 <div id="confetti" aria-hidden="true"></div>
 </main>
 
+<button id="choose-sky" type="button">Sky styles</button>
+<dialog id="sky-dialog" aria-labelledby="sky-title">
+  <h2 id="sky-title">Sky styles</h2>
+  <div id="sky-options"></div>
+  <form method="dialog"><button>Done</button></form>
+</dialog>
 <p role="status" id="status" class="sr"></p><script type="module" src="game.js"></script></body></html>

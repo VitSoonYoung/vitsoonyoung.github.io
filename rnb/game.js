@@ -1,10 +1,11 @@
 import { enableAudio, muted, muteKey, toggleMute, stopStretch, playSample, playCue } from './audio.js';
 import { milestones, ringNames, ringIDs, railPosition, unlockLevel, elapsedText } from './progress.js';
-import { chainScale, isOversized, ballColor, skyBodies, finishIndex } from './chain.js';
+import { chainScale, isOversized, ballColor, newBalls, skyBodies, finishIndex } from './chain.js';
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { designs, ballStretch, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
+import { designs, ballStretch, ballPortrait, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
 import { baseEntryTime, defaultDifficultyCurve, difficultyScale, discoDurationMs, createRun, input, advance, restOpening, contactOpening, swipe, spacing } from './motion.js';
+import { paintSky, skyStyles } from './sky.js';
 
 const el = id => document.getElementById(id);
 const arena = el('arena');
@@ -32,9 +33,12 @@ const key = 'ring-and-balls-v2-best-cm';
 let best = 0;
 try { best = Math.max(0, Number(localStorage.getItem(key)) || 0); } catch {}
 const settingsKey = 'ring-and-balls-v2-settings';
-const sliders = { slope:"", intensitySpeed:'×', cadence: '/s', growth: '%', elastic: '%', tintStrength: '%', bore: '%', thick: '%', slip: '%', force: '×', size: ' cm', arc: '%', difficulty: '×', zoom: '%' };
+const sliders = { slope:"", resistanceFill:'×', cadence: '/s', growth: '%', elastic: '%', tintStrength: '%', bore: '%', thick: '%', slip: '%', force: '×', size: ' cm', arc: '%', difficulty: '×', zoom: '%' };
 let saved;
 try { saved = JSON.parse(localStorage.getItem(settingsKey)); } catch {}
+if (Number.isFinite(saved?.intensitySpeed) && !Number.isFinite(saved.resistanceFill)) {
+  saved.resistanceFill = saved.intensitySpeed * 1.5;
+}
 for (const [id, unit] of Object.entries(sliders)) {
   if (Number.isFinite(saved?.[id])) el(id).value = saved[id];
   el(id + 'Val').value = el(id).value + unit;
@@ -43,6 +47,36 @@ el('zoomVal').value = el('zoom').valueAsNumber < 0 ? 'Auto' : el('zoom').value +
 const difficultyCurve = el('difficulty-curve');
 difficultyCurve.value = saved?.difficultyCurve ?? defaultDifficultyCurve;
 if (!difficultyCurve.value) difficultyCurve.value = defaultDifficultyCurve;
+
+const skyKey = 'ring-and-balls-sky-style';
+const skyDialog = el('sky-dialog');
+let skyStyle = skyStyles[0];
+let paintedMilestone = -1;
+try { skyStyle = skyStyles.find(style => style.id === localStorage.getItem(skyKey)) ?? skyStyle; } catch {}
+const skyButtons = skyStyles.map(style => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  const swatch = document.createElement('span');
+  swatch.className = 'sky-swatch';
+  swatch.setAttribute('aria-hidden', 'true');
+  button.append(swatch, style.name);
+  button.onclick = () => {
+    skyStyle = style;
+    paintedMilestone = -1;
+    updateSky();
+    try { localStorage.setItem(skyKey, style.id); } catch {}
+    skyDialog.close();
+  };
+  el('sky-options').append(button);
+  return { button, swatch, style };
+});
+el('choose-sky').onclick = () => {
+  for (const { button, swatch, style } of skyButtons) {
+    paintSky(swatch, style, unlockLevel(run.score));
+    button.setAttribute('aria-pressed', String(style === skyStyle));
+  }
+  skyDialog.showModal();
+};
 
 function newRun() {
   return Object.assign(createRun(el('size').valueAsNumber, el('bore').valueAsNumber / 100), {
@@ -208,7 +242,8 @@ function populateStars() {
 }
 populateStars();
 function updateHud() {
-  arena.style.setProperty('--space-depth',THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
+  updateSky();
+  el('choose-sky').hidden = run.phase === 'playing';
   el('body-name').textContent = '';
   if (scoreTarget !== run.score) {
     const now = performance.now();
@@ -217,6 +252,14 @@ function updateHud() {
     scoreTarget = run.score;
   }
   el('units').textContent = number(Math.abs(run.lastImpulse)) + (run.lastImpulse > 0 ? ' ↓' : run.lastImpulse < 0 ? ' ↑' : '');
+}
+function updateSky() {
+  const milestone = unlockLevel(run.score);
+  if (milestone !== paintedMilestone) {
+    paintSky(el('sky'), skyStyle, milestone);
+    paintedMilestone = milestone;
+  }
+  arena.style.setProperty('--space-depth', THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
 }
 function ringUnlocked(index) {
   return index <= collection.level || collection.rewarded.includes(ringIDs[index]);
@@ -268,7 +311,7 @@ function refreshForecast() {
   for (let tick=0; tick<120*90; tick++) {
     const t = tick/90;
     if (t >= next) { input(trial, 1, start+t*1000); next += 1/hz; count++; }
-    if (advance(trial,1/90,start+t*1000,thickness,slippery,forceScale,elasticity,el('intensitySpeed').valueAsNumber)) {
+    if (advance(trial,1/90,start+t*1000,thickness,slippery,forceScale,elasticity,el('resistanceFill').valueAsNumber)) {
       el('forecast').textContent = count + (count === 1 ? ' swipe in ' : ' swipes in ') + t.toFixed(1) + ' s at ' + hz + '/s';
       return;
     }
@@ -277,6 +320,15 @@ function refreshForecast() {
   el('forecast').textContent = trial.phase === 'over' ? 'The resistance bar fills before this ball clears.' : 'This cadence does not clear the ball within two minutes.';
 }
 function draw(dt) {
+  const ascent = run.index + THREE.MathUtils.clamp((1 - (run.y - run.dip)) / 2, 0, 1);
+  const progressThroughCourse = ascent / finishIndex;
+  const cloudOpacity = THREE.MathUtils.smoothstep(progressThroughCourse, .50, .57) *
+    (1 - THREE.MathUtils.smoothstep(progressThroughCourse, .62, .80));
+  const clouds = el('clouds');
+  clouds.style.setProperty('--cloud-opacity', cloudOpacity);
+  if (cloudOpacity && !reducedMotion.matches) {
+    clouds.style.setProperty('--cloud-offset', (ascent - finishIndex / 2) * 32 + 'px');
+  }
   const progress = Math.min(1, (performance.now() - morphStart) / 1000);
   const blend = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
   const lost = run.phase === 'over';
@@ -468,6 +520,8 @@ function draw(dt) {
       } else if (planet?.naturalWidth) {
         ctx.globalAlpha = 1;
         ctx.drawImage(planet, -1, -1, 2, 2);
+      } else if (newBalls[kind]) {
+        ctx.drawImage(ballPortrait(kind), -1, -1, 2, 2);
       } else if (kind === 'gridiron') {
         ctx.fillStyle = '#fff0d4';
         for (const p of [-.73,.67]) ctx.fillRect(p,-1,.07,2);
@@ -600,7 +654,7 @@ function frame(now) {
         run.popCheckedIndex = run.index;
         playSample('pop');
       }
-      if (advance(run, dt / count, now, thickness, slippery, forceScale, elasticity, el('intensitySpeed').valueAsNumber)) {
+      if (advance(run, dt / count, now, thickness, slippery, forceScale, elasticity, el('resistanceFill').valueAsNumber)) {
         stopStretch();
         run.stretchSoundActive = false;
         viewRadius /= run.lastRatio;
@@ -739,6 +793,7 @@ window.addEventListener('touchend', e => {
 }, {passive:true});
 
 window.addEventListener('keydown', e => {
+  if (skyDialog.open) return;
   if (e.key === '~' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input,select,textarea,[contenteditable]')) {
     e.preventDefault();
     if (!e.repeat) toggleDebug();
@@ -840,7 +895,7 @@ async function dismissReplay(restart) {
   el('replay').focus({preventScroll:true});
 }
 el('cancel-replay').onclick = () => dismissReplay(false);
-el('intensitySpeed').oninput = () => { el('intensitySpeedVal').value = el('intensitySpeed').value + '×'; };
+el('resistanceFill').oninput = () => { el('resistanceFillVal').value = el('resistanceFill').value + '×'; };
 el('win-now').onclick = () => {
   const { elapsed, swipes } = run;
   el('debug').open = false;
@@ -852,7 +907,7 @@ el('win-now').onclick = () => {
 el('clear-data').onclick = () => {
   if (!window.confirm('Clear your best score, unlocked rings, and Debug settings?')) return;
   try {
-    for (const storageKey of [key, collectionKey, settingsKey, muteKey]) localStorage.removeItem(storageKey);
+    for (const storageKey of [key, collectionKey, settingsKey, skyKey, muteKey]) localStorage.removeItem(storageKey);
     location.reload();
   } catch {
     el('clear-data-status').textContent = 'Could not clear saved game data.';
@@ -913,7 +968,7 @@ el('debug').addEventListener('input', () => {
 });
 el('copy').onclick = async () => {
   const params = JSON.stringify({
-    game: 'Ring & Balls v2', intensityGainMultiplier: el('intensitySpeed').valueAsNumber, ringElasticityPercent: el('elastic').valueAsNumber, ringColorIntensityPercent: el('tintStrength').valueAsNumber, ringOpeningDiameterPercent: el('bore').valueAsNumber, ringThicknessPercent: el('thick').valueAsNumber,
+    game: 'Ring & Balls v2', resistanceFillMultiplier: el('resistanceFill').valueAsNumber, ringElasticityPercent: el('elastic').valueAsNumber, ringColorIntensityPercent: el('tintStrength').valueAsNumber, ringOpeningDiameterPercent: el('bore').valueAsNumber, ringThicknessPercent: el('thick').valueAsNumber,
     difficultySlope: el('slope').valueAsNumber, difficulty: el('difficulty').valueAsNumber, difficultyCurve: difficultyCurve.value, slipperyPercent: el('slip').valueAsNumber, forceScale,
     nextBallSizeIncreasePercent: el('growth').valueAsNumber, cameraZoomPercent: el('zoom').valueAsNumber, arcPercent: el('arc').valueAsNumber, startingDiameterCm: el('size').valueAsNumber, testSwipesPerSecond: el('cadence').valueAsNumber
   }, null, 2);
