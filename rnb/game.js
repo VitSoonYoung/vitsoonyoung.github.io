@@ -1,5 +1,5 @@
 import { enableAudio, muted, muteKey, toggleMute, stopStretch, playSample, playCue } from './audio.js';
-import { milestones, ringNames, railPosition, unlockLevel, elapsedText } from './progress.js';
+import { milestones, ringNames, ringIDs, railPosition, unlockLevel, elapsedText } from './progress.js';
 import { chainScale, isOversized, ballColor, skyBodies, finishIndex } from './chain.js';
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
@@ -62,12 +62,17 @@ function paintScores(now) {
 }
 let pointer;
 const collectionKey = 'ring-and-balls-v2-collection';
-let collection = { level:0, selected:0, fresh:[] };
+// Rewarded unlocks are stored by stable ring ID independently of progression.
+const nativeBridge = window.webkit?.messageHandlers?.ringNative;
+const nativeMessage = message => nativeBridge?.postMessage(message);
+let collection = { level:0, selected:0, fresh:[], rewarded:[] };
 try {
   const data = JSON.parse(localStorage.getItem(collectionKey));
   if (data && Number.isInteger(data.level) && data.level >= 0 && data.level < milestones.length) {
     collection.level = data.level;
-    collection.selected = Math.min(data.level, Math.max(0, Number(data.selected) || 0));
+    collection.rewarded = Array.isArray(data.rewarded) ? data.rewarded.filter(id => typeof id === 'string') : [];
+    const selected = Math.min(ringNames.length - 1, Math.max(0, Number(data.selected) || 0));
+    collection.selected = selected <= data.level || collection.rewarded.includes(ringIDs[selected]) ? selected : 0;
     collection.fresh = Array.isArray(data.fresh) ? data.fresh : [];
   }
 } catch {}
@@ -204,21 +209,39 @@ function updateHud() {
   }
   el('units').textContent = number(Math.abs(run.lastImpulse)) + (run.lastImpulse > 0 ? ' ↓' : run.lastImpulse < 0 ? ' ↑' : '');
 }
+function ringUnlocked(index) {
+  return index <= collection.level || collection.rewarded.includes(ringIDs[index]);
+}
 function updatePicker() {
   const choosing = !run.started && !practice && run.phase !== 'over';
+  const limit = nativeBridge ? ringNames.length - 1 : collection.level;
   el('prev-ring').hidden = theme <= 0;
-  el('next-ring').hidden = theme >= collection.level;
-  el('picker').hidden = !choosing || collection.level === 0;
+  el('next-ring').hidden = theme >= limit;
+  el('picker').hidden = !choosing || limit === 0;
+  el('unlock-ring').hidden = !nativeBridge || !choosing || ringUnlocked(theme);
   el('new-tag').hidden = !choosing || !collection.fresh.includes(theme);
 }
 function selectRing(direction) {
-  if (run.started || practice || collection.level < 1) return;
-  collection.selected = Math.max(0, Math.min(collection.level, theme + direction));
-  saveCollection();
-  setTheme(collection.selected);
+  if (run.started || practice) return;
+  const limit = nativeBridge ? ringNames.length - 1 : collection.level;
+  const next = Math.max(0, Math.min(limit, theme + direction));
+  setTheme(next);
+  if (ringUnlocked(next)) { collection.selected = next; saveCollection(); }
   tagVelocity += direction * 2;
   updatePicker();
 }
+el('unlock-ring').onclick = () => nativeMessage({action:'rewardRing', id:ringIDs[theme]});
+window.ringRewardGranted = id => {
+  const index = ringIDs.indexOf(id);
+  if (index < 0 || ringUnlocked(index)) return;
+  collection.rewarded.push(id);
+  collection.selected = index;
+  collection.fresh.push(index);
+  saveCollection();
+  setTheme(index);
+  updatePicker();
+};
+el('debug-remove-ads').onchange = e => nativeMessage({action:'debugRemoveAds', enabled:e.target.checked});
 function refreshForecast() {
   if (!el('debug').open) return;
   const progress = run.index / finishIndex;
@@ -617,6 +640,7 @@ function frame(now) {
   if (run.phase === 'over' || run.phase === 'won') {
     if (endedAt === null) {
       endedAt = now;
+      if (!practice) nativeMessage({action:'gameEnded'});
       stopStretch();
       if (run.phase === 'over') playSample('explode');
       if (run.phase === 'over' && !reducedMotion.matches) burstRing();
@@ -640,8 +664,72 @@ function frame(now) {
   draw(dt);
   requestAnimationFrame(frame);
 }
-function act(units) { input(run, units, performance.now(), el('difficulty').valueAsNumber); updateHud(); }
+function act(units) {
+  if (nativeBridge && !run.started && !ringUnlocked(theme)) return;
+  const previousPhase = run.phase;
+  input(run, units, performance.now(), el('difficulty').valueAsNumber);
+  if (previousPhase === 'ready' && run.phase === 'playing') nativeMessage({action:'gameStarted'});
+  updateHud();
+}
+const debugMenu = el('debug');
+function toggleDebug() {
+  debugMenu.hidden = !debugMenu.hidden;
+  debugMenu.open = !debugMenu.hidden;
+  testHeld = false;
+}
+
+let debugTouches = new Map();
+let debugTapStarted = 0;
+let debugTapPeak = 0;
+let debugTapValid = false;
+let lastDebugTap = -Infinity;
+
+window.addEventListener('touchstart', e => {
+  if (e.touches.length === e.changedTouches.length) {
+    debugTouches.clear();
+    debugTapStarted = e.timeStamp;
+    debugTapPeak = 0;
+    debugTapValid = true;
+  }
+  for (const touch of e.changedTouches) {
+    debugTouches.set(touch.identifier, touch);
+  }
+  debugTapPeak = Math.max(debugTapPeak, e.touches.length);
+  if (debugTouches.size > 5) debugTapValid = false;
+  if (e.touches.length > 1) pointer = undefined;
+}, {passive:true});
+window.addEventListener('touchmove', e => {
+  for (const touch of e.changedTouches) {
+    const start = debugTouches.get(touch.identifier);
+    if (start && Math.hypot(touch.clientX - start.clientX, touch.clientY - start.clientY) > 16) {
+      debugTapValid = false;
+    }
+  }
+}, {passive:true});
+window.addEventListener('touchcancel', () => {
+  debugTapValid = false;
+  lastDebugTap = -Infinity;
+}, {passive:true});
+window.addEventListener('touchend', e => {
+  if (e.touches.length) return;
+  if (!debugTapValid || debugTapPeak !== 5 || debugTouches.size !== 5 || e.timeStamp - debugTapStarted > 350) {
+    lastDebugTap = -Infinity;
+    return;
+  }
+  if (debugTapStarted - lastDebugTap <= 450) {
+    toggleDebug();
+    lastDebugTap = -Infinity;
+  } else {
+    lastDebugTap = e.timeStamp;
+  }
+}, {passive:true});
+
 window.addEventListener('keydown', e => {
+  if (e.key === '~' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input,select,textarea,[contenteditable]')) {
+    e.preventDefault();
+    if (!e.repeat) toggleDebug();
+    return;
+  }
   if (replayDialog.open || !['ArrowDown','ArrowUp'].includes(e.key) || e.target.closest('input,select,textarea')) return;
   e.preventDefault();
   if (e.repeat) return;
@@ -667,12 +755,18 @@ arena.addEventListener('pointerup', e => {
   if (!run.started && Math.abs(dx)>30 && Math.abs(dx)>1.4*Math.abs(dy)) {
     pointer=undefined; selectRing(dx<0?1:-1); return;
   }
+  if (nativeBridge && !run.started && !ringUnlocked(theme)) {
+    pointer = undefined;
+    el('status').textContent = 'Unlock this ring or select an unlocked ring to play.';
+    return;
+  }
   const units = swipe(dx, Math.abs(dy), e.timeStamp-pointer.t, arena.clientHeight);
   pointer = undefined;
   if (units > 0) act(Math.sign(dy) * units);
 });
 arena.addEventListener('lostpointercapture', () => { pointer = undefined; });
 function reset(index = 0, chain = null) {
+  nativeMessage({action:'gameReset'});
   stopStretch();
   endedAt = null; testHeld = false; unlockUntil = 0;
   el('restart').hidden = true;
@@ -751,7 +845,7 @@ el('clear-data').onclick = () => {
   }
 };
 el('clear-rings').onclick = () => {
-  collection = {level:0, selected:0, fresh:[]};
+  collection = {level:0, selected:0, fresh:[], rewarded:[]};
   previewRing = null;
   saveCollection();
   reset();

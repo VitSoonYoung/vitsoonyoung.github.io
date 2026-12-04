@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9f5"><title>Ring &amp; Balls · Arcade</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<details id="debug"><summary><svg viewBox="0 0 24 24"><path d="M4 8h6m4 0h6M4 16h10m4 0h2"/><circle cx="12" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg> Debug</summary>
+<details id="debug" hidden><summary><svg viewBox="0 0 24 24"><path d="M4 8h6m4 0h6M4 16h10m4 0h2"/><circle cx="12" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg> Debug</summary>
 <div class="settings"><label>Preview ring <select id="preview-ring"></select></label><label>Jump to progress <select id="progress-jump"><option disabled selected>Choose a checkpoint</option></select></label><label>Ring opening diameter <output id="boreVal">50%</output><input id="bore" type="range" min="50" max="110" step="1" value="50"></label><label>Elasticity sensitivity <output id="elasticVal">75%</output><input id="elastic" type="range" min="0" max="100" step="1" value="75"></label><label>Ring color intensity <output id="tintStrengthVal">65%</output><input id="tintStrength" type="range" min="0" max="100" step="1" value="65"></label><label>Ring thickness <output id="thickVal">240%</output><input id="thick" type="range" min="50" max="300" step="5" value="240"></label>
 <label>Slippery <output id="slipVal">100%</output><input id="slip" type="range" min="0" max="100" value="100"></label>
 <label>Base difficulty slope <output id="slopeVal">5</output><input id="slope" type="range" min="0" max="10" step=".1" value="5"></label>
@@ -15,6 +15,7 @@
 <label>Camera zoom <output id="zoomVal">Auto</output><input id="zoom" type="range" min="-1" max="100" value="-1"></label>
 <label>Next ball size increase <output id="growthVal">10%</output><input id="growth" type="range" min="0" max="20" step=".5" value="10"></label>
 <label>Arc <output id="arcVal">100%</output><input id="arc" type="range" min="0" max="100" value="100"></label>
+<label><input id="debug-remove-ads" type="checkbox"> Debug: Remove Ads</label>
 <div class="power"><span class="label">Last impulse</span><b id="units">0</b></div>
 <button id="win-now" type="button">Win immediately</button><button id="clear-data" type="button">Clear game data</button><span id="clear-data-status" role="status"></span><button id="clear-rings" type="button">Clear unlocked rings</button><label>Intensity gain <output id="intensitySpeedVal">2×</output><input id="intensitySpeed" type="range" min=".25" max="5" step=".05" value="2"></label><label>Test swipes per second <output id="cadenceVal">2.5/s</output><input id="cadence" type="range" min="1" max="6" step=".25" value="2.5"></label>
 <small>Hold ↓ with Debug open to test this cadence.</small><p id="forecast"></p>
@@ -26,6 +27,7 @@
 <div id="rail" role="progressbar" aria-label="Journey to Uranus" aria-valuemin="0" aria-valuemax="100"><i id="rail-fill"></i><i class="origin"></i><i class="sun" title="Uranus">♅</i><i id="traveler"></i></div>
 <div id="strain" role="progressbar" aria-label="Ring intensity" aria-valuemin="0" aria-valuemax="100"><i></i></div>
 <div id="unlock" role="status"></div><div id="new-tag" hidden>NEW</div>
+<button id="unlock-ring" type="button" hidden>Watch ad to unlock this ring</button>
 <div id="picker" hidden><button id="prev-ring" aria-label="Previous ring">‹</button><button id="next-ring" aria-label="Next ring">›</button></div>
 <div class="cue hud"><span>Swipe down<b aria-hidden="true">↓</b></span></div>
 <button id="mute" type="button" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>
