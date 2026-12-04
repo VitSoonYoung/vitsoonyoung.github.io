@@ -5,7 +5,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { designs, ballStretch, ballPortrait, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
 import { baseEntryTime, defaultDifficultyCurve, difficultyScale, discoDurationMs, createRun, input, advance, restOpening, contactOpening, swipe, spacing } from './motion.js';
-import { cloudSprite, paintSky, populateClouds, skyStyles } from './sky.js';
+import { paintSky, populateClouds, skyStyles } from './sky.js';
 import { defaultSlope, parameterNames, savedPreset } from './settings.js';
 
 const el = id => document.getElementById(id);
@@ -54,9 +54,8 @@ const skyKey = 'ring-and-balls-sky-style';
 const skyDialog = el('sky-dialog');
 let skyStyle = skyStyles[0];
 let paintedMilestone = -1;
-let cloudLayoutSeed = Math.floor(Math.random() * 2 ** 32);
 const clouds = el('clouds');
-let currentCloudStyle;
+populateClouds(clouds);
 try { skyStyle = skyStyles.find(style => style.id === localStorage.getItem(skyKey)) ?? skyStyle; } catch {}
 const skyButtons = skyStyles.map(style => {
   const button = document.createElement('button');
@@ -64,13 +63,10 @@ const skyButtons = skyStyles.map(style => {
   const swatch = document.createElement('span');
   swatch.className = 'sky-swatch';
   swatch.setAttribute('aria-hidden', 'true');
-  const sprite = document.createElement('img');
-  sprite.alt = '';
-  sprite.src = cloudSprite(style.id);
+  const sprite = document.createElement('i');
+  sprite.className = 'cloud-puff';
   swatch.append(sprite);
-  const cloudName = document.createElement('small');
-  cloudName.textContent = style.clouds;
-  button.append(swatch, style.name, cloudName);
+  button.append(swatch, style.name);
   button.onclick = () => {
     skyStyle = style;
     paintedMilestone = -1;
@@ -265,13 +261,9 @@ function updateHud() {
   el('units').textContent = number(Math.abs(run.lastImpulse)) + (run.lastImpulse > 0 ? ' ↓' : run.lastImpulse < 0 ? ' ↑' : '');
 }
 function updateSky() {
-  if (currentCloudStyle !== skyStyle) {
-    populateClouds(clouds, skyStyle, cloudLayoutSeed);
-    currentCloudStyle = skyStyle;
-  }
   const milestone = unlockLevel(run.score);
   if (milestone !== paintedMilestone) {
-    paintSky(el('sky'), skyStyle, milestone);
+    paintSky(el('sky'), skyStyle, milestone, clouds);
     paintedMilestone = milestone;
   }
   arena.style.setProperty('--space-depth', THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
@@ -862,8 +854,7 @@ function reset(index = 0, chain = null) {
   victoryBursts = 0;
 
   displayedOpening = null;
-  cloudLayoutSeed = Math.floor(Math.random() * 2 ** 32);
-  currentCloudStyle = undefined;
+  populateClouds(clouds);
   practice = index > 0;
   run = newRun();
   if (index) {
