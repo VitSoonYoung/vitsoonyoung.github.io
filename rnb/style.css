@@ -32,7 +32,7 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 .cue{bottom:max(var(--pad),env(safe-area-inset-bottom))}
 .settings .power{width:100%;margin-bottom:14px}
 .current,.best{filter:none;text-shadow:none;color:#fffaf9}
-.current strong,.best strong{filter:blur(clamp(.7px,.12vw,1.6px));opacity:.84;line-height:.92}
+.current strong,.best strong,#end-title{filter:blur(clamp(.7px,.12vw,1.6px));opacity:.84;line-height:.92}
 .current strong{font-size:clamp(48px,min(12vw,16vh),160px)}
 .best strong{font-size:clamp(38px,min(8vw,11vh),108px)}
 .current strong small,.best strong small,#result strong small{display:block;font-size:.46em;line-height:1.2;letter-spacing:0;margin-top:.15em}
@@ -81,6 +81,9 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 #new-tag:before{content:'';position:absolute;left:3px;bottom:100%;height:11px;width:1px;background:#725764}
 .current{left:var(--pad);transform:translate(0,0);transition:top 1s ease-in-out,left 1s ease-in-out,transform 1s ease-in-out}
 .finished .current{z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+#end-title{visibility:hidden;z-index:6;inset:max(var(--pad),calc(env(safe-area-inset-top) + 12px)) 12px auto;
+  margin:0;text-align:center;color:#fffaf9;font-size:clamp(34px,min(10vw,12vh),124px);font-weight:720;letter-spacing:-.075em}
+.finished #end-title{visibility:visible}
 .finished .current .label{justify-content:center}.finished .cue,.finished #picker,.finished #unlock{visibility:hidden}
 #result{background:#64364746;backdrop-filter:blur(6px)}
 #restart{position:absolute;top:64%;margin:0}#restart[hidden]{display:none}
@@ -128,7 +131,7 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#restart{animation:none}}
 
 .best .label{filter:blur(.65px)}
-#strain i{border-radius:inherit;background:#ff85ba;filter:blur(1px);transition:background-color .85s cubic-bezier(.65,0,.35,1)}
+#strain i{border-radius:inherit;background:#ffd83d;filter:blur(1px);transition:background-color .85s cubic-bezier(.65,0,.35,1)}
 #rail{width:2px}
 #rail-fill{width:100%;border-radius:inherit;background:white}
 #rail .origin,#traveler{background:white}
@@ -183,14 +186,44 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 #sky,.sky-swatch{background:radial-gradient(ellipse at 52% 42%,var(--sky-light),var(--sky-edge) 96%)}
 #sky{position:absolute;inset:0;pointer-events:none;transition:--sky-light 1s,--sky-edge 1s}
 #clouds{position:absolute;inset:0;overflow:hidden;opacity:var(--cloud-opacity,0);pointer-events:none}
-#clouds i{position:absolute;inset:-12% auto -12% 0;width:34%;filter:blur(14px);
-  background-image:radial-gradient(ellipse 65% 17% at 4% 15%,#fff9,transparent),
-    radial-gradient(ellipse 45% 12% at 12% 30%,#fff7,transparent),
-    radial-gradient(ellipse 65% 16% at 2% 63%,#fff9,transparent),
-    radial-gradient(ellipse 46% 10% at 18% 81%,#fff6,transparent);
-  background-size:100% 420px;background-repeat:repeat-y;background-position:0 var(--cloud-offset,0px);
-  mask-image:linear-gradient(90deg,#000,transparent 95%)}
-#clouds i+i{left:auto;right:0;scale:-1 1;background-position:0 calc(120px + var(--cloud-offset,0px)*.64)}
+/* The game and picker use the same cloud patterns at different scales. */
+.cloud-field>i{position:absolute;inset:-12% auto -12% 0;width:var(--cloud-width,40%);filter:blur(var(--cloud-blur,12px));
+  background-image:var(--cloud-pattern);background-size:100% var(--cloud-repeat,420px);background-repeat:repeat-y;
+  background-position:0 var(--cloud-offset,0px);mask-image:linear-gradient(90deg,#000 15%,transparent 98%);
+  transform:rotate(var(--cloud-slant,0deg));transform-origin:left center;pointer-events:none}
+.cloud-field>i+i{left:auto;right:0;scale:-1 1;transform-origin:right center;
+  background-position:0 calc(var(--cloud-repeat,420px) * .35 + var(--cloud-offset,0px) * .64)}
+.cloud-field[data-sky=rose]{--cloud-pattern:
+  radial-gradient(ellipse 57% 16% at 20% 20%,#fff9,transparent),
+  radial-gradient(ellipse 38% 17% at 41% 16%,#fff8,transparent),
+  radial-gradient(ellipse 60% 15% at 18% 67%,#fff9,transparent),
+  radial-gradient(ellipse 43% 19% at 42% 61%,#fff8,transparent)}
+.cloud-field[data-sky=peach]{--cloud-width:47%;--cloud-pattern:
+  radial-gradient(ellipse 88% 10% at 16% 29%,#fff9,transparent),
+  radial-gradient(ellipse 64% 5% at 44% 33%,#fff8,transparent),
+  radial-gradient(ellipse 96% 13% at 11% 81%,#fff9,transparent),
+  radial-gradient(ellipse 64% 5% at 43% 87%,#fff8,transparent)}
+.cloud-field[data-sky=mint]{--cloud-width:46%;--cloud-pattern:
+  radial-gradient(ellipse 60% 31% at 8% 22%,#edfff8a8,transparent),
+  radial-gradient(ellipse 72% 28% at 12% 70%,#edfff897,transparent),
+  radial-gradient(ellipse 49% 15% at 37% 59%,#edfff85e,transparent)}
+.cloud-field[data-sky=blue]{--cloud-width:49%;--cloud-slant:-10deg;--cloud-pattern:
+  radial-gradient(ellipse 60% 5% at 34% 23%,#f4fbffc7,transparent),
+  radial-gradient(ellipse 53% 3% at 48% 28%,#f4fbff9e,transparent),
+  radial-gradient(ellipse 62% 5% at 24% 70%,#f4fbffc7,transparent),
+  radial-gradient(ellipse 55% 3% at 45% 75%,#f4fbff9e,transparent)}
+.cloud-field[data-sky=lilac]{--cloud-pattern:
+  radial-gradient(ellipse 35% 9% at 16% 15%,#fbf4ffc4,transparent),
+  radial-gradient(ellipse 32% 7% at 38% 24%,#fbf4ffac,transparent),
+  radial-gradient(ellipse 39% 9% at 20% 35%,#fbf4ff98,transparent),
+  radial-gradient(ellipse 38% 9% at 25% 64%,#fbf4ffc4,transparent),
+  radial-gradient(ellipse 34% 7% at 43% 73%,#fbf4ffac,transparent),
+  radial-gradient(ellipse 41% 9% at 17% 83%,#fbf4ff98,transparent)}
+.cloud-field[data-sky=twilight]{--cloud-width:47%;--cloud-slant:8deg;--cloud-pattern:
+  radial-gradient(ellipse 81% 7% at 20% 24%,#e7eaffd4,transparent),
+  radial-gradient(ellipse 70% 14% at 25% 19%,#a9b6f28c,transparent),
+  radial-gradient(ellipse 90% 7% at 25% 68%,#e7eaffd4,transparent),
+  radial-gradient(ellipse 79% 16% at 18% 62%,#a9b6f28c,transparent)}
 #choose-sky{position:fixed;z-index:5;left:clamp(18px,3.3vw,56px);bottom:calc(16px + env(safe-area-inset-bottom));margin:0;padding:8px 14px;background:#38273b99;cursor:pointer}
 #sky-dialog{width:min(540px,calc(100% - 32px));box-sizing:border-box;border:0;border-radius:24px;padding:22px;color:#392337;background:#fff9f6;text-align:center;box-shadow:0 20px 50px #37264455}
 #sky-dialog::backdrop{background:#31283b70;backdrop-filter:blur(6px)}
@@ -199,5 +232,6 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 #sky-options button{margin:0;padding:5px 5px 8px;border-radius:12px;border:2px solid transparent;background:#f2e8ee;color:inherit;font-size:14px;cursor:pointer}
 #sky-options button[aria-pressed=true]{border-color:#934473;background:#f5ddeb}
 .sky-swatch{display:block;position:relative;overflow:hidden;border-radius:8px;height:clamp(44px,14vw,80px);margin-bottom:5px}
-.sky-swatch::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 2% 63%,#fffc,transparent 29%),radial-gradient(ellipse at 98% 29%,#fffb,transparent 31%);filter:blur(4px)}
+#sky-options small{display:block;margin-top:3px;font-size:12px;color:#654d60}
+.sky-swatch.cloud-field{--cloud-repeat:70px;--cloud-blur:1.5px}
 @media(prefers-reduced-motion:reduce){#sky{transition:none}}

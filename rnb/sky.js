@@ -1,11 +1,11 @@
 const milestoneHues = [333, 18, 42, 147, 183, 211, 258, 290, 326, 230];
 export const skyStyles = [
-  { id:'rose', name:'Rose Dawn', shift:0, light:88, edge:72 },
-  { id:'peach', name:'Peach Haze', shift:48, light:91, edge:75 },
-  { id:'mint', name:'Mint Mist', shift:177, light:88, edge:69 },
-  { id:'blue', name:'Blue Hour', shift:239, light:84, edge:63 },
-  { id:'lilac', name:'Lilac Drift', shift:293, light:89, edge:71 },
-  { id:'twilight', name:'Twilight', shift:330, light:76, edge:51 },
+  { id:'rose', name:'Rose Dawn', clouds:'Cotton puffs', shift:0, light:88, edge:72 },
+  { id:'peach', name:'Peach Haze', clouds:'Low banks', shift:48, light:91, edge:75 },
+  { id:'mint', name:'Mint Mist', clouds:'Veils of mist', shift:177, light:88, edge:69 },
+  { id:'blue', name:'Blue Hour', clouds:'High wisps', shift:239, light:84, edge:63 },
+  { id:'lilac', name:'Lilac Drift', clouds:'Scattered ripples', shift:293, light:89, edge:71 },
+  { id:'twilight', name:'Twilight', clouds:'Silver ribbons', shift:330, light:76, edge:51 },
 ];
 
 export function paintSky(layer, style, milestone) {

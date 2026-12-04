@@ -57,9 +57,13 @@ const skyButtons = skyStyles.map(style => {
   const button = document.createElement('button');
   button.type = 'button';
   const swatch = document.createElement('span');
-  swatch.className = 'sky-swatch';
+  swatch.className = 'sky-swatch cloud-field';
+  swatch.dataset.sky = style.id;
   swatch.setAttribute('aria-hidden', 'true');
-  button.append(swatch, style.name);
+  swatch.append(document.createElement('i'), document.createElement('i'));
+  const cloudName = document.createElement('small');
+  cloudName.textContent = style.clouds;
+  button.append(swatch, style.name, cloudName);
   button.onclick = () => {
     skyStyle = style;
     paintedMilestone = -1;
@@ -257,6 +261,7 @@ function updateSky() {
   const milestone = unlockLevel(run.score);
   if (milestone !== paintedMilestone) {
     paintSky(el('sky'), skyStyle, milestone);
+    el('clouds').dataset.sky = skyStyle.id;
     paintedMilestone = milestone;
   }
   arena.style.setProperty('--space-depth', THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
