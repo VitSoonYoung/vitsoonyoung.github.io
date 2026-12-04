@@ -1,4 +1,5 @@
 export const defaultSlope = 40;
+export const defaultResistanceFill = 4;
 
 // Map the Debug controls to the keys used in copied parameters.
 export const parameterNames = {

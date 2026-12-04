@@ -1,5 +1,5 @@
 import { makeChain, chainScale, isOversized, finishIndex } from './chain.js';
-import { defaultSlope } from './settings.js';
+import { defaultResistanceFill, defaultSlope } from './settings.js';
 // Positions and velocities use the active ball's radius as their unit.
 export const growth = 1.1;
 export const spacing = (a, b) => a + b + 0.1 * Math.min(a, b);
@@ -76,7 +76,7 @@ export function contactOpening(radius, height, thickness) {
   const tube = 0.13 * thickness;
   return Math.sqrt(Math.max(0, (radius + tube) ** 2 - height ** 2)) - tube;
 }
-export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale = 2, elasticity = .75, resistanceFill = 3) {
+export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale = 2, elasticity = .75, resistanceFill = defaultResistanceFill) {
   if (run.phase !== 'playing') return false;
   const frameDt = dt;
   dt *= .32;
