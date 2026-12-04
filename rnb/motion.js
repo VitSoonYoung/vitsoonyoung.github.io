@@ -4,6 +4,7 @@ export const growth = 1.1;
 export const spacing = (a, b) => a + b + 0.1 * Math.min(a, b);
 export const kinds = ['satin', 'fuzz', 'orange', 'tennis', 'satin', 'orange', 'soccer', 'fuzz'];
 export const discoDurationMs = 8000;
+export const baseEntryTime = (progress, slope = 5) => .12 + slope * progress;
 export const referenceRate = 2.5;
 export const intensityLimit = index => 3 + 57 * index / finishIndex;
 export function createRun(start = 1, ringDiameter = .50) {
@@ -120,9 +121,7 @@ export function advance(run, dt, now, thickness = 2.4, slippery = 1, forceScale 
     const loadWeight = depth * depth * (3 - 2 * depth);
     const progress = run.index / finishIndex;
     const finale = Math.max(0, (run.index - (finishIndex - 5)) / 5);
-    // Add sustained resistance around midcourse and taper it toward the finale.
-    const midcourseLoad = 2.2 * Math.sin(Math.PI * progress) ** 2 * progress;
-    const normalEntryTime = .12 + 5 * progress ** 2 + midcourseLoad;
+    const normalEntryTime = baseEntryTime(progress, run.slope);
     // Establish oversized resistance early, then let the existing size curve take over.
     const earlyLoad = Math.max(0, 1 - progress / .65) ** 2;
     const entryTime = isOversized(ball) ? normalEntryTime * 2.5 + 2.8 * earlyLoad : normalEntryTime;

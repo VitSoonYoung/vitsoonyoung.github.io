@@ -281,9 +281,9 @@ export function deepenRingColor(color, strength) {
 }
 
 export function ringHeightScale(opening, rest, progress) {
-  const relaxed = 1 - .16 * THREE.MathUtils.smoothstep(progress, 0, 1);
+  const relaxed = 1 - .48 * THREE.MathUtils.smoothstep(progress, 0, 1);
   const extension = THREE.MathUtils.smoothstep(opening / rest, 1, 2.6);
-  return relaxed - .20 * extension;
+  return relaxed * (1 - .20 * extension);
 }
 
 export function makeRing(palettes) {

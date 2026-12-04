@@ -4,7 +4,7 @@ import { chainScale, isOversized, ballColor, skyBodies, finishIndex } from './ch
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { designs, ballStretch, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
-import { discoDurationMs, createRun, input, advance, restOpening, contactOpening, intensityLimit, swipe, spacing } from './motion.js';
+import { baseEntryTime, discoDurationMs, createRun, input, advance, restOpening, contactOpening, intensityLimit, swipe, spacing } from './motion.js';
 
 const el = id => document.getElementById(id);
 const arena = el('arena');
@@ -32,7 +32,7 @@ const key = 'ring-and-balls-v2-best-cm';
 let best = 0;
 try { best = Math.max(0, Number(localStorage.getItem(key)) || 0); } catch {}
 const settingsKey = 'ring-and-balls-v2-settings';
-const sliders = { intensitySpeed:'×', cadence: '/s', growth: '%', elastic: '%', tintStrength: '%', bore: '%', thick: '%', slip: '%', force: '×', size: ' cm', arc: '%', difficulty: '×', zoom: '%' };
+const sliders = { slope:"", intensitySpeed:'×', cadence: '/s', growth: '%', elastic: '%', tintStrength: '%', bore: '%', thick: '%', slip: '%', force: '×', size: ' cm', arc: '%', difficulty: '×', zoom: '%' };
 let saved;
 try { saved = JSON.parse(localStorage.getItem(settingsKey)); } catch {}
 for (const [id, unit] of Object.entries(sliders)) {
@@ -193,6 +193,7 @@ function populateStars() {
 }
 populateStars();
 function updateHud() {
+  run.slope = el('slope').valueAsNumber;
   arena.style.setProperty('--space-depth',THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
   el('body-name').textContent = '';
   if (scoreTarget !== run.score) {
@@ -220,6 +221,12 @@ function selectRing(direction) {
 }
 function refreshForecast() {
   if (!el('debug').open) return;
+  const progress = run.index / finishIndex;
+  const graphY = fraction => 63 - 56 * baseEntryTime(fraction, run.slope) / 10.12;
+  el('curve-line').setAttribute('d', 'M8 ' + graphY(0) + ' L212 ' + graphY(1));
+  el('curve-point').setAttribute('cx', 8 + 204 * progress);
+  el('curve-point').setAttribute('cy', graphY(progress));
+  el('curve-graph').setAttribute('aria-label', 'Linear base resistance from 0.12 to ' + baseEntryTime(1, run.slope).toFixed(2));
   const hz = el('cadence').valueAsNumber;
   const trial = { ...run, phase:'playing', forecast:true };
   const start = performance.now();
@@ -770,6 +777,10 @@ el('bore').oninput = () => {
 el('thick').oninput = () => { thickness = Number(el('thick').value) / 100; el('thickVal').value = el('thick').value + '%'; };
 
 el('slip').oninput = () => { slippery = el('slip').valueAsNumber / 100; el('slipVal').value = el('slip').value + '%'; };
+el('slope').oninput = () => {
+  run.slope = el('slope').valueAsNumber;
+  el('slopeVal').value = run.slope.toFixed(1);
+};
 el('difficulty').oninput = () => { el('difficultyVal').value = el('difficulty').value + '×'; };
 el('force').oninput = () => { forceScale = el('force').valueAsNumber; el('forceVal').value = forceScale + '×'; };
 
@@ -790,7 +801,7 @@ el('debug').addEventListener('input', () => {
 el('copy').onclick = async () => {
   const params = JSON.stringify({
     game: 'Ring & Balls v2', intensityGainMultiplier: el('intensitySpeed').valueAsNumber, ringElasticityPercent: el('elastic').valueAsNumber, ringColorIntensityPercent: el('tintStrength').valueAsNumber, ringOpeningDiameterPercent: el('bore').valueAsNumber, ringThicknessPercent: el('thick').valueAsNumber,
-    difficulty: el('difficulty').valueAsNumber, slipperyPercent: el('slip').valueAsNumber, forceScale,
+    difficultySlope: el('slope').valueAsNumber, difficulty: el('difficulty').valueAsNumber, slipperyPercent: el('slip').valueAsNumber, forceScale,
     nextBallSizeIncreasePercent: el('growth').valueAsNumber, cameraZoomPercent: el('zoom').valueAsNumber, arcPercent: el('arc').valueAsNumber, startingDiameterCm: el('size').valueAsNumber, testSwipesPerSecond: el('cadence').valueAsNumber
   }, null, 2);
   const field = el('params');
