@@ -184,24 +184,12 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 @property --sky-light{syntax:"<color>";inherits:false;initial-value:#ffd1de}
 @property --sky-edge{syntax:"<color>";inherits:false;initial-value:#ee94bc}
 @property --cloud-color{syntax:"<color>";inherits:true;initial-value:#ffe9f4}
-#sky,.sky-swatch{background:radial-gradient(ellipse at 52% 42%,var(--sky-light),var(--sky-edge) 96%)}
+#sky{background:radial-gradient(ellipse at 52% 42%,var(--sky-light),var(--sky-edge) 96%)}
 #sky{position:absolute;inset:0;pointer-events:none;transition:--sky-light 1s,--sky-edge 1s}
 #clouds{position:absolute;inset:0;overflow:hidden;opacity:var(--cloud-opacity,0);pointer-events:none;transition:--cloud-color 1s}
-/* Duplicate each strip to keep its clouds continuous as the parallax wraps. */
-.cloud-track{position:absolute;inset:0;transform:translateY(var(--offset,0%));will-change:transform}
-.cloud-track.cloud-previous{transform:translateY(calc(var(--offset,0%) - 100%))}
-.cloud-puff{--cloud-art:url('./clouds/bubble.webp');display:block;position:absolute;aspect-ratio:4/3;pointer-events:none;
+.cloud-puff{--cloud-art:url('./clouds/bubble.webp');display:block;position:absolute;top:0;aspect-ratio:4/3;pointer-events:none;
+  transform:translateY(var(--cloud-y,0px)) translateY(-50%) rotate(var(--cloud-angle,0deg));
   background:var(--cloud-art) center/contain no-repeat,var(--cloud-color);background-blend-mode:multiply;
-  -webkit-mask:var(--cloud-art) center/contain no-repeat;mask:var(--cloud-art) center/contain no-repeat}
-.cloud-far{--offset:var(--far-offset,0%);opacity:.45;filter:blur(clamp(4px,.85vw,12px))}
-.cloud-near{--offset:var(--near-offset,0%);opacity:.65;filter:blur(clamp(3px,.55vw,8px))}
-#choose-sky{position:fixed;z-index:5;left:clamp(18px,3.3vw,56px);bottom:calc(16px + env(safe-area-inset-bottom));margin:0;padding:8px 14px;background:#38273b99;cursor:pointer}
-#sky-dialog{width:min(540px,calc(100% - 32px));box-sizing:border-box;border:0;border-radius:24px;padding:22px;color:#392337;background:#fff9f6;text-align:center;box-shadow:0 20px 50px #37264455}
-#sky-dialog::backdrop{background:#31283b70;backdrop-filter:blur(6px)}
-#sky-dialog h2{font-size:25px;letter-spacing:-.04em}
-#sky-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-#sky-options button{margin:0;padding:5px 5px 8px;border-radius:12px;border:2px solid transparent;background:#f2e8ee;color:inherit;font-size:14px;cursor:pointer}
-#sky-options button[aria-pressed=true]{border-color:#934473;background:#f5ddeb}
-.sky-swatch{display:block;position:relative;overflow:hidden;border-radius:8px;height:clamp(44px,14vw,80px);margin-bottom:5px}
-.sky-swatch .cloud-puff{inset:7% 14%;aspect-ratio:auto;filter:blur(1.25px)}
+  -webkit-mask:var(--cloud-art) center/contain no-repeat;mask:var(--cloud-art) center/contain no-repeat;
+  filter:blur(clamp(4px,.65vw,9px))}
 @media(prefers-reduced-motion:reduce){#sky,#clouds{transition:none}}

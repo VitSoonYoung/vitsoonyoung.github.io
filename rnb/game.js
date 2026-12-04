@@ -5,7 +5,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { designs, ballStretch, ballPortrait, discoAtlas, makeBall, makeRing, ringHeightScale, deepenRingColor, profile, ringBands, planetSurface } from './looks.js';
 import { baseEntryTime, defaultDifficultyCurve, difficultyScale, discoDurationMs, createRun, input, advance, restOpening, contactOpening, swipe, spacing } from './motion.js';
-import { paintSky, populateClouds, skyStyles } from './sky.js';
+import { moveClouds, paintSky, populateClouds } from './sky.js';
 import { defaultSlope, parameterNames, savedPreset } from './settings.js';
 
 const el = id => document.getElementById(id);
@@ -50,40 +50,9 @@ const difficultyCurve = el('difficulty-curve');
 difficultyCurve.value = saved?.difficultyCurve ?? defaultDifficultyCurve;
 if (!difficultyCurve.value) difficultyCurve.value = defaultDifficultyCurve;
 
-const skyKey = 'ring-and-balls-sky-style';
-const skyDialog = el('sky-dialog');
-let skyStyle = skyStyles[0];
-let paintedMilestone = -1;
 const clouds = el('clouds');
-populateClouds(clouds);
-try { skyStyle = skyStyles.find(style => style.id === localStorage.getItem(skyKey)) ?? skyStyle; } catch {}
-const skyButtons = skyStyles.map(style => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  const swatch = document.createElement('span');
-  swatch.className = 'sky-swatch';
-  swatch.setAttribute('aria-hidden', 'true');
-  const sprite = document.createElement('i');
-  sprite.className = 'cloud-puff';
-  swatch.append(sprite);
-  button.append(swatch, style.name);
-  button.onclick = () => {
-    skyStyle = style;
-    paintedMilestone = -1;
-    updateSky();
-    try { localStorage.setItem(skyKey, style.id); } catch {}
-    skyDialog.close();
-  };
-  el('sky-options').append(button);
-  return { button, swatch, style };
-});
-el('choose-sky').onclick = () => {
-  for (const { button, swatch, style } of skyButtons) {
-    paintSky(swatch, style, unlockLevel(run.score));
-    button.setAttribute('aria-pressed', String(style === skyStyle));
-  }
-  skyDialog.showModal();
-};
+let cloudPuffs = [];
+let paintedMilestone = -1;
 
 function newRun() {
   return Object.assign(createRun(el('size').valueAsNumber, el('bore').valueAsNumber / 100), {
@@ -250,7 +219,6 @@ function populateStars() {
 populateStars();
 function updateHud() {
   updateSky();
-  el('choose-sky').hidden = run.phase === 'playing';
   el('body-name').textContent = '';
   if (scoreTarget !== run.score) {
     const now = performance.now();
@@ -263,7 +231,7 @@ function updateHud() {
 function updateSky() {
   const milestone = unlockLevel(run.score);
   if (milestone !== paintedMilestone) {
-    paintSky(el('sky'), skyStyle, milestone, clouds);
+    paintSky(el('sky'), milestone, clouds);
     paintedMilestone = milestone;
   }
   arena.style.setProperty('--space-depth', THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
@@ -327,16 +295,17 @@ function refreshForecast() {
   }
   el('forecast').textContent = trial.phase === 'over' ? 'The resistance bar fills before this ball clears.' : 'This cadence does not clear the ball within two minutes.';
 }
-function draw(dt) {
+function draw(dt, railProgress) {
   const ascent = run.index + THREE.MathUtils.clamp((1 - (run.y - run.dip)) / 2, 0, 1);
-  const progressThroughCourse = ascent / finishIndex;
-  const cloudOpacity = THREE.MathUtils.smoothstep(progressThroughCourse, .50, .57) *
-    (1 - THREE.MathUtils.smoothstep(progressThroughCourse, .62, .80));
+  const width = arena.clientWidth;
+  const height = Math.max(1, arena.clientHeight);
+  const cloudOpacity = railProgress < .50 ? 0 :
+    (.15 + .85 * THREE.MathUtils.smoothstep(railProgress, .50, .55)) *
+    (1 - THREE.MathUtils.smoothstep(ascent / finishIndex, .62, .80));
   clouds.style.setProperty('--cloud-opacity', cloudOpacity);
-  if (cloudOpacity && !reducedMotion.matches) {
-    const travel = (ascent - finishIndex / 2) * 32 / Math.max(1, arena.clientHeight);
-    clouds.style.setProperty('--far-offset', (travel * .55 % 1) * 100 + '%');
-    clouds.style.setProperty('--near-offset', (travel % 1) * 100 + '%');
+  if (cloudOpacity) {
+    if (!cloudPuffs.length) cloudPuffs = populateClouds(clouds);
+    moveClouds(cloudPuffs, width, height, reducedMotion.matches ? 0 : ascent * 32);
   }
   const progress = Math.min(1, (performance.now() - morphStart) / 1000);
   const blend = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
@@ -348,7 +317,7 @@ function draw(dt) {
   const ratio = fraction ? run.ball(origin + 1).height / run.ball(origin).height : 1;
   const center = .86 + (run.y - .86) * (1 - rewind);
   const originY = center * (1 + fraction * (ratio - 1)) - fraction * spacing(1, ratio);
-  const aspect = arena.clientWidth / Math.max(1, arena.clientHeight);
+  const aspect = width / height;
   viewRadius += (chainScale(run.ball(origin)) - viewRadius) * (1 - Math.exp(-4 * dt));
   const manual = el('zoom').valueAsNumber;
   const targetZoom = manual < 0 ? Math.min(1, cursor / 35) : manual / 100;
@@ -738,7 +707,7 @@ function frame(now) {
     }
     if (now-endedAt >= 2000 && el('restart').hidden) { el('restart').hidden=false; el('restart').focus({preventScroll:true}); }
   }
-  draw(dt);
+  draw(dt, progress);
   requestAnimationFrame(frame);
 }
 function act(units) {
@@ -802,7 +771,6 @@ window.addEventListener('touchend', e => {
 }, {passive:true});
 
 window.addEventListener('keydown', e => {
-  if (skyDialog.open) return;
   if (e.key === '~' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input,select,textarea,[contenteditable]')) {
     e.preventDefault();
     if (!e.repeat) toggleDebug();
@@ -854,7 +822,8 @@ function reset(index = 0, chain = null) {
   victoryBursts = 0;
 
   displayedOpening = null;
-  populateClouds(clouds);
+  clouds.replaceChildren();
+  cloudPuffs = [];
   practice = index > 0;
   run = newRun();
   if (index) {
@@ -917,7 +886,7 @@ el('win-now').onclick = () => {
 el('clear-data').onclick = () => {
   if (!window.confirm('Clear your best score, unlocked rings, and Debug settings?')) return;
   try {
-    for (const storageKey of [key, collectionKey, settingsKey, skyKey, muteKey]) localStorage.removeItem(storageKey);
+    for (const storageKey of [key, collectionKey, settingsKey, muteKey]) localStorage.removeItem(storageKey);
     location.reload();
   } catch {
     el('clear-data-status').textContent = 'Could not clear saved game data.';

@@ -1,39 +1,36 @@
 const milestoneHues = [333, 18, 42, 147, 183, 211, 258, 290, 326, 230];
-export const skyStyles = [
-  { id:'rose', name:'Rose Dawn', shift:0, light:88, edge:72 },
-  { id:'peach', name:'Peach Haze', shift:48, light:91, edge:75 },
-  { id:'mint', name:'Mint Mist', shift:177, light:88, edge:69 },
-  { id:'blue', name:'Blue Hour', shift:239, light:84, edge:63 },
-  { id:'lilac', name:'Lilac Drift', shift:293, light:89, edge:71 },
-  { id:'twilight', name:'Twilight', shift:330, light:76, edge:51 },
-];
 
 export function populateClouds(layer) {
-  const tiles = [];
-  for (const depth of ['far', 'near']) {
-    const track = document.createElement('div');
-    track.className = 'cloud-track cloud-' + depth;
-    for (const side of ['left', 'right']) {
-      for (let row = 0; row < 2; row++) {
-        const puff = document.createElement('i');
-        puff.className = 'cloud-puff';
-        puff.style[side] = (-12 + Math.random() * 16) + '%';
-        puff.style.top = (row * 50 + 10 + Math.random() * 30) + '%';
-        puff.style.width = ((depth === 'near' ? 26 : 15) + Math.random() * 16) + '%';
-        puff.style.transform = `translateY(-50%) rotate(${Math.random() * 14 - 7}deg)`;
-        track.append(puff);
-      }
-    }
-    const previous = track.cloneNode(true);
-    previous.classList.add('cloud-previous');
-    tiles.push(previous, track);
-  }
-  layer.replaceChildren(...tiles);
+  const firstSide = Math.random() < .5 ? 'left' : 'right';
+  const otherSide = firstSide === 'left' ? 'right' : 'left';
+  const puffs = Array.from({ length: 3 }, (_, index) => {
+    const element = document.createElement('i');
+    const width = 18 + Math.random() * 14;
+    element.className = 'cloud-puff';
+    element.style[index === 1 ? otherSide : firstSide] = (-7 + Math.random() * 14) + '%';
+    element.style.width = width + '%';
+    element.style.setProperty('--cloud-angle', (Math.random() * 14 - 7) + 'deg');
+    const speed = .48 + Math.random() * .48;
+    element.style.opacity = .4 + .22 * speed;
+    return { element, width: width / 100, phase: (index + Math.random() * .55) / 3, speed };
+  });
+  layer.replaceChildren(...puffs.map(puff => puff.element));
+  return puffs;
 }
 
-export function paintSky(layer, style, milestone, clouds = layer) {
-  const hue = (milestoneHues[milestone] + style.shift) % 360;
-  layer.style.setProperty('--sky-light', `hsl(${hue + 9} 83% ${style.light}%)`);
-  layer.style.setProperty('--sky-edge', `hsl(${hue - 9} 66% ${style.edge}%)`);
-  clouds.style.setProperty('--cloud-color', `hsl(${hue + 9} 72% ${(style.light + 94) / 2}%)`);
+export function moveClouds(puffs, width, height, distance) {
+  for (const { element, width: fraction, phase, speed } of puffs) {
+    // Wrap only when the entire cloud, including its blurred edge, is off-screen.
+    const margin = width * fraction * .48 + 14;
+    const track = height + margin * 2;
+    const y = (phase * track + distance * speed) % track - margin;
+    element.style.setProperty('--cloud-y', y + 'px');
+  }
+}
+
+export function paintSky(layer, milestone, clouds) {
+  const hue = milestoneHues[milestone];
+  layer.style.setProperty('--sky-light', `hsl(${hue + 9} 83% 88%)`);
+  layer.style.setProperty('--sky-edge', `hsl(${hue - 9} 66% 72%)`);
+  clouds.style.setProperty('--cloud-color', `hsl(${hue + 9} 72% 91%)`);
 }

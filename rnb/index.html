@@ -26,7 +26,7 @@
 <button id="copy" type="button">Copy parameters</button><textarea id="params" aria-label="Select and copy game parameters" readonly hidden></textarea><small id="copy-status" role="status"></small></div></details>
 <main id="arena" aria-label="Ring and Balls play area">
 <div id="sky" aria-hidden="true"></div><div class="grid"></div><div id="space" aria-hidden="true"></div>
-<div id="clouds" class="cloud-field" aria-hidden="true"></div><div id="disco-lights" aria-hidden="true"></div>
+<div id="clouds" aria-hidden="true"></div><div id="disco-lights" aria-hidden="true"></div>
 <div class="current hud"><strong><span id="score">0</span><small id="scoreUnit">cm</small></strong><time id="elapsed">00:00</time><span class="label" id="body-name"></span></div><div id="view"></div>
 <h1 id="end-title" class="hud">Ring and Balls</h1>
 <div class="best hud"><span class="label">BEST</span><strong><span id="best">0</span> <small id="bestUnit">cm</small></strong></div>
@@ -50,10 +50,4 @@
 <div id="confetti" aria-hidden="true"></div>
 </main>
 
-<button id="choose-sky" type="button">Sky styles</button>
-<dialog id="sky-dialog" aria-labelledby="sky-title">
-  <h2 id="sky-title">Sky styles</h2>
-  <div id="sky-options"></div>
-  <form method="dialog"><button>Done</button></form>
-</dialog>
 <p role="status" id="status" class="sr"></p><script type="module" src="game.js"></script></body></html>
