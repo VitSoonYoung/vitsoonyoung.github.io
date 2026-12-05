@@ -1,5 +1,5 @@
 import { enableAudio, muted, muteKey, toggleMute, stopStretch, playSample, playCue } from './audio.js';
-import { milestones, ringNames, ringIDs, railPosition, unlockLevel, elapsedText } from './progress.js';
+import { milestones, ringNames, ringIDs, ringUnlockLevel, railPosition, unlockLevel, elapsedText } from './progress.js';
 import { chainScale, isOversized, ballColor, newBalls, skyBodies, finishIndex } from './chain.js';
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
@@ -88,19 +88,21 @@ try {
   if (data && Number.isInteger(data.level) && data.level >= 0 && data.level < milestones.length) {
     collection.level = data.level;
     collection.rewarded = Array.isArray(data.rewarded) ? data.rewarded.filter(id => typeof id === 'string') : [];
-    const selected = Math.min(ringNames.length - 1, Math.max(0, Number(data.selected) || 0));
-    collection.selected = selected <= data.level || collection.rewarded.includes(ringIDs[selected]) ? selected : 0;
+    const selected = Math.min(ringNames.length - 1, Math.max(0, Math.trunc(Number(data.selected)) || 0));
+    collection.selected = ringUnlocked(selected) ? selected : 0;
     collection.fresh = Array.isArray(data.fresh) ? data.fresh : [];
   }
 } catch {}
 function saveCollection() {
   try { localStorage.setItem(collectionKey, JSON.stringify(collection)); } catch {}
 }
-for (const cm of milestones.slice(1)) {
+for (let level = 1; level < milestones.length; level++) {
+  const cm = milestones[level];
   const dot = document.createElement('i');
   dot.className = 'milestone';
   dot.style.bottom = (95 * railPosition(cm)) + '%';
-  dot.title = (cm >= 1e5 ? cm/1e5 + ' km' : cm/100 + ' m') + ' · ' + ringNames[unlockLevel(cm)];
+  const names = ringNames.filter((_, index) => ringUnlockLevel(index) === level);
+  dot.title = (cm >= 1e5 ? cm/1e5 + ' km' : cm/100 + ' m') + ' · ' + names.join(', ');
   el('rail').append(dot);
 }
 let testHeld = false, nextTest = 0, endedAt = null, unlockUntil = 0;
@@ -234,21 +236,26 @@ function updateSky() {
   arena.style.setProperty('--space-depth', THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
 }
 function ringUnlocked(index) {
-  return index <= collection.level || collection.rewarded.includes(ringIDs[index]);
+  return ringUnlockLevel(index) <= collection.level || collection.rewarded.includes(ringIDs[index]);
+}
+function nextRingInDirection(direction) {
+  for (let index = theme + direction; index >= 0 && index < ringNames.length; index += direction) {
+    if (nativeBridge || ringUnlocked(index)) return index;
+  }
+  return null;
 }
 function updatePicker() {
   const choosing = !run.started && !practice && run.phase !== 'over';
-  const limit = nativeBridge ? ringNames.length - 1 : collection.level;
-  el('prev-ring').hidden = theme <= 0;
-  el('next-ring').hidden = theme >= limit;
-  el('picker').hidden = !choosing || limit === 0;
+  el('prev-ring').hidden = nextRingInDirection(-1) === null;
+  el('next-ring').hidden = nextRingInDirection(1) === null;
+  el('picker').hidden = !choosing || (el('prev-ring').hidden && el('next-ring').hidden);
   el('unlock-ring').hidden = !nativeBridge || !choosing || ringUnlocked(theme);
   el('new-tag').hidden = !choosing || !collection.fresh.includes(theme);
 }
 function selectRing(direction) {
   if (run.started || practice) return;
-  const limit = nativeBridge ? ringNames.length - 1 : collection.level;
-  const next = Math.max(0, Math.min(limit, theme + direction));
+  const next = nextRingInDirection(direction);
+  if (next === null) return;
   setTheme(next);
   if (ringUnlocked(next)) { collection.selected = next; saveCollection(); }
   tagVelocity += direction * 2;
@@ -641,10 +648,14 @@ function frame(now) {
           if (run.index === 1) collection.fresh = collection.fresh.filter(id => id !== theme);
           const level = unlockLevel(run.score);
           if (level > collection.level) {
-            for (let id=collection.level+1; id<=level; id++) collection.fresh.push(id);
+            const unlocked = ringNames.flatMap((_, index) => {
+              const requirement = ringUnlockLevel(index);
+              return requirement > collection.level && requirement <= level ? [index] : [];
+            });
+            collection.fresh.push(...unlocked);
             collection.level = level;
             playCue('unlock');
-            el('unlock').textContent = 'A new ring has unlocked!';
+            el('unlock').textContent = unlocked.length + ' new rings unlocked!';
             unlockUntil = now + 2400;
           }
           if (run.index === 1 || unlockUntil > now) saveCollection();

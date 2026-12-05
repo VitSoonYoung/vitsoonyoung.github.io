@@ -14,6 +14,16 @@ const newRingColors = {
   cushion: ['#75efbf', '#7ee0ff', '#b5ffe5'],
   crescent: ['#ff8f86', '#ffd28f', '#f599db'],
   spikes: ['#bd94fa', '#87dfff', '#bbaaf9'],
+  triad: ['#ff92b4', '#ffcf9a', '#ffd4e8'],
+  marquise: ['#89e7f9', '#72f4cb', '#e1fff6'],
+  hex: ['#af92ff', '#93baff', '#e8bbfa'],
+  cog: ['#ffc46a', '#ff9477', '#fff2b4'],
+  ribbon: ['#f98cce', '#94d5ff', '#d5b4fb'],
+  'double-rail': ['#78e5ee', '#8bb5ff', '#c4f8ff'],
+  saucer: ['#ffe399', '#feeabf', '#ec96ae'],
+  butterfly: ['#fa91be', '#c792f5', '#ffd8ef'],
+  waffle: ['#72deb7', '#fff0a2', '#a2efd9'],
+  lantern: ['#ff9b95', '#ffb77c', '#f6adf4'],
 };
 export const ringPalettes = rings.map(({ style }, i) => ({
   ring: newRingColors[style] ?? ringColors[i % ringColors.length].ring,
@@ -337,6 +347,34 @@ export function profile(style, angle, section) {
       const tip = 1 - Math.acos(Math.cos(9 * angle)) / Math.PI;
       const outside = .67 + .33 * Math.cos(section);
       return .123 + .084 * tip ** 2 * outside;
+    }
+    case 'triad':
+      return .094 + .17 * (.5 + .5 * Math.cos(3 * angle + .35)) ** 1.25;
+    case 'marquise':
+      return .09 + .174 * Math.abs(Math.cos(angle)) ** 3;
+    case 'hex': {
+      const edge = Math.acos(Math.cos(6 * angle)) / Math.PI;
+      return .127 + .094 * (1 - edge) ** 1.2;
+    }
+    case 'cog':
+      return .125 + .093 * THREE.MathUtils.smoothstep(Math.cos(10 * angle), -.2, .35);
+    case 'ribbon':
+      return .10 + .097 * (.5 + .5 * Math.cos(2 * section - 3 * angle)) ** 1.5;
+    case 'double-rail':
+      return .113 + .094 * Math.sin(section) ** 2;
+    case 'saucer':
+      return .096 + .128 * (.5 + .5 * Math.cos(section)) ** 5;
+    case 'butterfly': {
+      const wings = .5 + .5 * Math.cos(4 * angle - .65);
+      return .084 + .171 * wings * (.73 + .27 * Math.cos(angle));
+    }
+    case 'waffle': {
+      const tile = Math.cos(14 * angle) * Math.cos(4 * section);
+      return .158 + .048 * THREE.MathUtils.smoothstep(tile, -.24, .66);
+    }
+    case 'lantern': {
+      const lantern = (.5 + .5 * Math.cos(7 * angle + .29)) ** 1.4;
+      return .097 + .157 * lantern * (.73 + .27 * Math.sin(section));
     }
     case 'petal': return .16 + .035 * Math.cos(5 * angle) + .025 * Math.cos(3 * section - 10 * angle);
     case 'lace': return .16 + .035 * Math.cos(18 * angle) + .03 * Math.cos(3 * section + 9 * angle);

@@ -14,9 +14,20 @@ export const rings = [
   {id:'crown', name:'Crown', style:'crown'},
   {id:'solar-lace', name:'Solar lace', style:'lace'},
   {id:'soft-spikes', name:'Soft Spikes', style:'spikes'},
+  {id:'triad', name:'Triad', style:'triad', level:1},
+  {id:'marquise', name:'Marquise', style:'marquise', level:2},
+  {id:'hex', name:'Hex', style:'hex', level:3},
+  {id:'cog', name:'Cog', style:'cog', level:4},
+  {id:'ribbon', name:'Ribbon', style:'ribbon', level:5},
+  {id:'double-rail', name:'Double Rail', style:'double-rail', level:6},
+  {id:'saucer', name:'Saucer', style:'saucer', level:7},
+  {id:'butterfly', name:'Butterfly', style:'butterfly', level:8},
+  {id:'waffle', name:'Waffle', style:'waffle', level:9},
+  {id:'lantern', name:'Lantern', style:'lantern', level:10},
 ];
 export const ringNames = rings.map(ring => ring.name);
 export const ringIDs = rings.map(ring => ring.id);
+export const ringUnlockLevel = index => rings[index].level ?? index;
 export const railPosition = cm => Math.min(1, Math.log(Math.max(1, cm)) / Math.log(1392000 * 100000));
 export function unlockLevel(cm) {
   return Math.max(0, milestones.findLastIndex(value => cm >= value));
