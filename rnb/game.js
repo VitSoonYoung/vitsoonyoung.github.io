@@ -81,6 +81,7 @@ let pointer;
 const collectionKey = 'ring-and-balls-v2-collection';
 // Rewarded unlocks are stored by stable ring ID independently of progression.
 const nativeBridge = window.webkit?.messageHandlers?.ringNative;
+if (nativeBridge) document.getElementById('debug-remove-ads-label').hidden = false;
 const nativeMessage = message => nativeBridge?.postMessage(message);
 let collection = { level:0, selected:0, fresh:[], rewarded:[] };
 try {

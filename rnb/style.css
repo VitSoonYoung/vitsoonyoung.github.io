@@ -24,7 +24,7 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 .settings .timer-option{display:flex;align-items:center;gap:8px;margin:14px 0}
 .settings .timer-option input{width:auto}
 #copy,#load-preset{margin:0 0 6px}
-#debug-trigger-ads-label[hidden]{display:none}
+#debug-remove-ads-label[hidden],#debug-trigger-ads-label[hidden]{display:none}
 #params{width:100%;height:7em;user-select:text;margin-top:8px}
 #copy-status{display:block;margin-top:5px}
 .current{left:var(--pad);top:max(var(--pad),env(safe-area-inset-top));color:#fffafa;filter:blur(.45px);text-shadow:0 1px 4px #7e325360}
