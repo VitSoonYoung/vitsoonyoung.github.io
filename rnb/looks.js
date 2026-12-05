@@ -22,7 +22,7 @@ const newRingColors = {
   'double-rail': ['#78e5ee', '#8bb5ff', '#c4f8ff'],
   saucer: ['#ffe399', '#feeabf', '#ec96ae'],
   butterfly: ['#fa91be', '#c792f5', '#ffd8ef'],
-  waffle: ['#72deb7', '#fff0a2', '#a2efd9'],
+  waffle: ['#e73752', '#ff7469', '#f34478', '#ffac9c'],
   lantern: ['#ff9b95', '#ffb77c', '#f6adf4'],
 };
 export const ringPalettes = rings.map(({ style }, i) => ({

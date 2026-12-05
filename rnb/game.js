@@ -110,7 +110,10 @@ let tagAngle = .13, tagVelocity = 0;
 let theme = 0;
 let previewRing = null;
 const preview = el('preview-ring');
-ringNames.forEach((name, index) => preview.add(new Option(name, index)));
+ringNames.forEach((name, index) => {
+  const label = Number.isFinite(ringUnlockLevel(index)) ? name : name + ' (preview only)';
+  preview.add(new Option(label, index));
+});
 preview.onchange = () => {
   previewRing = Number(preview.value);
   setTheme(previewRing);
@@ -236,11 +239,12 @@ function updateSky() {
   arena.style.setProperty('--space-depth', THREE.MathUtils.smoothstep(run.index / finishIndex, .48, .80));
 }
 function ringUnlocked(index) {
-  return ringUnlockLevel(index) <= collection.level || collection.rewarded.includes(ringIDs[index]);
+  const level = ringUnlockLevel(index);
+  return Number.isFinite(level) && (level <= collection.level || collection.rewarded.includes(ringIDs[index]));
 }
 function nextRingInDirection(direction) {
   for (let index = theme + direction; index >= 0 && index < ringNames.length; index += direction) {
-    if (nativeBridge || ringUnlocked(index)) return index;
+    if (nativeBridge ? Number.isFinite(ringUnlockLevel(index)) : ringUnlocked(index)) return index;
   }
   return null;
 }
@@ -249,8 +253,8 @@ function updatePicker() {
   el('prev-ring').hidden = nextRingInDirection(-1) === null;
   el('next-ring').hidden = nextRingInDirection(1) === null;
   el('picker').hidden = !choosing || (el('prev-ring').hidden && el('next-ring').hidden);
-  el('unlock-ring').hidden = !nativeBridge || !choosing || ringUnlocked(theme);
-  el('new-tag').hidden = !choosing || !collection.fresh.includes(theme);
+  el('unlock-ring').hidden = !nativeBridge || !choosing || !Number.isFinite(ringUnlockLevel(theme)) || ringUnlocked(theme);
+  el('new-tag').hidden = !choosing || !ringUnlocked(theme) || !collection.fresh.includes(theme);
 }
 function selectRing(direction) {
   if (run.started || practice) return;
@@ -261,10 +265,12 @@ function selectRing(direction) {
   tagVelocity += direction * 2;
   updatePicker();
 }
-el('unlock-ring').onclick = () => nativeMessage({action:'rewardRing', id:ringIDs[theme]});
+el('unlock-ring').onclick = () => {
+  if (Number.isFinite(ringUnlockLevel(theme))) nativeMessage({action:'rewardRing', id:ringIDs[theme]});
+};
 window.ringRewardGranted = id => {
   const index = ringIDs.indexOf(id);
-  if (index < 0 || ringUnlocked(index)) return;
+  if (index < 0 || !Number.isFinite(ringUnlockLevel(index)) || ringUnlocked(index)) return;
   collection.rewarded.push(id);
   collection.selected = index;
   collection.fresh.push(index);
@@ -794,31 +800,50 @@ window.addEventListener('keydown', e => {
   act(e.key === 'ArrowDown' ? 1 : -1);
 });
 window.addEventListener('keyup',e => { if(e.key==='ArrowDown') testHeld=false; });
-window.addEventListener('blur',() => {testHeld=false;});
+window.addEventListener('blur',() => {testHeld=false;pointer=undefined;});
 el('debug').addEventListener('toggle',()=>{testHeld=false;refreshForecast();});
 el('prev-ring').onclick = () => selectRing(-1);
 el('next-ring').onclick = () => selectRing(1);
 arena.addEventListener('pointerdown', e => {
-  if (replayDialog.open || !e.isPrimary || e.target.closest('button') || e.button !== 0 || run.phase === 'over') return;
-  pointer = { id:e.pointerId, x:e.clientX, y:e.clientY, t:e.timeStamp };
+  if (replayDialog.open || !e.isPrimary || e.target.closest('button') || e.button !== 0 || endedAt !== null) return;
+  const mouse = e.pointerType === 'mouse';
+  if (mouse) e.preventDefault();
+  pointer = { id:e.pointerId, x:e.clientX, y:e.clientY, t:e.timeStamp, mouse };
   arena.setPointerCapture(e.pointerId);
 });
-arena.addEventListener('pointerup', e => {
-  if (pointer?.id !== e.pointerId) return;
-  const dx = e.clientX-pointer.x, dy = e.clientY-pointer.y;
-  if (!run.started && Math.abs(dx)>30 && Math.abs(dx)>1.4*Math.abs(dy)) {
-    pointer=undefined; selectRing(dx<0?1:-1); return;
+window.addEventListener('pointermove', e => {
+  if (pointer?.id !== e.pointerId || !pointer.mouse) return;
+  if (!(e.buttons & 1)) { pointer = undefined; return; }
+  const dx = e.clientX - pointer.x;
+  const dy = e.clientY - pointer.y;
+  if (dy >= 24 && dy >= Math.abs(dx) * .65 && dy > (pointer.lowest?.dy ?? 0)) {
+    pointer.lowest = { dx, dy, ms:e.timeStamp - pointer.t };
   }
+});
+window.addEventListener('pointerup', e => {
+  if (pointer?.id !== e.pointerId) return;
+  const { x, y, t, lowest } = pointer;
+  pointer = undefined;
+  let dx = e.clientX - x, dy = e.clientY - y, ms = e.timeStamp - t;
+  if (lowest && dy > -12 && lowest.dy > dy) {
+    ({ dx, dy, ms } = lowest);
+  }
+  if (!run.started && Math.abs(dx)>30 && Math.abs(dx)>1.4*Math.abs(dy)) {
+    selectRing(dx<0?1:-1); return;
+  }
+  const units = swipe(dx, Math.abs(dy), ms, arena.clientHeight);
+  if (units <= 0) return;
   if (nativeBridge && !run.started && !ringUnlocked(theme)) {
-    pointer = undefined;
     el('status').textContent = 'Unlock this ring or select an unlocked ring to play.';
     return;
   }
-  const units = swipe(dx, Math.abs(dy), e.timeStamp-pointer.t, arena.clientHeight);
-  pointer = undefined;
-  if (units > 0) act(Math.sign(dy) * units);
+  act(Math.sign(dy) * units);
 });
-arena.addEventListener('lostpointercapture', () => { pointer = undefined; });
+function cancelSwipe(e) {
+  if (pointer?.id === e.pointerId) pointer = undefined;
+}
+arena.addEventListener('pointercancel', cancelSwipe);
+arena.addEventListener('lostpointercapture', cancelSwipe);
 function reset(index = 0, chain = null) {
   nativeMessage({action:'gameReset'});
   stopStretch();

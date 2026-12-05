@@ -57,6 +57,9 @@ body:has(#result:not([hidden])) footer{visibility:hidden}
 .cue b{border:0;border-radius:0;width:auto;height:auto}
 .cue{left:50%;right:auto;bottom:auto;top:61%;transform:translateX(-50%);text-align:center}
 .cue span{flex-direction:column;gap:.15em;font-size:clamp(18px,3vw,30px)}
+.cue i{font-style:normal}
+.cue .mouse-hint{display:none}
+@media(hover:hover) and (pointer:fine){.cue .touch-hint{display:none}.cue .mouse-hint{display:inline}}
 .cue b{font-size:clamp(36px,6vw,68px);line-height:1}
 @media(prefers-reduced-motion:no-preference){.intro .cue b{animation:guide-down 1.5s ease-in-out infinite alternate}}
 @keyframes guide-down{from{transform:translateY(0)}to{transform:translateY(10px)}}
