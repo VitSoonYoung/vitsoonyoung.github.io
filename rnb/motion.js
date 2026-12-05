@@ -39,12 +39,12 @@ export function createRun(start = 1, ringDiameter = .50) {
     intensity: 0, resistance: 0, shake: 0, elapsed: 0, swipes: 0, ballSwipes: 0,
     previousBallSwipes: null, started: false, drive: 0 };
 }
-export function input(run, units, now) {
+export function input(run, units, now, countSwipe = true) {
 
   if (run.phase === 'over' || run.released) return;
   if (units > 0 && run.phase === 'ready') run.phase = 'playing';
   if (run.phase !== 'playing') return;
-  if (units > 0) {
+  if (units > 0 && countSwipe) {
     run.swipes++;
     run.ballSwipes++;
   }

@@ -725,10 +725,10 @@ function frame(now) {
   draw(dt, progress);
   requestAnimationFrame(frame);
 }
-function act(units) {
+function act(units, countSwipe = true) {
   if (nativeBridge && !run.started && !ringUnlocked(theme)) return;
   const previousPhase = run.phase;
-  input(run, units, performance.now());
+  input(run, units, performance.now(), countSwipe);
   if (previousPhase === 'ready' && run.phase === 'playing') nativeMessage({action:'gameStarted'});
   updateHud();
 }
@@ -809,29 +809,40 @@ arena.addEventListener('pointerdown', e => {
   if (replayDialog.open || !e.isPrimary || e.target.closest('button') || e.button !== 0 || endedAt !== null) return;
   const mouse = e.pointerType === 'mouse';
   if (mouse) e.preventDefault();
-  pointer = { id:e.pointerId, x:e.clientX, y:e.clientY, t:e.timeStamp, mouse };
+  pointer = { id:e.pointerId, x:e.clientX, y:e.clientY, t:e.timeStamp, mouse, index:run.index, delivered:0, direction:0 };
   arena.setPointerCapture(e.pointerId);
 });
+function pushMouseDrag(e) {
+  if (pointer.index !== run.index || run.released) return;
+  const dx = e.clientX - pointer.x, dy = e.clientY - pointer.y;
+  if (!pointer.direction) {
+    if (Math.abs(dy) < 12 || Math.abs(dx) > Math.abs(dy) * 1.4) return;
+    pointer.direction = Math.sign(dy);
+    // Start the flick clock with motion so a pause after clicking costs no power.
+    pointer.motionStart = Math.max(pointer.t, e.timeStamp - 32);
+  }
+  const travel = dy * pointer.direction;
+  const power = swipe(0, travel, e.timeStamp - pointer.motionStart, Math.min(arena.clientHeight, 720));
+  if (power <= pointer.delivered) return;
+  act(pointer.direction * (power - pointer.delivered), pointer.delivered === 0);
+  pointer.delivered = power;
+}
 window.addEventListener('pointermove', e => {
   if (pointer?.id !== e.pointerId || !pointer.mouse) return;
   if (!(e.buttons & 1)) { pointer = undefined; return; }
-  const dx = e.clientX - pointer.x;
-  const dy = e.clientY - pointer.y;
-  if (dy >= 24 && dy >= Math.abs(dx) * .65 && dy > (pointer.lowest?.dy ?? 0)) {
-    pointer.lowest = { dx, dy, ms:e.timeStamp - pointer.t };
-  }
+  pushMouseDrag(e);
 });
 window.addEventListener('pointerup', e => {
   if (pointer?.id !== e.pointerId) return;
-  const { x, y, t, lowest } = pointer;
+  if (pointer.mouse) pushMouseDrag(e);
+  const { x, y, t, mouse, direction } = pointer;
   pointer = undefined;
-  let dx = e.clientX - x, dy = e.clientY - y, ms = e.timeStamp - t;
-  if (lowest && dy > -12 && lowest.dy > dy) {
-    ({ dx, dy, ms } = lowest);
-  }
+  const dx = e.clientX - x, dy = e.clientY - y, ms = e.timeStamp - t;
+  if (mouse && direction) return;
   if (!run.started && Math.abs(dx)>30 && Math.abs(dx)>1.4*Math.abs(dy)) {
     selectRing(dx<0?1:-1); return;
   }
+  if (mouse) return;
   const units = swipe(dx, Math.abs(dy), ms, arena.clientHeight);
   if (units <= 0) return;
   if (nativeBridge && !run.started && !ringUnlocked(theme)) {
