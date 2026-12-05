@@ -279,6 +279,7 @@ window.ringRewardGranted = id => {
   updatePicker();
 };
 el('debug-remove-ads').onchange = e => nativeMessage({action:'debugRemoveAds', enabled:e.target.checked});
+el('debug-trigger-ads').onchange = e => nativeMessage({action:'debugTriggerAds', enabled:e.target.checked});
 function refreshForecast() {
   if (!el('debug').open) return;
   const progress = run.index / finishIndex;
@@ -700,7 +701,7 @@ function frame(now) {
   if (run.phase === 'over' || run.phase === 'won') {
     if (endedAt === null) {
       endedAt = now;
-      if (!practice) nativeMessage({action:'gameEnded'});
+      nativeMessage({action:'gameEnded', practice});
       stopStretch();
       if (run.phase === 'over') playSample('explode');
       if (run.phase === 'over' && !reducedMotion.matches) burstRing();
