@@ -1,0 +1,15 @@
+:root { color-scheme: light; background: #2d1b50; color: #2d1b50; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, #5b3887, #2d1b50 68%); font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+main { max-width: 720px; margin: auto; padding: clamp(34px, 7vw, 75px) 18px; }
+.brand { color: #f5eaff; font-weight: 750; margin: 0 0 12px; }
+article { padding: clamp(21px, 5vw, 44px); border-radius: 20px; background: #f7f3fd; box-shadow: 0 6px #211439; overflow-wrap: anywhere; }
+h1, h2 { line-height: 1.22; }
+h1 { font-size: clamp(26px, 6vw, 40px); margin: 0 0 10px; }
+h2 { font-size: 1.15rem; margin-top: 1.5em; }
+p { margin: .65em 0 1em; }
+a { color: #5b2b91; text-decoration-thickness: .09em; text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid #7344ac; outline-offset: 4px; }
+nav { display: flex; flex-wrap: wrap; gap: 7px 17px; margin-top: 1.35em; }
+.muted { color: #594b70; font-size: .93rem; }
+section[lang] + section[lang] { border-top: 1px solid #cdb9e2; margin-top: 32px; padding-top: 28px; }
