@@ -10,7 +10,7 @@
     'speed', 'accuracy', 'progress', 'theme', 'audio', 'reset', 'toggle',
   ].map(id => [id, byId(id)]));
   const languages = [...document.querySelectorAll('[data-locale]')];
-  const duration = 5 * 60 * 1000;
+  let preview = true;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const audio = window.AudioContext ? new AudioContext() : null;
   const sounds = new Map();
@@ -160,14 +160,15 @@
       : null;
     index = activeTime = accepted = mistakes = completedCharacters = nextWord = 0;
     courseWords = window.practiceWords[locale].join(' ').trim().split(/\s+/u);
-    prompts = [];
+    preview = true;
+    prompts = [...window.practiceSentences[locale]];
     passage.replaceChildren();
     passage.style.transform = '';
     ui.words.replaceChildren(passage);
-    extendPrompts();
     phase = 'ready';
     startedAt = null;
     ui.reading.classList.remove('is-mistake');
+    ui.reading.closest('.book').setAttribute('aria-label',t('One sentence of typing practice'));
     enterLayout(layoutChoices.get(locale));
     for (const control of languages) {
       control.setAttribute('aria-pressed', String(control.dataset.locale === locale));
@@ -192,26 +193,21 @@
   }
 
   function stopClock() {
-    activeTime = Math.min(duration, elapsed());
+    activeTime = elapsed();
     startedAt = null;
     clearInterval(clock);
   }
 
   function updateClock() {
-    const time = Math.min(duration, elapsed());
-    const seconds = Math.ceil((duration - time) / 1000);
+    const time = elapsed();
+    const seconds = Math.floor(time / 1000);
     ui.clock.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-    ui.progress.style.width = `${100 * time / duration}%`;
+    const total = prompts.reduce((sum, word) => sum + word.length, 0);
+    const typed = prompts.slice(0,index).reduce((sum, word) => sum + word.length, 0) + entry.text.length;
+    ui.progress.style.width = preview ? `${Math.min(100, 100 * typed / total)}%` : '0%';
     const correct = completedCharacters + matchedCharacters(entry);
     ui.speed.textContent = time >= 1000 ? Math.round(correct * 12000 / time) : '0';
     ui.accuracy.textContent = `${accepted + mistakes ? Math.round(accepted * 100 / (accepted + mistakes)) : 100}%`;
-    if (seconds === 0 && phase === 'running') {
-      stopClock();
-      phase = 'finished';
-      closeMenu();
-      clearFlights();
-      updateStatus();
-    }
   }
 
   function updateStatus() {
@@ -226,7 +222,7 @@
       ready: 'Start typing to begin',
       running: 'Press Space after each word',
       paused: 'Practice paused',
-      finished: 'Five minutes complete',
+      finished: 'Sentence complete!',
     }[phase]);
     ui.message.replaceChildren();
     if (paused) ui.message.textContent = t('Paused');
@@ -234,18 +230,32 @@
       const summary = document.createElement('span');
       summary.className = 'round-summary';
       summary.textContent = `${ui.speed.textContent} WPM · ${ui.accuracy.textContent} ${t('accuracy')}`;
-      const restart = button('Practice again', 'round-restart');
-      restart.addEventListener('click', () => reset());
-      ui.message.append(summary, restart);
+      const more = button('Continue typing freely', 'round-restart');
+      const store = document.querySelector('.cta button').cloneNode(true);
+      store.querySelector('span').firstChild.data = t('Get Type Rabbit on Appstore');
+      const choices = document.createElement('div');
+      choices.className = 'cta choices';
+      choices.append(more, store);
+      more.addEventListener('click', () => {
+        preview = false;
+        index++;
+        completedCharacters += characters(prompts[index-1]).length;
+        extendPrompts();
+        entry = engine('reset');
+        ui.reading.closest('.book').setAttribute('aria-label',t('Free typing practice'));
+        phase = 'ready';
+        updateStatus();
+        renderPrompt();
+        updateClock();
+        focusPractice();
+      });
+      ui.message.append(summary, choices);
     }
   }
 
   function togglePause() {
     if (phase === 'running') {
-      if (elapsed() >= duration) {
-        updateClock();
-        return;
-      }
+
       stopClock();
       phase = 'paused';
       closeMenu();
@@ -312,12 +322,9 @@
       word.append(span);
     }
     const pending = entry.composing || committed.filter((_, i) => !exactAt(goal[i] ?? '', i)).join('');
-    if (pending) {
-      const composition = document.createElement('small');
-      composition.className = 'is-composing';
-      composition.textContent = pending;
-      word.append(composition);
-    }
+    const stage = byId('composition');
+    stage.textContent = pending;
+    stage.closest('#hints').classList.toggle('combining', Boolean(pending));
     if (moved) positionPassage();
     ui.candidates.replaceChildren(...entry.candidates.map(value => {
       const candidate = button(value, 'candidate');
@@ -386,6 +393,7 @@
     const cleanup = () => { flights.delete(motion); glyph.remove(); };
     motion.addEventListener('finish', cleanup);
     motion.addEventListener('cancel', cleanup);
+    return motion;
   }
 
   function showMistake() {
@@ -399,10 +407,7 @@
 
   function processInput(action, value = '', origin = null) {
     if (phase === 'paused' || phase === 'finished') return;
-    if (phase === 'running' && elapsed() >= duration) {
-      updateClock();
-      return;
-    }
+
     if (phase === 'ready') {
       if (action !== 'key') return;
       startClock();
@@ -411,6 +416,8 @@
     const from = origin?.getBoundingClientRect();
     const previous = (ui.words.querySelector('.is-next') ??
       ui.words.querySelector('.is-current'))?.getBoundingClientRect();
+    const stage = byId('composition');
+    const previousComposition = stage.textContent;
     const before = entry.text;
     entry = engine(action, value);
     if (action === 'back') {
@@ -423,11 +430,20 @@
       showMistake();
     } else {
       accepted++;
+      if (preview && index === prompts.length - 1 && entry.exact) {
+        play('cleared');
+        stopClock();
+        phase = 'finished';
+        renderPrompt();
+        updateClock();
+        updateStatus();
+        return;
+      }
       if (action === 'commit') {
         play('cleared');
         completedCharacters += characters(prompts[index]).length;
         index++;
-        extendPrompts();
+        if (!preview) extendPrompts();
         entry = engine('reset');
       } else {
         if (entry.text && !before.startsWith(entry.text)) play('correct');
@@ -435,7 +451,24 @@
         const prior = characters(before);
         const changed = letters.findLastIndex((letter, i) => letter !== prior[i]);
         const destination = ui.words.querySelectorAll('.is-current > span')[changed];
-        sendFlight(letters[changed] ?? value, from, destination?.getBoundingClientRect() ?? previous);
+        const target = destination?.getBoundingClientRect() ?? previous;
+        renderPrompt();
+        if (stage.textContent || previousComposition) {
+          const box = byId('hints').getBoundingClientRect();
+          const center = {left:box.left + box.width/2, top:box.top + box.height/2, width:0, height:0};
+          const hit = sendFlight(value, from, center);
+          const complete = letters[changed] === characters(prompts[index])[changed];
+          const round = prompts;
+          const impact = () => {
+            if (round !== prompts || reducedMotion.matches) return;
+            stage.animate([{transform:'scale(1)'},{transform:'translateY(-4px) scale(1.22,.91)'},{transform:'scale(.96,1.06)'},{transform:'none'}],
+              {duration:215,easing:'cubic-bezier(.215,.61,.355,1)'});
+            if (complete) sendFlight(letters[changed], center, target);
+          };
+          if (hit) hit.addEventListener('finish',impact); else impact();
+        } else sendFlight(letters[changed] ?? value, from, target);
+        updateClock();
+        return;
       }
     }
     renderPrompt();

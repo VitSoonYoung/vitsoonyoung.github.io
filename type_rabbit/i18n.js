@@ -1,5 +1,14 @@
 window.rabbitTranslations = {
   "vi": {
+    "Learning a new language? Build a daily typing habit and type faster than the native!": "Đang học ngôn ngữ mới? Hãy tạo thói quen gõ mỗi ngày và gõ nhanh hơn người bản xứ!",
+    "Continue typing freely": "Tiếp tục gõ tự do",
+    "Get Type Rabbit on Appstore": "Tải Type Rabbit trên Appstore",
+    "Sentence complete!": "Đã hoàn thành câu!",
+    "One sentence of typing practice": "Luyện gõ một câu",
+    "Free typing practice": "Luyện gõ miễn phí",
+    "Type Rabbit · Free typing practice in five languages": "Type Rabbit · Luyện gõ miễn phí bằng năm ngôn ngữ",
+    "Type Rabbit · Free typing practice": "Type Rabbit · Luyện gõ miễn phí",
+    "Practice one sentence in English, Korean, Vietnamese, Japanese or German, then keep typing for free with live accuracy, built-in keyboards and typing guides.": "Luyện gõ một câu bằng tiếng Anh, Hàn, Việt, Nhật hoặc Đức, rồi tiếp tục gõ miễn phí với độ chính xác hiển thị trực tiếp, bàn phím tích hợp và hướng dẫn gõ.",
     "English typing guide": "Hướng dẫn gõ tiếng Anh",
     "How to type English": "Cách gõ tiếng Anh",
     "You can know a word perfectly and still type teh every time you hurry. The useful question is where your fingers change order. Once you can see the switch, a short practice session can focus on that particular movement.": "Bạn có thể biết rất rõ một từ nhưng vẫn gõ teh mỗi khi vội. Điều cần tìm là lúc nào ngón tay đổi thứ tự. Khi nhận ra chỗ đảo, bạn có thể tập trung vào chuyển động ấy trong một buổi luyện ngắn.",
@@ -128,6 +137,15 @@ window.rabbitTranslations = {
     "How to type Vietnamese | Type Rabbit": "Cách gõ tiếng Việt | Type Rabbit"
   },
   "ja": {
+    "Learning a new language? Build a daily typing habit and type faster than the native!": "新しい言語を学んでいますか？毎日タイピングを習慣にして、ネイティブより速く打とう！",
+    "Continue typing freely": "自由にタイピングを続ける",
+    "Get Type Rabbit on Appstore": "Appstore で Type Rabbit を入手",
+    "Sentence complete!": "一文を入力しました！",
+    "One sentence of typing practice": "一文のタイピング練習",
+    "Free typing practice": "無料タイピング練習",
+    "Type Rabbit · Free typing practice in five languages": "Type Rabbit · 5言語の無料タイピング練習",
+    "Type Rabbit · Free typing practice": "Type Rabbit · 無料タイピング練習",
+    "Practice one sentence in English, Korean, Vietnamese, Japanese or German, then keep typing for free with live accuracy, built-in keyboards and typing guides.": "英語、韓国語、ベトナム語、日本語、ドイツ語で一文を練習し、その後も正確さのリアルタイム表示、内蔵キーボード、入力ガイドを使って無料でタイピングを続けられます。",
     "English typing guide": "英語タイピングガイド",
     "How to type English": "英語のタイピング方法",
     "You can know a word perfectly and still type teh every time you hurry. The useful question is where your fingers change order. Once you can see the switch, a short practice session can focus on that particular movement.": "単語をよく知っていても、急ぐたびに the を teh と打つことがあります。指の動きがどこで入れ替わるかを探しましょう。切り替わる場所がわかれば、短い練習でその動きに集中できます。",
@@ -256,6 +274,15 @@ window.rabbitTranslations = {
     "How to type Vietnamese | Type Rabbit": "ベトナム語のタイピング方法 | Type Rabbit"
   },
   "ko": {
+    "Learning a new language? Build a daily typing habit and type faster than the native!": "새 언어를 배우고 있나요? 매일 타자 습관을 기르고 원어민보다 빠르게 쳐 보세요!",
+    "Continue typing freely": "자유롭게 계속 입력하기",
+    "Get Type Rabbit on Appstore": "Appstore에서 Type Rabbit 받기",
+    "Sentence complete!": "문장 완료!",
+    "One sentence of typing practice": "한 문장 타자 연습",
+    "Free typing practice": "무료 타자 연습",
+    "Type Rabbit · Free typing practice in five languages": "Type Rabbit · 다섯 언어로 무료 타자 연습",
+    "Type Rabbit · Free typing practice": "Type Rabbit · 무료 타자 연습",
+    "Practice one sentence in English, Korean, Vietnamese, Japanese or German, then keep typing for free with live accuracy, built-in keyboards and typing guides.": "영어, 한국어, 베트남어, 일본어 또는 독일어로 한 문장을 연습한 뒤 실시간 정확도 표시, 내장 키보드, 타자 안내와 함께 무료로 계속 입력하세요.",
     "English typing guide": "영어 타자 가이드",
     "How to type English": "영어 타자 입력 방법",
     "You can know a word perfectly and still type teh every time you hurry. The useful question is where your fingers change order. Once you can see the switch, a short practice session can focus on that particular movement.": "단어를 잘 알아도 서두를 때마다 the를 teh로 칠 수 있습니다. 손가락이 어디서 순서를 바꾸는지 살펴보세요. 순서가 바뀌는 지점을 찾으면 짧은 연습으로 그 동작에 집중할 수 있습니다.",
@@ -384,6 +411,15 @@ window.rabbitTranslations = {
     "How to type Vietnamese | Type Rabbit": "베트남어 타자 입력 방법 | Type Rabbit"
   },
   "de": {
+    "Learning a new language? Build a daily typing habit and type faster than the native!": "Du lernst eine neue Sprache? Übe täglich tippen und tippe schneller als Muttersprachler!",
+    "Continue typing freely": "Frei weitertippen",
+    "Get Type Rabbit on Appstore": "Type Rabbit im Appstore holen",
+    "Sentence complete!": "Satz fertig!",
+    "One sentence of typing practice": "Tippübung mit einem Satz",
+    "Free typing practice": "Kostenloses Tipptraining",
+    "Type Rabbit · Free typing practice in five languages": "Type Rabbit · Kostenloses Tipptraining in fünf Sprachen",
+    "Type Rabbit · Free typing practice": "Type Rabbit · Kostenloses Tipptraining",
+    "Practice one sentence in English, Korean, Vietnamese, Japanese or German, then keep typing for free with live accuracy, built-in keyboards and typing guides.": "Übe einen Satz auf Englisch, Koreanisch, Vietnamesisch, Japanisch oder Deutsch und tippe danach kostenlos weiter, mit live angezeigter Genauigkeit, integrierten Tastaturen und Tippanleitungen.",
     "English typing guide": "Englisch-Tippanleitung",
     "How to type English": "Englisch tippen lernen",
     "You can know a word perfectly and still type teh every time you hurry. The useful question is where your fingers change order. Once you can see the switch, a short practice session can focus on that particular movement.": "Du kannst ein Wort bestens kennen und bei Eile trotzdem immer wieder teh tippen. Finde heraus, wo deine Finger die Reihenfolge wechseln. Sobald du die Stelle erkennst, kannst du diese Bewegung gezielt in einer kurzen Einheit üben.",

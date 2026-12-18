@@ -156,3 +156,28 @@ article code{background:var(--pale);padding:2px 5px;border-radius:4px}
 @media(max-width:520px){.bar{gap:6px;margin:0 8px}.bar>div:not(.actions){padding-left:6px}.bar .actions .icon{width:28px}.bar .time{gap:3px}.key-control{font-size:10px}.intro h1{font-size:clamp(24px,7vw,34px)}}
 @media(max-height:840px) and (min-width:921px){.intro h1{font-size:48px}.intro p{margin:12px auto}.cta{margin-bottom:17px}.intro{margin:4px auto 18px}}
 #passage{position:relative}
+
+.book .languages{width:100%;max-width:none;border-bottom:1px solid var(--line);padding:15px 10px 17px;gap:9px;background:linear-gradient(to top,var(--pale),transparent);border-radius:24px 24px 0 0}
+.book .languages button{height:37px;border-radius:14px}
+.intro{margin-bottom:0}
+.cta svg.store-mark{width:26px;height:26px}
+#hints{position:relative;isolation:isolate;background:linear-gradient(transparent,#fff);transition:color .24s var(--ease)}
+.dark #hints{background:linear-gradient(transparent,var(--sheet))}
+#composition{font-size:24px;line-height:1;color:var(--blue);transition:opacity .2s var(--ease),transform .25s var(--ease)}
+#composition:empty{opacity:0;transform:translateY(6px) scale(.7)}
+.combining #hint{position:absolute;left:calc(50% + 42px);font-size:11px}
+.combining #candidates:not(:empty){margin-left:10px}
+#message:not(:empty){flex-direction:column;gap:10px;line-height:1.2;animation:appear .36s var(--ease)}
+#message .choices{margin:0;align-items:stretch}
+#message .choices .round-restart{background:var(--gold);color:#352500;cursor:pointer;box-shadow:0 3px #c68917}
+#message .choices .round-restart:active{transform:translateY(2px) scale(.98)}
+@media(max-width:680px){
+ .book .languages{padding:12px 5px 14px;gap:7px}
+ .book .languages button{padding:0 9px;font-size:12px;gap:5px;height:33px}
+ .book .languages button span{font-size:16px}
+ #message:not(:empty){padding:3px;font-size:14px}
+ #message .choices{gap:6px}
+ #message .choices button{font-size:12px;padding:5px 7px;min-height:50px}
+ .combining #hint{max-width:36%;text-align:center}
+}
+.logo img{background:linear-gradient(145deg,#82c4ef,#2a6bb0);border-radius:23%;transform:none;box-shadow:0 2px 4px #1e345326}

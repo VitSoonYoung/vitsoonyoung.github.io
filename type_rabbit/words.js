@@ -1,3 +1,12 @@
+// Each preview is one sentence. Spaces mark the typing targets.
+window.practiceSentences = {
+  "en-US": ["The", "little", "rabbit", "walks", "through", "the", "garden", "and", "finds", "a", "fresh", "carrot", "beside", "the", "gate."],
+  "vi-VN": ["Chú", "thỏ", "nhỏ", "đi", "qua", "khu", "vườn", "và", "tìm", "thấy", "một", "củ", "cà", "rốt", "bên", "cánh", "cổng."],
+  "ko-KR": ["작은", "토끼가", "정원을", "걷다가", "문", "옆에서", "신선한", "당근을", "찾았어요."],
+  "ja-JP": ["ちいさな", "うさぎが", "にわを", "あるいて", "もんの", "そばで", "にんじんを", "みつけました。"],
+  "de-DE": ["Der", "kleine", "Hase", "läuft", "durch", "den", "Garten", "und", "findet", "neben", "dem", "Tor", "eine", "frische", "Möhre."]
+};
+
 window.practiceWords = {
   "en-US": [
     "morning",
