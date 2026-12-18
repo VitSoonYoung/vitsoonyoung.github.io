@@ -1,6 +1,9 @@
 (() => {
   'use strict';
 
+  const t = window.rabbitTranslate;
+  const passage = document.createElement('div');
+  passage.id = 'passage';
   const byId = id => document.getElementById(id);
   const ui = Object.fromEntries([
     'reading', 'words', 'message', 'hint', 'candidates', 'keys', 'clock',
@@ -57,7 +60,7 @@
 
   function setIcon(button, icon, label) {
     button.querySelector('use').setAttribute('href', `#${icon}`);
-    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-label', t(label));
   }
 
   function setTheme(dark) {
@@ -70,9 +73,16 @@
   }
 
   function stopSounds(kind) {
-    for (const [source, name] of voices) {
+    for (const [source, {name, gain}] of voices) {
       if (!kind || kind === name) {
-        if (source.buffer) source.stop();
+        if (source.buffer) {
+          const now = audio.currentTime;
+          const level = gain.gain.value;
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(level, now);
+          gain.gain.linearRampToValueAtTime(0, now + .012);
+          source.stop(now + .013);
+        }
         voices.delete(source);
       }
     }
@@ -87,14 +97,22 @@
     const gain = audio.createGain();
     source.playbackRate.value = name === 'wrong' ? 0.8 + Math.random() * 0.4 :
       name === 'correct' ? pitch : 1;
-    gain.gain.value = name === 'correct' ? 0.4 : 0.8;
-    source.connect(gain).connect(audio.destination);
+    const filter = audio.createBiquadFilter();
+    filter.frequency.value = 5200;
+    source.connect(filter).connect(gain).connect(audio.destination);
     // A separate source allows fast keystrokes to overlap.
-    voices.set(source, name);
+    voices.set(source, {name, gain});
     source.onended = () => voices.delete(source);
     sounds.get(name).then(buffer => {
       if (!buffer || !voices.has(source)) return voices.delete(source);
       source.buffer = buffer;
+      const now = audio.currentTime;
+      const end = now + buffer.duration / source.playbackRate.value;
+      const level = name === 'correct' ? 0.4 : 0.8;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(level, now + .004);
+      gain.gain.setValueAtTime(level, end - .025);
+      gain.gain.linearRampToValueAtTime(0, end);
       source.start();
     });
   }
@@ -103,7 +121,7 @@
     const result = document.createElement('button');
     result.type = 'button';
     result.className = className;
-    result.textContent = label;
+    result.textContent = t(label);
     return result;
   }
 
@@ -143,6 +161,9 @@
     index = activeTime = accepted = mistakes = completedCharacters = nextWord = 0;
     courseWords = window.practiceWords[locale].join(' ').trim().split(/\s+/u);
     prompts = [];
+    passage.replaceChildren();
+    passage.style.transform = '';
+    ui.words.replaceChildren(passage);
     extendPrompts();
     phase = 'ready';
     startedAt = null;
@@ -201,18 +222,18 @@
     ui.keys.inert = ui.candidates.inert = paused || finished;
     ui.toggle.disabled = phase === 'ready' || finished;
     setIcon(ui.toggle, paused ? 'play' : 'pause', paused ? 'Resume practice' : 'Pause practice');
-    ui.hint.textContent = {
+    ui.hint.textContent = t({
       ready: 'Start typing to begin',
       running: 'Press Space after each word',
       paused: 'Practice paused',
       finished: 'Five minutes complete',
-    }[phase];
+    }[phase]);
     ui.message.replaceChildren();
-    if (paused) ui.message.textContent = 'Paused';
+    if (paused) ui.message.textContent = t('Paused');
     if (finished) {
       const summary = document.createElement('span');
       summary.className = 'round-summary';
-      summary.textContent = `${ui.speed.textContent} WPM · ${ui.accuracy.textContent} accuracy`;
+      summary.textContent = `${ui.speed.textContent} WPM · ${ui.accuracy.textContent} ${t('accuracy')}`;
       const restart = button('Practice again', 'round-restart');
       restart.addEventListener('click', () => reset());
       ui.message.append(summary, restart);
@@ -243,46 +264,61 @@
     return goal.filter((letter, i) => letter.normalize() === text[i]?.normalize()).length;
   }
 
+  function positionPassage() {
+    const current = passage.children[index];
+    if (!current) return;
+    const row = parseFloat(getComputedStyle(ui.words).lineHeight);
+    const activeY = current.offsetTop;
+    const shift = Math.max(0, activeY - passage.firstElementChild.offsetTop - row);
+    passage.style.transform = 'translateY(' + -shift + 'px)';
+    const nearby = Array.from(passage.children).slice(Math.max(0, index - 50), index + 31);
+    const distances = nearby.map(el => Math.abs(el.offsetTop - activeY));
+    nearby.forEach((el, i) => el.classList.toggle('distant', distances[i] > row * .8));
+  }
+  new ResizeObserver(positionPassage).observe(ui.words);
+  document.fonts.ready.then(positionPassage);
+
   function renderPrompt() {
-    const list = document.createDocumentFragment();
-    const start = Math.max(0, index - 2);
+    // Keep completed words in their original lines. Move the paper by whole
+    // rows only when the active word would leave the middle of the viewport.
+    const old = passage.querySelector('.is-current');
+    const moved = old !== passage.children[index] || !old;
+    if (old && moved) {
+      old.classList.replace('is-current', 'is-complete');
+      old.removeAttribute('aria-current');
+      old.textContent = old.getAttribute('aria-label');
+    }
+    while (passage.childElementCount < prompts.length) {
+      const item = document.createElement('span');
+      item.className = 'prompt-word';
+      item.textContent = prompts[passage.childElementCount];
+      passage.append(item, ' ');
+    }
     const goal = characters(prompts[index]);
     const committed = characters(entry.text.slice(0, entry.text.length - entry.composing.length));
     const exactAt = (letter, i) => letter.normalize() === committed[i]?.normalize();
     const next = goal.findIndex((letter, i) => !exactAt(letter, i));
-    for (let position = start; position < prompts.length; position++) {
-      const word = document.createElement('span');
-      word.className = 'prompt-word';
-      if (position === index) {
-        word.classList.add('is-current');
-        word.setAttribute('aria-current', 'true');
-        word.setAttribute('aria-label', prompts[position]);
-        for (const [i, letter] of goal.entries()) {
-          const span = document.createElement('span');
-          span.textContent = letter;
-          if (exactAt(letter, i)) span.className = 'is-typed';
-          if (i === next) span.classList.add('is-next');
-          span.setAttribute('aria-hidden', 'true');
-          word.append(span);
-        }
-        const pending = entry.composing || committed.filter((_, i) => !exactAt(goal[i] ?? '', i)).join('');
-        if (pending) {
-          const composition = document.createElement('small');
-          composition.className = 'is-composing';
-          composition.textContent = pending;
-          word.append(composition);
-        }
-      } else {
-        word.textContent = prompts[position];
-        if (position < index) word.classList.add('is-complete');
-      }
-      list.append(word, ' ');
+    const word = passage.children[index];
+    word.replaceChildren();
+    word.classList.add('is-current');
+    word.setAttribute('aria-current', 'true');
+    word.setAttribute('aria-label', prompts[index]);
+    for (const [i, letter] of goal.entries()) {
+      const span = document.createElement('span');
+      span.textContent = letter;
+      if (exactAt(letter, i)) span.className = 'is-typed';
+      if (i === next) span.classList.add('is-next');
+      span.setAttribute('aria-hidden', 'true');
+      word.append(span);
     }
-    ui.words.replaceChildren(list);
-    ui.words.scrollTop = 0;
-    const viewport = ui.words.getBoundingClientRect();
-    const current = ui.words.querySelector('.is-current').getBoundingClientRect();
-    if (current.bottom > viewport.bottom) ui.words.scrollTop = current.top - viewport.top;
+    const pending = entry.composing || committed.filter((_, i) => !exactAt(goal[i] ?? '', i)).join('');
+    if (pending) {
+      const composition = document.createElement('small');
+      composition.className = 'is-composing';
+      composition.textContent = pending;
+      word.append(composition);
+    }
+    if (moved) positionPassage();
     ui.candidates.replaceChildren(...entry.candidates.map(value => {
       const candidate = button(value, 'candidate');
       candidate.addEventListener('click', () => {
@@ -294,7 +330,7 @@
     ui.hint.hidden = entry.candidates.length > 0;
     if (locale === 'vi-VN' && (phase === 'running' || phase === 'ready')) {
       const guide = vietnameseHint(goal[next], committed[next]);
-      ui.hint.textContent = guide || (phase === 'ready' ? 'Start typing to begin' : 'Press Space after each word');
+      ui.hint.textContent = guide || t(phase === 'ready' ? 'Start typing to begin' : 'Press Space after each word');
     }
   }
 
@@ -390,11 +426,7 @@
       if (action === 'commit') {
         play('cleared');
         completedCharacters += characters(prompts[index]).length;
-        // Retain only the two words shown before the active prompt.
-        if (++index > 2) {
-          prompts.shift();
-          index--;
-        }
+        index++;
         extendPrompts();
         entry = engine('reset');
       } else {
@@ -471,7 +503,7 @@
     const key = button(label, `key ${classes}`.trim());
     key.style.setProperty('--key-width', width);
     key.dataset.key = value;
-    key.setAttribute('aria-label', name);
+    key.setAttribute('aria-label', t(name));
     keys.set(value, key);
     let longPress;
     let menuOpened = false;
@@ -554,7 +586,7 @@
     if (hasSelector) {
       const selected = layout.layouts.find(([id]) => id === layout.id);
       const control = trackingKey(`${selected[1]} ▾`, 'Layout', 1.95, {
-        name: `Keyboard layout, ${selected[1]}`, classes: 'key-control key-layout', use: (_, anchor) => layoutKey(anchor),
+        name: `${t('Keyboard layout, ')}${selected[1]}`, classes: 'key-control key-layout', use: (_, anchor) => layoutKey(anchor),
       });
       control.setAttribute('aria-expanded', 'false');
       bottom.push(control);
@@ -585,7 +617,7 @@
   nativeInput.autocomplete = 'off';
   nativeInput.spellcheck = false;
   nativeInput.tabIndex = -1;
-  nativeInput.setAttribute('aria-label', 'Type the highlighted word');
+  nativeInput.setAttribute('aria-label', t('Type the highlighted word'));
   Object.assign(nativeInput.style, {
     position: 'absolute', top: '0', left: '0', width: '1px', height: '1px',
     margin: '0', padding: '0',
@@ -663,6 +695,15 @@
     savePreference('rabbit-theme', dark ? 'dark' : 'light');
     focusPractice();
   });
+  window.addEventListener('rabbit-language', () => {
+    nativeInput.setAttribute('aria-label', t('Type the highlighted word'));
+    setTheme(document.documentElement.classList.contains('dark'));
+    updateSoundButton();
+    updateStatus();
+    renderPrompt();
+    renderKeyboard();
+    positionPassage();
+  });
   setTheme(readPreference('rabbit-theme') === 'dark');
   updateSoundButton();
   if (typeof window.rabbitInput === 'function' && window.practiceWords?.['en-US']?.length) {
@@ -670,6 +711,6 @@
     reset(languages.some(control => control.dataset.locale === linkLocale) &&
       window.practiceWords[linkLocale]?.length ? linkLocale : 'en-US', false);
   } else {
-    ui.message.textContent = 'Practice could not load. Reload the page to try again.';
+    ui.message.textContent = t('Practice could not load. Reload the page to try again.');
   }
 })();
