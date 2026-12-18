@@ -9,14 +9,17 @@
   const languages = [...document.querySelectorAll('[data-locale]')];
   const duration = 5 * 60 * 1000;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const sounds = {
-    correct: new Audio('audio/CORRECT_INPUT.wav'),
-    wrong: new Audio('audio/WRONG_INPUT.wav'),
-    cleared: new Audio('audio/CLEAR_INPUT.wav'),
-  };
-  for (const sound of Object.values(sounds)) {
-    sound.preload = 'auto';
-    sound.volume = 0.35;
+  const audio = window.AudioContext ? new AudioContext() : null;
+  const sounds = new Map();
+  const voices = new Map();
+  let pitch = 0.3;
+  if (audio) {
+    for (const [name, file] of Object.entries({ correct: 'CORRECT', wrong: 'WRONG', cleared: 'CLEAR' })) {
+      sounds.set(name, fetch('audio/' + file + '_INPUT.wav')
+        .then(response => response.arrayBuffer())
+        .then(bytes => audio.decodeAudioData(bytes))
+        .catch(() => null));
+    }
   }
 
   let locale = 'en-US';
@@ -66,11 +69,34 @@
     setIcon(ui.audio, muted ? 'silent' : 'sound', muted ? 'Unmute sounds' : 'Mute sounds');
   }
 
+  function stopSounds(kind) {
+    for (const [source, name] of voices) {
+      if (!kind || kind === name) {
+        if (source.buffer) source.stop();
+        voices.delete(source);
+      }
+    }
+  }
+
   function play(name) {
-    if (muted) return;
-    const sound = sounds[name];
-    sound.currentTime = 0;
-    sound.play().catch(() => {});
+    pitch = name === 'correct' ? Math.min(2, pitch + 0.02) : 0.3;
+    if (name === 'wrong') stopSounds('correct');
+    if (muted || !audio) return;
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+    const source = audio.createBufferSource();
+    const gain = audio.createGain();
+    source.playbackRate.value = name === 'wrong' ? 0.8 + Math.random() * 0.4 :
+      name === 'correct' ? pitch : 1;
+    gain.gain.value = name === 'correct' ? 0.4 : 0.8;
+    source.connect(gain).connect(audio.destination);
+    // A separate source allows fast keystrokes to overlap.
+    voices.set(source, name);
+    source.onended = () => voices.delete(source);
+    sounds.get(name).then(buffer => {
+      if (!buffer || !voices.has(source)) return voices.delete(source);
+      source.buffer = buffer;
+      source.start();
+    });
   }
 
   function button(label, className) {
@@ -97,6 +123,8 @@
   }
 
   function enterLayout(id) {
+    stopSounds();
+    pitch = 0.3;
     layout = engine('init', locale, id ?? '');
     layoutChoices.set(locale, layout.id);
     shifted = symbols = false;
@@ -264,6 +292,31 @@
       return candidate;
     }));
     ui.hint.hidden = entry.candidates.length > 0;
+    if (locale === 'vi-VN' && (phase === 'running' || phase === 'ready')) {
+      const guide = vietnameseHint(goal[next], committed[next]);
+      ui.hint.textContent = guide || (phase === 'ready' ? 'Start typing to begin' : 'Press Space after each word');
+    }
+  }
+
+  // Show the actual intermediate vowel and only the modifiers still needed.
+  function vietnameseHint(goal, current) {
+    if (!goal) return '';
+    const vni = layout.id === 'vni';
+    const [base, ...marks] = Array.from(goal.normalize('NFD'));
+    const stroke = base.toLowerCase() === 'đ';
+    if (!marks.length && !stroke) return '';
+    const plain = stroke ? (base === 'Đ' ? 'D' : 'd') : base;
+    const modifiers = {
+      '\u0302': vni ? '6' : plain.toLowerCase(), '\u031b': vni ? '7' : 'w',
+      '\u0306': vni ? '8' : 'w', '\u0301': vni ? '1' : 's',
+      '\u0300': vni ? '2' : 'f', '\u0309': vni ? '3' : 'r',
+      '\u0303': vni ? '4' : 'x', '\u0323': vni ? '5' : 'j',
+    };
+    const missing = marks.filter(mark => !current?.normalize('NFD').includes(mark));
+    const keys = stroke ? (vni ? '9' : 'd') : missing
+      .sort((a,b) => Number(a === '\u0323') - Number(b === '\u0323'))
+      .map(mark => modifiers[mark]).join('');
+    return (current ? current + ' + ' : plain) + keys + ' → ' + goal;
   }
 
   function clearFlights() {
@@ -322,16 +375,20 @@
     const from = origin?.getBoundingClientRect();
     const previous = (ui.words.querySelector('.is-next') ??
       ui.words.querySelector('.is-current'))?.getBoundingClientRect();
+    const before = entry.text;
     entry = engine(action, value);
     if (action === 'back') {
-      play('cleared');
-    } else if (entry.mistake || (action === 'commit' && !entry.exact)) {
+      renderPrompt();
+      updateClock();
+      return;
+    }
+    if (entry.mistake || (action === 'commit' && !entry.exact)) {
       mistakes++;
       showMistake();
     } else {
       accepted++;
-      play('correct');
       if (action === 'commit') {
+        play('cleared');
         completedCharacters += characters(prompts[index]).length;
         // Retain only the two words shown before the active prompt.
         if (++index > 2) {
@@ -341,7 +398,12 @@
         extendPrompts();
         entry = engine('reset');
       } else {
-        sendFlight(value, from, previous);
+        if (entry.text && !before.startsWith(entry.text)) play('correct');
+        const letters = characters(entry.text);
+        const prior = characters(before);
+        const changed = letters.findLastIndex((letter, i) => letter !== prior[i]);
+        const destination = ui.words.querySelectorAll('.is-current > span')[changed];
+        sendFlight(letters[changed] ?? value, from, destination?.getBoundingClientRect() ?? previous);
       }
     }
     renderPrompt();
@@ -591,7 +653,7 @@
   ui.audio.addEventListener('click', () => {
     muted = !muted;
     savePreference('rabbit-sound', muted ? 'off' : 'on');
-    if (muted) for (const sound of Object.values(sounds)) sound.pause();
+    if (muted) stopSounds();
     updateSoundButton();
     focusPractice();
   });
