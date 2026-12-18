@@ -1,0 +1,4876 @@
+{
+  "scenes": [
+    {
+      "id": "wake",
+      "en": "Getting up",
+      "vi": "Thức dậy",
+      "lines": [
+        {
+          "en": "My alarm rings beside the pillow before sunrise.",
+          "vi": "Đồng hồ báo thức reo bên gối tôi trước lúc mặt trời mọc.",
+          "ko": "해돋이 전에 베개 옆에서 알람이 울려요.",
+          "words": [
+            {
+              "en": "alarm",
+              "ko": "알람",
+              "vi": "chuông báo thức"
+            },
+            {
+              "en": "pillow",
+              "ko": "베개",
+              "vi": "gối"
+            },
+            {
+              "en": "sunrise",
+              "ko": "해돋이",
+              "vi": "bình minh"
+            }
+          ]
+        },
+        {
+          "en": "I push the blanket to the foot of the mattress.",
+          "ko": "이불을 매트리스 아래쪽으로 밀어요.",
+          "words": [
+            {
+              "en": "blanket",
+              "ko": "이불",
+              "vi": "chăn"
+            },
+            {
+              "en": "mattress",
+              "ko": "매트리스",
+              "vi": "nệm"
+            },
+            {
+              "en": "foot",
+              "ko": "아래쪽",
+              "vi": "phần dưới"
+            }
+          ]
+        },
+        {
+          "en": "A beam of light falls through the curtain.",
+          "ko": "커튼 사이로 빛 한 줄기가 들어와요.",
+          "words": [
+            {
+              "en": "curtain",
+              "ko": "커튼",
+              "vi": "rèm cửa"
+            },
+            {
+              "en": "light",
+              "ko": "빛",
+              "vi": "ánh sáng"
+            },
+            {
+              "en": "beam",
+              "ko": "줄기",
+              "vi": "tia sáng"
+            }
+          ]
+        },
+        {
+          "en": "My slippers wait on the rug by the bedroom wall.",
+          "ko": "침실 벽 옆 깔개에 슬리퍼가 있어요.",
+          "words": [
+            {
+              "en": "slippers",
+              "ko": "슬리퍼",
+              "vi": "dép đi trong nhà"
+            },
+            {
+              "en": "rug",
+              "ko": "깔개",
+              "vi": "thảm nhỏ"
+            },
+            {
+              "en": "bedroom",
+              "ko": "침실",
+              "vi": "phòng ngủ"
+            }
+          ]
+        },
+        {
+          "en": "I check the clock and stretch each arm before breakfast.",
+          "ko": "시계를 보고 아침밥을 먹기 전에 팔을 쭉 펴요.",
+          "words": [
+            {
+              "en": "clock",
+              "ko": "시계",
+              "vi": "đồng hồ"
+            },
+            {
+              "en": "arm",
+              "ko": "팔",
+              "vi": "cánh tay"
+            },
+            {
+              "en": "breakfast",
+              "ko": "아침밥",
+              "vi": "bữa sáng"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          5,
+          5,
+          5
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "wash",
+      "en": "At the bathroom sink",
+      "vi": "Bên bồn rửa mặt",
+      "lines": [
+        {
+          "en": "I hang a towel on the hook beside the mirror.",
+          "vi": "Tôi treo khăn lên móc bên cạnh gương.",
+          "ko": "거울 옆 고리에 수건을 걸어요.",
+          "words": [
+            {
+              "en": "towel",
+              "ko": "수건",
+              "vi": "khăn lau"
+            },
+            {
+              "en": "hook",
+              "ko": "고리",
+              "vi": "móc treo"
+            },
+            {
+              "en": "mirror",
+              "ko": "거울",
+              "vi": "gương"
+            }
+          ]
+        },
+        {
+          "en": "I turn on the tap and rinse the sink with warm water.",
+          "ko": "수도꼭지를 틀고 물로 세면대를 헹궈요.",
+          "words": [
+            {
+              "en": "tap",
+              "ko": "수도꼭지",
+              "vi": "vòi nước"
+            },
+            {
+              "en": "sink",
+              "ko": "세면대",
+              "vi": "bồn rửa mặt"
+            },
+            {
+              "en": "water",
+              "ko": "물",
+              "vi": "nước"
+            }
+          ]
+        },
+        {
+          "en": "Soap makes a bubble in the palm of my hand.",
+          "ko": "손바닥에 비누 거품이 생겨요.",
+          "words": [
+            {
+              "en": "soap",
+              "ko": "비누",
+              "vi": "xà phòng"
+            },
+            {
+              "en": "bubble",
+              "ko": "거품",
+              "vi": "bọt khí"
+            },
+            {
+              "en": "palm",
+              "ko": "손바닥",
+              "vi": "lòng bàn tay"
+            }
+          ]
+        },
+        {
+          "en": "I squeeze toothpaste from the tube onto my toothbrush.",
+          "ko": "튜브에서 치약을 짜서 칫솔에 묻혀요.",
+          "words": [
+            {
+              "en": "toothpaste",
+              "ko": "치약",
+              "vi": "kem đánh răng"
+            },
+            {
+              "en": "tube",
+              "ko": "튜브",
+              "vi": "ống mềm"
+            },
+            {
+              "en": "toothbrush",
+              "ko": "칫솔",
+              "vi": "bàn chải đánh răng"
+            }
+          ]
+        },
+        {
+          "en": "I wipe my mouth and each cheek before I comb my hair.",
+          "ko": "입과 양쪽 볼을 닦고 머리카락을 빗어요.",
+          "words": [
+            {
+              "en": "mouth",
+              "ko": "입",
+              "vi": "miệng"
+            },
+            {
+              "en": "cheek",
+              "ko": "볼",
+              "vi": "má"
+            },
+            {
+              "en": "hair",
+              "ko": "머리카락",
+              "vi": "tóc"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          5,
+          5,
+          5
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "clothes",
+      "en": "Getting dressed",
+      "vi": "Chọn quần áo",
+      "lines": [
+        {
+          "en": "I open the wardrobe and take a shirt off its hanger.",
+          "vi": "Tôi mở tủ quần áo và lấy một chiếc áo sơ mi khỏi móc.",
+          "ko": "옷장을 열고 옷걸이에서 셔츠를 꺼내요.",
+          "words": [
+            {
+              "en": "wardrobe",
+              "ko": "옷장",
+              "vi": "tủ quần áo"
+            },
+            {
+              "en": "shirt",
+              "ko": "셔츠",
+              "vi": "áo sơ mi"
+            },
+            {
+              "en": "hanger",
+              "ko": "옷걸이",
+              "vi": "móc áo"
+            }
+          ]
+        },
+        {
+          "en": "A button on the sleeve catches on my sweater.",
+          "ko": "소매에 달린 단추가 스웨터에 걸려요.",
+          "words": [
+            {
+              "en": "button",
+              "ko": "단추",
+              "vi": "cúc áo"
+            },
+            {
+              "en": "sleeve",
+              "ko": "소매",
+              "vi": "tay áo"
+            },
+            {
+              "en": "sweater",
+              "ko": "스웨터",
+              "vi": "áo len"
+            }
+          ]
+        },
+        {
+          "en": "I find my jeans and pull the belt through a loop.",
+          "ko": "청바지를 찾아 허리띠를 허리 고리에 끼워요.",
+          "words": [
+            {
+              "en": "jeans",
+              "ko": "청바지",
+              "vi": "quần bò"
+            },
+            {
+              "en": "belt",
+              "ko": "허리띠",
+              "vi": "thắt lưng"
+            },
+            {
+              "en": "loop",
+              "ko": "고리",
+              "vi": "vòng để xỏ"
+            }
+          ]
+        },
+        {
+          "en": "I tuck a scarf inside my coat and zip the pocket.",
+          "ko": "코트 안에 목도리를 넣고 주머니를 닫아요.",
+          "words": [
+            {
+              "en": "scarf",
+              "ko": "목도리",
+              "vi": "khăn quàng cổ"
+            },
+            {
+              "en": "coat",
+              "ko": "코트",
+              "vi": "áo khoác dài"
+            },
+            {
+              "en": "pocket",
+              "ko": "주머니",
+              "vi": "túi áo"
+            }
+          ]
+        },
+        {
+          "en": "My socks match my boots, and my hat keeps my ears warm.",
+          "ko": "양말과 부츠가 잘 어울리고 모자를 쓰니 귀도 따뜻해요.",
+          "words": [
+            {
+              "en": "socks",
+              "ko": "양말",
+              "vi": "tất"
+            },
+            {
+              "en": "boots",
+              "ko": "부츠",
+              "vi": "ủng"
+            },
+            {
+              "en": "hat",
+              "ko": "모자",
+              "vi": "mũ"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          5,
+          5,
+          5
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "kitchen",
+      "en": "Setting the table",
+      "vi": "Dọn bàn ăn",
+      "lines": [
+        {
+          "en": "I set a bowl and a spoon on the table.",
+          "vi": "Tôi đặt một cái bát và một cái thìa lên bàn.",
+          "ko": "식탁에 그릇과 숟가락을 놓아요.",
+          "words": [
+            {
+              "en": "bowl",
+              "ko": "그릇",
+              "vi": "bát"
+            },
+            {
+              "en": "spoon",
+              "ko": "숟가락",
+              "vi": "thìa"
+            },
+            {
+              "en": "table",
+              "ko": "식탁",
+              "vi": "bàn ăn"
+            }
+          ]
+        },
+        {
+          "en": "My younger brother brings a fork and a knife for the toast.",
+          "ko": "남동생이 토스트를 먹으려고 포크와 칼을 가져와요.",
+          "words": [
+            {
+              "en": "brother",
+              "ko": "남동생",
+              "vi": "em trai"
+            },
+            {
+              "en": "fork",
+              "ko": "포크",
+              "vi": "nĩa"
+            },
+            {
+              "en": "knife",
+              "ko": "칼",
+              "vi": "dao"
+            }
+          ]
+        },
+        {
+          "en": "The kettle whistles beside a pan on the stove.",
+          "ko": "레인지 위 냄비 옆에서 주전자가 소리를 내요.",
+          "words": [
+            {
+              "en": "kettle",
+              "ko": "주전자",
+              "vi": "ấm đun nước"
+            },
+            {
+              "en": "pan",
+              "ko": "냄비",
+              "vi": "nồi"
+            },
+            {
+              "en": "stove",
+              "ko": "레인지",
+              "vi": "bếp nấu"
+            }
+          ]
+        },
+        {
+          "en": "I pour juice into a glass and set down the bottle.",
+          "ko": "잔에 주스를 따르고 병을 내려놓아요.",
+          "words": [
+            {
+              "en": "juice",
+              "ko": "주스",
+              "vi": "nước ép"
+            },
+            {
+              "en": "glass",
+              "ko": "잔",
+              "vi": "ly uống nước"
+            },
+            {
+              "en": "bottle",
+              "ko": "병",
+              "vi": "chai"
+            }
+          ]
+        },
+        {
+          "en": "A napkin, a tray and a small vase finish the table.",
+          "ko": "냅킨과 쟁반에 작은 꽃병까지 놓으니 상이 완성돼요.",
+          "words": [
+            {
+              "en": "napkin",
+              "ko": "냅킨",
+              "vi": "khăn ăn"
+            },
+            {
+              "en": "tray",
+              "ko": "쟁반",
+              "vi": "khay"
+            },
+            {
+              "en": "vase",
+              "ko": "꽃병",
+              "vi": "lọ hoa"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          15
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          5,
+          5,
+          5
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "produce",
+      "en": "Choosing vegetables",
+      "vi": "Chọn rau củ",
+      "lines": [
+        {
+          "en": "I take a carrot and a potato from the vegetable stall.",
+          "vi": "Tôi lấy một củ cà rốt và một củ khoai tây ở quầy rau.",
+          "ko": "채소 가게에서 당근과 감자를 골라요.",
+          "words": [
+            {
+              "en": "carrot",
+              "ko": "당근",
+              "vi": "cà rốt"
+            },
+            {
+              "en": "potato",
+              "ko": "감자",
+              "vi": "khoai tây"
+            },
+            {
+              "en": "vegetable",
+              "ko": "채소",
+              "vi": "rau củ"
+            }
+          ]
+        },
+        {
+          "en": "The onion sits next to the garlic and the ginger.",
+          "ko": "양파 옆에 마늘과 생강이 놓여 있어요.",
+          "words": [
+            {
+              "en": "onion",
+              "ko": "양파",
+              "vi": "hành tây"
+            },
+            {
+              "en": "garlic",
+              "ko": "마늘",
+              "vi": "tỏi"
+            },
+            {
+              "en": "ginger",
+              "ko": "생강",
+              "vi": "gừng"
+            }
+          ]
+        },
+        {
+          "en": "I pick a cucumber, a tomato and a green pepper.",
+          "ko": "오이와 토마토, 피망을 하나씩 골라요.",
+          "words": [
+            {
+              "en": "cucumber",
+              "ko": "오이",
+              "vi": "dưa chuột"
+            },
+            {
+              "en": "tomato",
+              "ko": "토마토",
+              "vi": "cà chua"
+            },
+            {
+              "en": "pepper",
+              "ko": "피망",
+              "vi": "ớt chuông"
+            }
+          ]
+        },
+        {
+          "en": "The seller weighs the cabbage and lettuce together.",
+          "ko": "상인이 양배추와 상추를 함께 달아요.",
+          "words": [
+            {
+              "en": "seller",
+              "ko": "상인",
+              "vi": "người bán"
+            },
+            {
+              "en": "cabbage",
+              "ko": "양배추",
+              "vi": "bắp cải"
+            },
+            {
+              "en": "lettuce",
+              "ko": "상추",
+              "vi": "xà lách"
+            }
+          ]
+        },
+        {
+          "en": "One mushroom, some spinach and a radish go into my soup.",
+          "ko": "버섯 하나와 시금치, 무를 국에 넣어요.",
+          "words": [
+            {
+              "en": "mushroom",
+              "ko": "버섯",
+              "vi": "nấm"
+            },
+            {
+              "en": "spinach",
+              "ko": "시금치",
+              "vi": "rau chân vịt"
+            },
+            {
+              "en": "radish",
+              "ko": "무",
+              "vi": "củ cải"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          15
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          5,
+          5,
+          5
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "fruitstand",
+      "en": "Fruit for a picnic",
+      "vi": "Trái cây cho buổi dã ngoại",
+      "lines": [
+        {
+          "en": "I cut an apple, a peach and an orange for our picnic.",
+          "vi": "Tôi cắt một quả táo, một quả đào và một quả cam cho buổi dã ngoại.",
+          "ko": "소풍에 가져갈 사과와 복숭아, 오렌지를 잘라요.",
+          "words": [
+            {
+              "en": "apple",
+              "ko": "사과",
+              "vi": "táo"
+            },
+            {
+              "en": "peach",
+              "ko": "복숭아",
+              "vi": "đào"
+            },
+            {
+              "en": "orange",
+              "ko": "오렌지",
+              "vi": "cam"
+            }
+          ]
+        },
+        {
+          "en": "My younger sister peels a banana and tastes a grape.",
+          "ko": "여동생이 바나나 껍질을 벗기고 포도를 맛봐요.",
+          "words": [
+            {
+              "en": "sister",
+              "ko": "여동생",
+              "vi": "em gái"
+            },
+            {
+              "en": "banana",
+              "ko": "바나나",
+              "vi": "chuối"
+            },
+            {
+              "en": "grape",
+              "ko": "포도",
+              "vi": "nho"
+            }
+          ]
+        },
+        {
+          "en": "A melon is too heavy, so we share a slice of watermelon.",
+          "ko": "멜론 한 통은 무거워서 수박 한 조각을 나눠요.",
+          "words": [
+            {
+              "en": "melon",
+              "ko": "멜론",
+              "vi": "dưa lưới"
+            },
+            {
+              "en": "slice",
+              "ko": "조각",
+              "vi": "miếng"
+            },
+            {
+              "en": "watermelon",
+              "ko": "수박",
+              "vi": "dưa hấu"
+            }
+          ]
+        },
+        {
+          "en": "I put a strawberry and a cherry on the last skewer.",
+          "ko": "마지막 꼬치에 딸기와 체리를 꽂아요.",
+          "words": [
+            {
+              "en": "strawberry",
+              "ko": "딸기",
+              "vi": "dâu tây"
+            },
+            {
+              "en": "cherry",
+              "ko": "체리",
+              "vi": "quả anh đào"
+            },
+            {
+              "en": "skewer",
+              "ko": "꼬치",
+              "vi": "que xiên"
+            }
+          ]
+        },
+        {
+          "en": "We squeeze a lemon over the mango and pineapple.",
+          "ko": "망고와 파인애플 위에 레몬즙을 짜요.",
+          "words": [
+            {
+              "en": "lemon",
+              "ko": "레몬",
+              "vi": "chanh vàng"
+            },
+            {
+              "en": "mango",
+              "ko": "망고",
+              "vi": "xoài"
+            },
+            {
+              "en": "pineapple",
+              "ko": "파인애플",
+              "vi": "dứa"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "cook",
+      "en": "Making lunch together",
+      "vi": "Cùng nấu bữa trưa",
+      "lines": [
+        {
+          "en": "The recipe calls for flour, salt and a little water.",
+          "vi": "Công thức cần bột mì, muối và một ít nước.",
+          "ko": "조리법대로 밀가루에 소금과 물을 조금 넣어요.",
+          "words": [
+            {
+              "en": "recipe",
+              "ko": "조리법",
+              "vi": "công thức nấu ăn"
+            },
+            {
+              "en": "flour",
+              "ko": "밀가루",
+              "vi": "bột mì"
+            },
+            {
+              "en": "salt",
+              "ko": "소금",
+              "vi": "muối"
+            }
+          ]
+        },
+        {
+          "en": "We mix the dough and cover it with a damp cloth.",
+          "ko": "반죽을 섞고 젖은 천으로 덮어 둬요.",
+          "words": [
+            {
+              "en": "mix",
+              "ko": "섞다",
+              "vi": "trộn"
+            },
+            {
+              "en": "dough",
+              "ko": "반죽",
+              "vi": "bột đã nhào"
+            },
+            {
+              "en": "cloth",
+              "ko": "천",
+              "vi": "vải"
+            }
+          ]
+        },
+        {
+          "en": "I add oil to the pot and wait for the heat.",
+          "ko": "솥에 기름을 붓고 열이 오르기를 기다려요.",
+          "words": [
+            {
+              "en": "oil",
+              "ko": "기름",
+              "vi": "dầu"
+            },
+            {
+              "en": "pot",
+              "ko": "솥",
+              "vi": "nồi nấu"
+            },
+            {
+              "en": "heat",
+              "ko": "열",
+              "vi": "nhiệt"
+            }
+          ]
+        },
+        {
+          "en": "The noodles go into the broth with a little beef.",
+          "ko": "국물에 국수와 소고기를 조금 넣어요.",
+          "words": [
+            {
+              "en": "noodles",
+              "ko": "국수",
+              "vi": "mì"
+            },
+            {
+              "en": "broth",
+              "ko": "국물",
+              "vi": "nước dùng"
+            },
+            {
+              "en": "beef",
+              "ko": "소고기",
+              "vi": "thịt bò"
+            }
+          ]
+        },
+        {
+          "en": "I taste the dish and add sauce before lunch.",
+          "ko": "점심을 먹기 전에 요리를 맛보고 소스를 더해요.",
+          "words": [
+            {
+              "en": "dish",
+              "ko": "요리",
+              "vi": "món ăn"
+            },
+            {
+              "en": "sauce",
+              "ko": "소스",
+              "vi": "nước xốt"
+            },
+            {
+              "en": "lunch",
+              "ko": "점심",
+              "vi": "bữa trưa"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "bake",
+      "en": "A birthday cake",
+      "vi": "Bánh sinh nhật",
+      "lines": [
+        {
+          "en": "We measure sugar and cocoa for a birthday cake.",
+          "vi": "Chúng tôi đong đường và ca cao để làm bánh sinh nhật.",
+          "ko": "생일 케이크를 만들려고 설탕과 코코아를 계량해요.",
+          "words": [
+            {
+              "en": "sugar",
+              "ko": "설탕",
+              "vi": "đường"
+            },
+            {
+              "en": "cocoa",
+              "ko": "코코아",
+              "vi": "ca cao"
+            },
+            {
+              "en": "cake",
+              "ko": "케이크",
+              "vi": "bánh ngọt"
+            }
+          ]
+        },
+        {
+          "en": "I crack an egg into the cream and stir with a whisk.",
+          "ko": "크림에 달걀을 깨 넣고 거품기로 저어요.",
+          "words": [
+            {
+              "en": "egg",
+              "ko": "달걀",
+              "vi": "trứng"
+            },
+            {
+              "en": "cream",
+              "ko": "크림",
+              "vi": "kem sữa"
+            },
+            {
+              "en": "whisk",
+              "ko": "거품기",
+              "vi": "phới lồng"
+            }
+          ]
+        },
+        {
+          "en": "We pour the batter into a tin and start the oven.",
+          "ko": "묽은 반죽을 틀에 붓고 오븐을 켜요.",
+          "words": [
+            {
+              "en": "batter",
+              "ko": "반죽",
+              "vi": "bột lỏng"
+            },
+            {
+              "en": "tin",
+              "ko": "틀",
+              "vi": "khuôn"
+            },
+            {
+              "en": "oven",
+              "ko": "오븐",
+              "vi": "lò nướng"
+            }
+          ]
+        },
+        {
+          "en": "A sweet smell fills the kitchen while the timer ticks.",
+          "ko": "타이머가 가는 동안 부엌에 달콤한 냄새가 퍼져요.",
+          "words": [
+            {
+              "en": "smell",
+              "ko": "냄새",
+              "vi": "mùi"
+            },
+            {
+              "en": "kitchen",
+              "ko": "부엌",
+              "vi": "nhà bếp"
+            },
+            {
+              "en": "timer",
+              "ko": "타이머",
+              "vi": "đồng hồ hẹn giờ"
+            }
+          ]
+        },
+        {
+          "en": "I spread chocolate on top and light a candle for the party.",
+          "ko": "윗면에 초콜릿을 바르고 파티를 위해 초에 불을 붙여요.",
+          "words": [
+            {
+              "en": "chocolate",
+              "ko": "초콜릿",
+              "vi": "sô cô la"
+            },
+            {
+              "en": "candle",
+              "ko": "초",
+              "vi": "nến"
+            },
+            {
+              "en": "party",
+              "ko": "파티",
+              "vi": "bữa tiệc"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "classroom",
+      "en": "A lesson begins",
+      "vi": "Bắt đầu tiết học",
+      "lines": [
+        {
+          "en": "The bell rings as the teacher enters our classroom.",
+          "vi": "Chuông reo khi giáo viên bước vào lớp.",
+          "ko": "종이 울리고 선생님이 교실로 들어와요.",
+          "words": [
+            {
+              "en": "bell",
+              "ko": "종",
+              "vi": "chuông"
+            },
+            {
+              "en": "teacher",
+              "ko": "선생님",
+              "vi": "giáo viên"
+            },
+            {
+              "en": "classroom",
+              "ko": "교실",
+              "vi": "phòng học"
+            }
+          ]
+        },
+        {
+          "en": "A student writes the date on the board in chalk.",
+          "ko": "학생이 칠판에 분필로 날짜를 써요.",
+          "words": [
+            {
+              "en": "student",
+              "ko": "학생",
+              "vi": "học sinh"
+            },
+            {
+              "en": "board",
+              "ko": "칠판",
+              "vi": "bảng viết"
+            },
+            {
+              "en": "chalk",
+              "ko": "분필",
+              "vi": "phấn viết bảng"
+            }
+          ]
+        },
+        {
+          "en": "We open our notebooks to a clean page and copy the question.",
+          "ko": "공책의 새 쪽을 펴고 질문을 옮겨 적어요.",
+          "words": [
+            {
+              "en": "notebooks",
+              "ko": "공책",
+              "vi": "vở"
+            },
+            {
+              "en": "page",
+              "ko": "쪽",
+              "vi": "trang"
+            },
+            {
+              "en": "question",
+              "ko": "질문",
+              "vi": "câu hỏi"
+            }
+          ]
+        },
+        {
+          "en": "I check my answer with a friend before the break.",
+          "ko": "휴식 시간 전에 친구와 답을 확인해요.",
+          "words": [
+            {
+              "en": "answer",
+              "ko": "답",
+              "vi": "câu trả lời"
+            },
+            {
+              "en": "friend",
+              "ko": "친구",
+              "vi": "bạn bè"
+            },
+            {
+              "en": "break",
+              "ko": "휴식",
+              "vi": "giờ nghỉ"
+            }
+          ]
+        },
+        {
+          "en": "We write the homework in our planner and close the textbook.",
+          "ko": "수첩에 숙제를 적고 교과서를 덮어요.",
+          "words": [
+            {
+              "en": "homework",
+              "ko": "숙제",
+              "vi": "bài tập về nhà"
+            },
+            {
+              "en": "planner",
+              "ko": "수첩",
+              "vi": "sổ kế hoạch"
+            },
+            {
+              "en": "textbook",
+              "ko": "교과서",
+              "vi": "sách giáo khoa"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "artroom",
+      "en": "Painting a poster",
+      "vi": "Vẽ áp phích",
+      "lines": [
+        {
+          "en": "Our poster starts as a pencil mark on white paper.",
+          "vi": "Tấm áp phích của chúng tôi bắt đầu từ một nét bút chì trên giấy trắng.",
+          "ko": "흰 종이에 연필 자국 하나를 내면서 포스터를 시작해요.",
+          "words": [
+            {
+              "en": "poster",
+              "ko": "포스터",
+              "vi": "áp phích"
+            },
+            {
+              "en": "pencil",
+              "ko": "연필",
+              "vi": "bút chì"
+            },
+            {
+              "en": "paper",
+              "ko": "종이",
+              "vi": "giấy"
+            }
+          ]
+        },
+        {
+          "en": "I draw a circle, a square and a triangle.",
+          "ko": "원과 정사각형, 삼각형을 그려요.",
+          "words": [
+            {
+              "en": "circle",
+              "ko": "원",
+              "vi": "hình tròn"
+            },
+            {
+              "en": "square",
+              "ko": "정사각형",
+              "vi": "hình vuông"
+            },
+            {
+              "en": "triangle",
+              "ko": "삼각형",
+              "vi": "hình tam giác"
+            }
+          ]
+        },
+        {
+          "en": "I dip the brush in paint and give each shape a color.",
+          "ko": "붓에 물감을 묻혀 도형마다 다른 색을 칠해요.",
+          "words": [
+            {
+              "en": "brush",
+              "ko": "붓",
+              "vi": "cọ vẽ"
+            },
+            {
+              "en": "paint",
+              "ko": "물감",
+              "vi": "màu vẽ"
+            },
+            {
+              "en": "color",
+              "ko": "색",
+              "vi": "màu sắc"
+            }
+          ]
+        },
+        {
+          "en": "A line of blue ink marks the edge.",
+          "ko": "가장자리를 따라 파란 잉크로 선을 그어요.",
+          "words": [
+            {
+              "en": "line",
+              "ko": "선",
+              "vi": "đường kẻ"
+            },
+            {
+              "en": "ink",
+              "ko": "잉크",
+              "vi": "mực"
+            },
+            {
+              "en": "edge",
+              "ko": "가장자리",
+              "vi": "mép"
+            }
+          ]
+        },
+        {
+          "en": "We use glue and tape to put the picture on the wall.",
+          "ko": "풀과 테이프로 그림을 벽에 붙여요.",
+          "words": [
+            {
+              "en": "glue",
+              "ko": "풀",
+              "vi": "hồ dán"
+            },
+            {
+              "en": "tape",
+              "ko": "테이프",
+              "vi": "băng dính"
+            },
+            {
+              "en": "picture",
+              "ko": "그림",
+              "vi": "bức tranh"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "musicroom",
+      "en": "Band practice",
+      "vi": "Tập nhạc",
+      "lines": [
+        {
+          "en": "At music practice, I take my guitar out of its case.",
+          "vi": "Trong buổi tập nhạc, tôi lấy đàn ghi-ta ra khỏi hộp.",
+          "ko": "음악 연습 시간에 케이스에서 기타를 꺼내요.",
+          "words": [
+            {
+              "en": "music",
+              "ko": "음악",
+              "vi": "âm nhạc"
+            },
+            {
+              "en": "guitar",
+              "ko": "기타",
+              "vi": "đàn ghi ta"
+            },
+            {
+              "en": "case",
+              "ko": "케이스",
+              "vi": "hộp đựng"
+            }
+          ]
+        },
+        {
+          "en": "The piano player sounds a note while I tune a string.",
+          "ko": "피아노에서 음 하나가 울리는 동안 나는 줄을 조율해요.",
+          "words": [
+            {
+              "en": "piano",
+              "ko": "피아노",
+              "vi": "đàn dương cầm"
+            },
+            {
+              "en": "note",
+              "ko": "음",
+              "vi": "nốt nhạc"
+            },
+            {
+              "en": "string",
+              "ko": "줄",
+              "vi": "dây đàn"
+            }
+          ]
+        },
+        {
+          "en": "The drum gives us a beat and we find the rhythm.",
+          "ko": "북이 박자를 잡아 주자 리듬이 맞아요.",
+          "words": [
+            {
+              "en": "drum",
+              "ko": "북",
+              "vi": "trống"
+            },
+            {
+              "en": "beat",
+              "ko": "박자",
+              "vi": "nhịp"
+            },
+            {
+              "en": "rhythm",
+              "ko": "리듬",
+              "vi": "tiết tấu"
+            }
+          ]
+        },
+        {
+          "en": "Our singer tries the song again in a softer voice.",
+          "ko": "가수가 더 부드러운 목소리로 노래를 다시 불러요.",
+          "words": [
+            {
+              "en": "singer",
+              "ko": "가수",
+              "vi": "ca sĩ"
+            },
+            {
+              "en": "song",
+              "ko": "노래",
+              "vi": "bài hát"
+            },
+            {
+              "en": "voice",
+              "ko": "목소리",
+              "vi": "giọng nói"
+            }
+          ]
+        },
+        {
+          "en": "The concert ends with a smile and applause from the audience.",
+          "ko": "연주회가 끝나자 관객이 미소를 지으며 박수를 쳐요.",
+          "words": [
+            {
+              "en": "concert",
+              "ko": "연주회",
+              "vi": "buổi hòa nhạc"
+            },
+            {
+              "en": "smile",
+              "ko": "미소",
+              "vi": "nụ cười"
+            },
+            {
+              "en": "audience",
+              "ko": "관객",
+              "vi": "khán giả"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "field",
+      "en": "On the playing field",
+      "vi": "Trên sân bóng",
+      "lines": [
+        {
+          "en": "Our team meets the coach beside the field.",
+          "vi": "Đội của chúng tôi gặp huấn luyện viên bên sân.",
+          "ko": "우리 팀은 운동장 옆에서 코치를 만나요.",
+          "words": [
+            {
+              "en": "team",
+              "ko": "팀",
+              "vi": "đội"
+            },
+            {
+              "en": "coach",
+              "ko": "코치",
+              "vi": "huấn luyện viên"
+            },
+            {
+              "en": "field",
+              "ko": "운동장",
+              "vi": "sân thể thao"
+            }
+          ]
+        },
+        {
+          "en": "Each player ties a lace and pulls on a uniform.",
+          "ko": "선수마다 끈을 묶고 유니폼을 입어요.",
+          "words": [
+            {
+              "en": "player",
+              "ko": "선수",
+              "vi": "cầu thủ"
+            },
+            {
+              "en": "lace",
+              "ko": "끈",
+              "vi": "dây giày"
+            },
+            {
+              "en": "uniform",
+              "ko": "유니폼",
+              "vi": "đồng phục"
+            }
+          ]
+        },
+        {
+          "en": "At the whistle I kick the ball toward the goal.",
+          "ko": "호루라기가 울리자 공을 골대로 차요.",
+          "words": [
+            {
+              "en": "whistle",
+              "ko": "호루라기",
+              "vi": "còi"
+            },
+            {
+              "en": "ball",
+              "ko": "공",
+              "vi": "quả bóng"
+            },
+            {
+              "en": "goal",
+              "ko": "골대",
+              "vi": "khung thành"
+            }
+          ]
+        },
+        {
+          "en": "Our captain checks the score during the match.",
+          "ko": "주장이 경기 도중에 점수를 확인해요.",
+          "words": [
+            {
+              "en": "captain",
+              "ko": "주장",
+              "vi": "đội trưởng"
+            },
+            {
+              "en": "score",
+              "ko": "점수",
+              "vi": "điểm số"
+            },
+            {
+              "en": "match",
+              "ko": "경기",
+              "vi": "trận đấu"
+            }
+          ]
+        },
+        {
+          "en": "After the race to the far end, we stop for a drink and a rest.",
+          "ko": "반대편까지 달리기를 하고 음료를 마시며 휴식을 취해요.",
+          "words": [
+            {
+              "en": "race",
+              "ko": "달리기",
+              "vi": "cuộc chạy đua"
+            },
+            {
+              "en": "drink",
+              "ko": "음료",
+              "vi": "đồ uống"
+            },
+            {
+              "en": "rest",
+              "ko": "휴식",
+              "vi": "sự nghỉ ngơi"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "swim",
+      "en": "At the pool",
+      "vi": "Ở hồ bơi",
+      "lines": [
+        {
+          "en": "I bring my swimsuit, cap and goggles to the pool.",
+          "vi": "Tôi mang đồ bơi, mũ bơi và kính bơi đến hồ bơi.",
+          "ko": "수영장에 수영복과 수영모, 물안경을 가져와요.",
+          "words": [
+            {
+              "en": "swimsuit",
+              "ko": "수영복",
+              "vi": "đồ bơi"
+            },
+            {
+              "en": "cap",
+              "ko": "수영모",
+              "vi": "mũ bơi"
+            },
+            {
+              "en": "goggles",
+              "ko": "물안경",
+              "vi": "kính bơi"
+            }
+          ]
+        },
+        {
+          "en": "My locker has a number on a metal key.",
+          "ko": "사물함의 금속 열쇠에는 번호가 적혀 있어요.",
+          "words": [
+            {
+              "en": "locker",
+              "ko": "사물함",
+              "vi": "tủ cá nhân"
+            },
+            {
+              "en": "number",
+              "ko": "번호",
+              "vi": "số hiệu"
+            },
+            {
+              "en": "key",
+              "ko": "열쇠",
+              "vi": "chìa khóa"
+            }
+          ]
+        },
+        {
+          "en": "I take a shower and wait by the pool for my turn.",
+          "ko": "샤워를 하고 수영장 옆에서 내 순서를 기다려요.",
+          "words": [
+            {
+              "en": "shower",
+              "ko": "샤워",
+              "vi": "tắm vòi sen"
+            },
+            {
+              "en": "wait",
+              "ko": "기다리다",
+              "vi": "chờ đợi"
+            },
+            {
+              "en": "pool",
+              "ko": "수영장",
+              "vi": "hồ bơi"
+            }
+          ]
+        },
+        {
+          "en": "In my lane I take a breath before each stroke.",
+          "ko": "내 레인에서 팔젓기를 하며 숨을 고르게 쉬어요.",
+          "words": [
+            {
+              "en": "lane",
+              "ko": "레인",
+              "vi": "làn bơi"
+            },
+            {
+              "en": "breath",
+              "ko": "숨",
+              "vi": "hơi thở"
+            },
+            {
+              "en": "stroke",
+              "ko": "팔젓기",
+              "vi": "động tác quạt tay"
+            }
+          ]
+        },
+        {
+          "en": "After a lap I climb the ladder and sit on the bench.",
+          "ko": "한 바퀴를 돌고 사다리를 올라 벤치에 앉아요.",
+          "words": [
+            {
+              "en": "lap",
+              "ko": "바퀴",
+              "vi": "vòng bơi"
+            },
+            {
+              "en": "ladder",
+              "ko": "사다리",
+              "vi": "thang"
+            },
+            {
+              "en": "bench",
+              "ko": "벤치",
+              "vi": "ghế dài"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "bike",
+      "en": "Fixing a bicycle",
+      "vi": "Sửa xe đạp",
+      "lines": [
+        {
+          "en": "My bicycle has a flat tire on the front wheel.",
+          "vi": "Bánh trước xe đạp của tôi bị xẹp lốp.",
+          "ko": "자전거의 앞바퀴 타이어에서 바람이 빠졌어요.",
+          "words": [
+            {
+              "en": "bicycle",
+              "ko": "자전거",
+              "vi": "xe đạp"
+            },
+            {
+              "en": "tire",
+              "ko": "타이어",
+              "vi": "lốp xe"
+            },
+            {
+              "en": "wheel",
+              "ko": "바퀴",
+              "vi": "bánh xe"
+            }
+          ]
+        },
+        {
+          "en": "I find a pump and a patch for the tiny hole.",
+          "ko": "작은 구멍을 막을 패치와 펌프를 찾아요.",
+          "words": [
+            {
+              "en": "pump",
+              "ko": "펌프",
+              "vi": "bơm"
+            },
+            {
+              "en": "patch",
+              "ko": "패치",
+              "vi": "miếng vá"
+            },
+            {
+              "en": "hole",
+              "ko": "구멍",
+              "vi": "lỗ thủng"
+            }
+          ]
+        },
+        {
+          "en": "I check the brake, pedal and chain before riding.",
+          "ko": "타기 전에 브레이크와 페달, 체인을 살펴봐요.",
+          "words": [
+            {
+              "en": "brake",
+              "ko": "브레이크",
+              "vi": "phanh"
+            },
+            {
+              "en": "pedal",
+              "ko": "페달",
+              "vi": "bàn đạp"
+            },
+            {
+              "en": "chain",
+              "ko": "체인",
+              "vi": "xích"
+            }
+          ]
+        },
+        {
+          "en": "My helmet fits and the strap sits under my chin.",
+          "ko": "헬멧을 쓰고 턱 아래에 턱끈을 맞춰요.",
+          "words": [
+            {
+              "en": "helmet",
+              "ko": "헬멧",
+              "vi": "mũ bảo hiểm"
+            },
+            {
+              "en": "strap",
+              "ko": "턱끈",
+              "vi": "quai mũ"
+            },
+            {
+              "en": "chin",
+              "ko": "턱",
+              "vi": "cằm"
+            }
+          ]
+        },
+        {
+          "en": "I follow the path down the hill and across the bridge.",
+          "ko": "오솔길을 따라 언덕을 내려가 다리를 건너요.",
+          "words": [
+            {
+              "en": "path",
+              "ko": "오솔길",
+              "vi": "lối mòn"
+            },
+            {
+              "en": "hill",
+              "ko": "언덕",
+              "vi": "đồi"
+            },
+            {
+              "en": "bridge",
+              "ko": "다리",
+              "vi": "cây cầu"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "street",
+      "en": "Crossing town",
+      "vi": "Băng qua phố",
+      "lines": [
+        {
+          "en": "I leave the building and follow the street to the corner.",
+          "vi": "Tôi rời tòa nhà rồi đi dọc con phố đến góc đường.",
+          "ko": "건물을 나와 거리를 따라 모퉁이까지 걸어요.",
+          "words": [
+            {
+              "en": "building",
+              "ko": "건물",
+              "vi": "tòa nhà"
+            },
+            {
+              "en": "street",
+              "ko": "거리",
+              "vi": "đường phố"
+            },
+            {
+              "en": "corner",
+              "ko": "모퉁이",
+              "vi": "góc phố"
+            }
+          ]
+        },
+        {
+          "en": "The sidewalk ends at a crossing with a traffic signal.",
+          "ko": "보도 끝에 신호등이 있는 횡단보도가 있어요.",
+          "words": [
+            {
+              "en": "sidewalk",
+              "ko": "보도",
+              "vi": "vỉa hè"
+            },
+            {
+              "en": "crossing",
+              "ko": "횡단보도",
+              "vi": "vạch qua đường"
+            },
+            {
+              "en": "signal",
+              "ko": "신호등",
+              "vi": "đèn tín hiệu"
+            }
+          ]
+        },
+        {
+          "en": "A taxi stops beside a truck and a motorcycle.",
+          "ko": "택시가 트럭과 오토바이 옆에 멈춰요.",
+          "words": [
+            {
+              "en": "taxi",
+              "ko": "택시",
+              "vi": "taxi"
+            },
+            {
+              "en": "truck",
+              "ko": "트럭",
+              "vi": "xe tải"
+            },
+            {
+              "en": "motorcycle",
+              "ko": "오토바이",
+              "vi": "xe máy"
+            }
+          ]
+        },
+        {
+          "en": "A driver spots a child and gives a short honk.",
+          "ko": "운전자가 아이를 보고 경적을 짧게 울려요.",
+          "words": [
+            {
+              "en": "driver",
+              "ko": "운전자",
+              "vi": "tài xế"
+            },
+            {
+              "en": "child",
+              "ko": "아이",
+              "vi": "trẻ em"
+            },
+            {
+              "en": "honk",
+              "ko": "경적",
+              "vi": "tiếng còi xe"
+            }
+          ]
+        },
+        {
+          "en": "When the traffic clears I follow the arrow to the entrance.",
+          "ko": "차량이 지나가자 화살표를 따라 입구로 가요.",
+          "words": [
+            {
+              "en": "traffic",
+              "ko": "차량",
+              "vi": "xe cộ"
+            },
+            {
+              "en": "arrow",
+              "ko": "화살표",
+              "vi": "mũi tên"
+            },
+            {
+              "en": "entrance",
+              "ko": "입구",
+              "vi": "lối vào"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          4
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "rail",
+      "en": "A train connection",
+      "vi": "Chuyển tàu",
+      "lines": [
+        {
+          "en": "I check the timetable at the station before buying a ticket.",
+          "vi": "Tôi xem lịch tàu ở nhà ga trước khi mua vé.",
+          "ko": "역에서 시간표를 확인하고 승차권을 사요.",
+          "words": [
+            {
+              "en": "timetable",
+              "ko": "시간표",
+              "vi": "lịch chạy tàu"
+            },
+            {
+              "en": "station",
+              "ko": "역",
+              "vi": "nhà ga"
+            },
+            {
+              "en": "ticket",
+              "ko": "승차권",
+              "vi": "vé tàu"
+            }
+          ]
+        },
+        {
+          "en": "The screen shows a delay and a new departure time.",
+          "ko": "화면에 지연 안내와 새 출발 시각이 떠요.",
+          "words": [
+            {
+              "en": "screen",
+              "ko": "화면",
+              "vi": "màn hình"
+            },
+            {
+              "en": "delay",
+              "ko": "지연",
+              "vi": "sự chậm trễ"
+            },
+            {
+              "en": "departure",
+              "ko": "출발",
+              "vi": "sự khởi hành"
+            }
+          ]
+        },
+        {
+          "en": "I carry my suitcase to the platform and wait for the train.",
+          "ko": "캐리어를 끌고 승강장에서 기차를 기다려요.",
+          "words": [
+            {
+              "en": "suitcase",
+              "ko": "캐리어",
+              "vi": "va li"
+            },
+            {
+              "en": "platform",
+              "ko": "승강장",
+              "vi": "sân ga"
+            },
+            {
+              "en": "train",
+              "ko": "기차",
+              "vi": "tàu hỏa"
+            }
+          ]
+        },
+        {
+          "en": "A passenger points out an empty seat by the aisle.",
+          "ko": "승객이 통로 옆의 빈 좌석을 가리켜요.",
+          "words": [
+            {
+              "en": "passenger",
+              "ko": "승객",
+              "vi": "hành khách"
+            },
+            {
+              "en": "seat",
+              "ko": "좌석",
+              "vi": "chỗ ngồi"
+            },
+            {
+              "en": "aisle",
+              "ko": "통로",
+              "vi": "lối đi"
+            }
+          ]
+        },
+        {
+          "en": "At the next stop an announcement guides us to the exit.",
+          "ko": "다음 정거장에서 안내 방송을 듣고 출구로 나가요.",
+          "words": [
+            {
+              "en": "stop",
+              "ko": "정거장",
+              "vi": "điểm dừng"
+            },
+            {
+              "en": "announcement",
+              "ko": "방송",
+              "vi": "thông báo phát thanh"
+            },
+            {
+              "en": "exit",
+              "ko": "출구",
+              "vi": "lối ra"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "flight",
+      "en": "Boarding a flight",
+      "vi": "Lên máy bay",
+      "lines": [
+        {
+          "en": "I arrive at the airport with my passport and luggage.",
+          "vi": "Tôi đến sân bay với hộ chiếu và hành lý.",
+          "ko": "여권과 짐을 가지고 공항에 도착해요.",
+          "words": [
+            {
+              "en": "airport",
+              "ko": "공항",
+              "vi": "sân bay"
+            },
+            {
+              "en": "passport",
+              "ko": "여권",
+              "vi": "hộ chiếu"
+            },
+            {
+              "en": "luggage",
+              "ko": "짐",
+              "vi": "hành lý"
+            }
+          ]
+        },
+        {
+          "en": "At the counter the clerk checks my name and prints a pass.",
+          "ko": "창구에서 직원이 이름을 확인하고 탑승권을 뽑아 줘요.",
+          "words": [
+            {
+              "en": "counter",
+              "ko": "창구",
+              "vi": "quầy giao dịch"
+            },
+            {
+              "en": "clerk",
+              "ko": "직원",
+              "vi": "nhân viên quầy"
+            },
+            {
+              "en": "pass",
+              "ko": "탑승권",
+              "vi": "thẻ lên máy bay"
+            }
+          ]
+        },
+        {
+          "en": "I find the gate and look through the window at the wing.",
+          "ko": "탑승구를 찾아 창문 너머로 날개를 봐요.",
+          "words": [
+            {
+              "en": "gate",
+              "ko": "탑승구",
+              "vi": "cửa lên máy bay"
+            },
+            {
+              "en": "window",
+              "ko": "창문",
+              "vi": "cửa sổ"
+            },
+            {
+              "en": "wing",
+              "ko": "날개",
+              "vi": "cánh"
+            }
+          ]
+        },
+        {
+          "en": "The pilot greets us as the plane turns onto the runway.",
+          "ko": "조종사가 인사하는 동안 비행기가 활주로로 들어서요.",
+          "words": [
+            {
+              "en": "pilot",
+              "ko": "조종사",
+              "vi": "phi công"
+            },
+            {
+              "en": "plane",
+              "ko": "비행기",
+              "vi": "máy bay"
+            },
+            {
+              "en": "runway",
+              "ko": "활주로",
+              "vi": "đường băng"
+            }
+          ]
+        },
+        {
+          "en": "During the flight a cloud hides the city below.",
+          "ko": "비행 중에 구름이 아래에 있는 도시를 가려요.",
+          "words": [
+            {
+              "en": "flight",
+              "ko": "비행",
+              "vi": "chuyến bay"
+            },
+            {
+              "en": "cloud",
+              "ko": "구름",
+              "vi": "mây"
+            },
+            {
+              "en": "city",
+              "ko": "도시",
+              "vi": "thành phố"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          1
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "hotel",
+      "en": "Checking in",
+      "vi": "Nhận phòng",
+      "lines": [
+        {
+          "en": "At the hotel I give the receptionist my reservation number.",
+          "vi": "Ở khách sạn, tôi đưa mã đặt phòng cho lễ tân.",
+          "ko": "호텔에서 접수원에게 예약 번호를 알려 줘요.",
+          "words": [
+            {
+              "en": "hotel",
+              "ko": "호텔",
+              "vi": "khách sạn"
+            },
+            {
+              "en": "receptionist",
+              "ko": "접수원",
+              "vi": "nhân viên lễ tân"
+            },
+            {
+              "en": "reservation",
+              "ko": "예약",
+              "vi": "việc đặt trước"
+            }
+          ]
+        },
+        {
+          "en": "I cross the lobby and take the elevator to my floor.",
+          "ko": "로비를 지나 엘리베이터를 타고 내 층으로 올라가요.",
+          "words": [
+            {
+              "en": "lobby",
+              "ko": "로비",
+              "vi": "sảnh"
+            },
+            {
+              "en": "elevator",
+              "ko": "엘리베이터",
+              "vi": "thang máy"
+            },
+            {
+              "en": "floor",
+              "ko": "층",
+              "vi": "tầng"
+            }
+          ]
+        },
+        {
+          "en": "The room has a balcony with a view of the river.",
+          "ko": "객실에는 강이 보이는 발코니가 있어요.",
+          "words": [
+            {
+              "en": "room",
+              "ko": "객실",
+              "vi": "phòng khách sạn"
+            },
+            {
+              "en": "balcony",
+              "ko": "발코니",
+              "vi": "ban công"
+            },
+            {
+              "en": "river",
+              "ko": "강",
+              "vi": "sông"
+            }
+          ]
+        },
+        {
+          "en": "I put my bag on a chair and hang my jacket by the door.",
+          "ko": "가방을 의자에 놓고 재킷을 문 옆에 걸어요.",
+          "words": [
+            {
+              "en": "chair",
+              "ko": "의자",
+              "vi": "ghế"
+            },
+            {
+              "en": "jacket",
+              "ko": "재킷",
+              "vi": "áo khoác ngắn"
+            },
+            {
+              "en": "door",
+              "ko": "문",
+              "vi": "cánh cửa"
+            }
+          ]
+        },
+        {
+          "en": "I call the desk for a sheet and an extra pillowcase.",
+          "ko": "안내 데스크에 전화해서 시트와 여분의 베갯잇을 부탁해요.",
+          "words": [
+            {
+              "en": "desk",
+              "ko": "데스크",
+              "vi": "quầy tiếp tân"
+            },
+            {
+              "en": "sheet",
+              "ko": "시트",
+              "vi": "ga trải giường"
+            },
+            {
+              "en": "pillowcase",
+              "ko": "베갯잇",
+              "vi": "vỏ gối"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          2
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "shore",
+      "en": "A morning by the sea",
+      "vi": "Buổi sáng bên biển",
+      "lines": [
+        {
+          "en": "We reach the beach while the tide is low and the sand is cool.",
+          "vi": "Chúng tôi đến bãi biển lúc thủy triều xuống và cát còn mát.",
+          "ko": "물때를 맞춰 해변에 도착하니 모래가 시원해요.",
+          "words": [
+            {
+              "en": "beach",
+              "ko": "해변",
+              "vi": "bãi biển"
+            },
+            {
+              "en": "tide",
+              "ko": "물때",
+              "vi": "thủy triều"
+            },
+            {
+              "en": "sand",
+              "ko": "모래",
+              "vi": "cát"
+            }
+          ]
+        },
+        {
+          "en": "A wave leaves a shell and a stone at my feet.",
+          "ko": "파도가 내 발치에 조개껍데기와 돌을 남겨요.",
+          "words": [
+            {
+              "en": "wave",
+              "ko": "파도",
+              "vi": "sóng"
+            },
+            {
+              "en": "shell",
+              "ko": "조개껍데기",
+              "vi": "vỏ sò"
+            },
+            {
+              "en": "stone",
+              "ko": "돌",
+              "vi": "hòn đá"
+            }
+          ]
+        },
+        {
+          "en": "A crab slips under the seaweed beside a rock.",
+          "ko": "게가 바위 옆 해초 밑으로 숨어요.",
+          "words": [
+            {
+              "en": "crab",
+              "ko": "게",
+              "vi": "cua"
+            },
+            {
+              "en": "seaweed",
+              "ko": "해초",
+              "vi": "rong biển"
+            },
+            {
+              "en": "rock",
+              "ko": "바위",
+              "vi": "tảng đá"
+            }
+          ]
+        },
+        {
+          "en": "From the shore we see a boat turn toward the island.",
+          "ko": "해안에서 배가 섬 쪽으로 방향을 바꾸는 모습이 보여요.",
+          "words": [
+            {
+              "en": "shore",
+              "ko": "해안",
+              "vi": "bờ biển"
+            },
+            {
+              "en": "boat",
+              "ko": "배",
+              "vi": "thuyền"
+            },
+            {
+              "en": "island",
+              "ko": "섬",
+              "vi": "đảo"
+            }
+          ]
+        },
+        {
+          "en": "A gull circles above the harbor as a fisherman packs up.",
+          "ko": "어부가 짐을 챙길 때 갈매기가 항구 위를 돌아요.",
+          "words": [
+            {
+              "en": "gull",
+              "ko": "갈매기",
+              "vi": "mòng biển"
+            },
+            {
+              "en": "harbor",
+              "ko": "항구",
+              "vi": "bến cảng"
+            },
+            {
+              "en": "fisherman",
+              "ko": "어부",
+              "vi": "ngư dân"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "camp",
+      "en": "Putting up a tent",
+      "vi": "Dựng lều",
+      "lines": [
+        {
+          "en": "Our campsite lies in a forest beside a lake.",
+          "vi": "Chỗ cắm trại của chúng tôi nằm trong rừng, bên cạnh một hồ nước.",
+          "ko": "야영장은 숲속 호수 옆에 있어요.",
+          "words": [
+            {
+              "en": "campsite",
+              "ko": "야영장",
+              "vi": "khu cắm trại"
+            },
+            {
+              "en": "forest",
+              "ko": "숲",
+              "vi": "rừng"
+            },
+            {
+              "en": "lake",
+              "ko": "호수",
+              "vi": "hồ"
+            }
+          ]
+        },
+        {
+          "en": "I take the tent, rope and poles out of the bag.",
+          "ko": "가방에서 텐트와 밧줄, 기둥을 꺼내요.",
+          "words": [
+            {
+              "en": "tent",
+              "ko": "텐트",
+              "vi": "lều"
+            },
+            {
+              "en": "rope",
+              "ko": "밧줄",
+              "vi": "dây thừng"
+            },
+            {
+              "en": "poles",
+              "ko": "기둥",
+              "vi": "cọc chống"
+            }
+          ]
+        },
+        {
+          "en": "My backpack holds a flashlight, a compass and warm clothes.",
+          "ko": "배낭에 손전등과 나침반, 따뜻한 옷이 있어요.",
+          "words": [
+            {
+              "en": "backpack",
+              "ko": "배낭",
+              "vi": "ba lô"
+            },
+            {
+              "en": "flashlight",
+              "ko": "손전등",
+              "vi": "đèn pin"
+            },
+            {
+              "en": "compass",
+              "ko": "나침반",
+              "vi": "la bàn"
+            }
+          ]
+        },
+        {
+          "en": "We gather wood and light a fire before sunset.",
+          "ko": "일몰 전에 장작을 모아 불을 피워요.",
+          "words": [
+            {
+              "en": "wood",
+              "ko": "장작",
+              "vi": "củi"
+            },
+            {
+              "en": "fire",
+              "ko": "불",
+              "vi": "lửa"
+            },
+            {
+              "en": "sunset",
+              "ko": "일몰",
+              "vi": "hoàng hôn"
+            }
+          ]
+        },
+        {
+          "en": "Night brings one bright star and a thin moon above the trees.",
+          "ko": "밤이 되니 나무 위에 밝은 별 하나와 가느다란 달이 떠요.",
+          "words": [
+            {
+              "en": "night",
+              "ko": "밤",
+              "vi": "đêm"
+            },
+            {
+              "en": "star",
+              "ko": "별",
+              "vi": "ngôi sao"
+            },
+            {
+              "en": "moon",
+              "ko": "달",
+              "vi": "mặt trăng"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          4
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0,
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "animals",
+      "en": "Watching farm animals",
+      "vi": "Ngắm vật nuôi",
+      "lines": [
+        {
+          "en": "We enter the farm through a fence and walk toward the barn.",
+          "vi": "Chúng tôi đi qua hàng rào vào trang trại rồi tiến về phía nhà kho.",
+          "ko": "울타리 문으로 농장에 들어가 헛간 쪽으로 걸어요.",
+          "words": [
+            {
+              "en": "farm",
+              "ko": "농장",
+              "vi": "nông trại"
+            },
+            {
+              "en": "fence",
+              "ko": "울타리",
+              "vi": "hàng rào"
+            },
+            {
+              "en": "barn",
+              "ko": "헛간",
+              "vi": "nhà kho nông trại"
+            }
+          ]
+        },
+        {
+          "en": "A cow and a horse eat hay near the gate.",
+          "ko": "소와 말이 문 근처에서 건초를 먹어요.",
+          "words": [
+            {
+              "en": "cow",
+              "ko": "소",
+              "vi": "bò"
+            },
+            {
+              "en": "horse",
+              "ko": "말",
+              "vi": "ngựa"
+            },
+            {
+              "en": "hay",
+              "ko": "건초",
+              "vi": "cỏ khô"
+            }
+          ]
+        },
+        {
+          "en": "A pig rolls in the mud while a goat looks on.",
+          "ko": "돼지가 진흙 속에서 뒹굴고 염소가 그 모습을 봐요.",
+          "words": [
+            {
+              "en": "pig",
+              "ko": "돼지",
+              "vi": "lợn"
+            },
+            {
+              "en": "mud",
+              "ko": "진흙",
+              "vi": "bùn"
+            },
+            {
+              "en": "goat",
+              "ko": "염소",
+              "vi": "dê"
+            }
+          ]
+        },
+        {
+          "en": "A sheep walks past a duck and a chicken.",
+          "ko": "양 한 마리가 오리와 닭 옆을 지나가요.",
+          "words": [
+            {
+              "en": "sheep",
+              "ko": "양",
+              "vi": "cừu"
+            },
+            {
+              "en": "duck",
+              "ko": "오리",
+              "vi": "vịt"
+            },
+            {
+              "en": "chicken",
+              "ko": "닭",
+              "vi": "gà"
+            }
+          ]
+        },
+        {
+          "en": "By the pond a rabbit twitches its nose at a frog.",
+          "ko": "연못가에서 토끼가 개구리를 보고 코를 씰룩여요.",
+          "words": [
+            {
+              "en": "pond",
+              "ko": "연못",
+              "vi": "ao"
+            },
+            {
+              "en": "rabbit",
+              "ko": "토끼",
+              "vi": "thỏ"
+            },
+            {
+              "en": "frog",
+              "ko": "개구리",
+              "vi": "ếch"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "pets",
+      "en": "Looking after a pet",
+      "vi": "Chăm sóc thú cưng",
+      "lines": [
+        {
+          "en": "Our puppy wears a collar with a tag showing his name.",
+          "vi": "Chú cún của chúng tôi đeo vòng cổ có thẻ ghi tên.",
+          "ko": "강아지가 이름표가 달린 목걸이를 하고 있어요.",
+          "words": [
+            {
+              "en": "puppy",
+              "ko": "강아지",
+              "vi": "chó con"
+            },
+            {
+              "en": "collar",
+              "ko": "목걸이",
+              "vi": "vòng cổ"
+            },
+            {
+              "en": "tag",
+              "ko": "이름표",
+              "vi": "thẻ tên"
+            }
+          ]
+        },
+        {
+          "en": "I clip on the leash and the dog wags his tail.",
+          "ko": "목줄을 채우자 개가 꼬리를 흔들어요.",
+          "words": [
+            {
+              "en": "leash",
+              "ko": "목줄",
+              "vi": "dây dắt"
+            },
+            {
+              "en": "dog",
+              "ko": "개",
+              "vi": "chó"
+            },
+            {
+              "en": "tail",
+              "ko": "꼬리",
+              "vi": "đuôi"
+            }
+          ]
+        },
+        {
+          "en": "A cat and her kitten watch from a cushion.",
+          "ko": "고양이와 새끼가 방석 위에서 지켜봐요.",
+          "words": [
+            {
+              "en": "cat",
+              "ko": "고양이",
+              "vi": "mèo"
+            },
+            {
+              "en": "kitten",
+              "ko": "새끼",
+              "vi": "mèo con"
+            },
+            {
+              "en": "cushion",
+              "ko": "방석",
+              "vi": "đệm ngồi"
+            }
+          ]
+        },
+        {
+          "en": "One paw lands on a feather and a bird flies away.",
+          "ko": "앞발 하나가 깃털에 닿자 새가 날아가요.",
+          "words": [
+            {
+              "en": "paw",
+              "ko": "앞발",
+              "vi": "bàn chân trước"
+            },
+            {
+              "en": "feather",
+              "ko": "깃털",
+              "vi": "lông vũ"
+            },
+            {
+              "en": "bird",
+              "ko": "새",
+              "vi": "chim"
+            }
+          ]
+        },
+        {
+          "en": "At home I reward my pet with a treat and a toy.",
+          "ko": "집에 와서 반려동물에게 간식과 장난감을 줘요.",
+          "words": [
+            {
+              "en": "pet",
+              "ko": "반려동물",
+              "vi": "thú cưng"
+            },
+            {
+              "en": "treat",
+              "ko": "간식",
+              "vi": "món ăn vặt"
+            },
+            {
+              "en": "toy",
+              "ko": "장난감",
+              "vi": "đồ chơi"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          1
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          1
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "weatherdesk",
+      "en": "Reading the forecast",
+      "vi": "Xem dự báo thời tiết",
+      "lines": [
+        {
+          "en": "The forecast says the temperature will drop by one degree.",
+          "vi": "Dự báo cho biết nhiệt độ sẽ giảm một độ.",
+          "ko": "예보에 따르면 기온이 일 도 내려간대요.",
+          "words": [
+            {
+              "en": "forecast",
+              "ko": "예보",
+              "vi": "dự báo"
+            },
+            {
+              "en": "temperature",
+              "ko": "기온",
+              "vi": "nhiệt độ không khí"
+            },
+            {
+              "en": "degree",
+              "ko": "도",
+              "vi": "độ"
+            }
+          ]
+        },
+        {
+          "en": "Fog covers the valley until sunshine reaches the ground.",
+          "ko": "햇살이 땅에 닿을 때까지 안개가 골짜기를 덮고 있어요.",
+          "words": [
+            {
+              "en": "fog",
+              "ko": "안개",
+              "vi": "sương mù"
+            },
+            {
+              "en": "valley",
+              "ko": "골짜기",
+              "vi": "thung lũng"
+            },
+            {
+              "en": "sunshine",
+              "ko": "햇살",
+              "vi": "ánh nắng"
+            }
+          ]
+        },
+        {
+          "en": "By noon a storm brings thunder and lightning.",
+          "ko": "정오가 되자 폭풍과 함께 천둥이 치고 번개가 번쩍여요.",
+          "words": [
+            {
+              "en": "storm",
+              "ko": "폭풍",
+              "vi": "bão"
+            },
+            {
+              "en": "thunder",
+              "ko": "천둥",
+              "vi": "sấm"
+            },
+            {
+              "en": "lightning",
+              "ko": "번개",
+              "vi": "chớp"
+            }
+          ]
+        },
+        {
+          "en": "We wait indoors as the rain hits the roof and fills the gutter.",
+          "ko": "비가 지붕을 때리고 빗물받이를 채우는 동안 실내에서 기다려요.",
+          "words": [
+            {
+              "en": "rain",
+              "ko": "비",
+              "vi": "mưa"
+            },
+            {
+              "en": "roof",
+              "ko": "지붕",
+              "vi": "mái nhà"
+            },
+            {
+              "en": "gutter",
+              "ko": "빗물받이",
+              "vi": "máng xối"
+            }
+          ]
+        },
+        {
+          "en": "Later the breeze carries off the mist and a rainbow appears.",
+          "ko": "나중에 산들바람이 물안개를 걷어 내자 무지개가 떠요.",
+          "words": [
+            {
+              "en": "breeze",
+              "ko": "산들바람",
+              "vi": "gió nhẹ"
+            },
+            {
+              "en": "mist",
+              "ko": "물안개",
+              "vi": "sương nhẹ"
+            },
+            {
+              "en": "rainbow",
+              "ko": "무지개",
+              "vi": "cầu vồng"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          2
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          2
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "seasons",
+      "en": "A year in the garden",
+      "vi": "Một năm trong vườn",
+      "lines": [
+        {
+          "en": "In spring a seed opens beneath the soil.",
+          "vi": "Vào mùa xuân, một hạt giống nảy mầm dưới đất.",
+          "ko": "봄이 되면 흙 아래에서 씨앗이 터져요.",
+          "words": [
+            {
+              "en": "spring",
+              "ko": "봄",
+              "vi": "mùa xuân"
+            },
+            {
+              "en": "seed",
+              "ko": "씨앗",
+              "vi": "hạt giống"
+            },
+            {
+              "en": "soil",
+              "ko": "흙",
+              "vi": "đất trồng"
+            }
+          ]
+        },
+        {
+          "en": "A root takes hold and a stem unfolds its first leaf.",
+          "ko": "뿌리가 자리를 잡고 줄기에서 첫 잎이 펴져요.",
+          "words": [
+            {
+              "en": "root",
+              "ko": "뿌리",
+              "vi": "rễ"
+            },
+            {
+              "en": "stem",
+              "ko": "줄기",
+              "vi": "thân cây"
+            },
+            {
+              "en": "leaf",
+              "ko": "잎",
+              "vi": "lá"
+            }
+          ]
+        },
+        {
+          "en": "In summer a bee visits the flower on the tallest plant.",
+          "ko": "여름이면 벌이 가장 키 큰 식물의 꽃을 찾아와요.",
+          "words": [
+            {
+              "en": "summer",
+              "ko": "여름",
+              "vi": "mùa hè"
+            },
+            {
+              "en": "bee",
+              "ko": "벌",
+              "vi": "ong"
+            },
+            {
+              "en": "flower",
+              "ko": "꽃",
+              "vi": "hoa"
+            }
+          ]
+        },
+        {
+          "en": "In autumn the farmer gathers the harvest into baskets.",
+          "ko": "가을이 되면 농부가 수확물을 바구니에 담아요.",
+          "words": [
+            {
+              "en": "autumn",
+              "ko": "가을",
+              "vi": "mùa thu"
+            },
+            {
+              "en": "farmer",
+              "ko": "농부",
+              "vi": "nông dân"
+            },
+            {
+              "en": "harvest",
+              "ko": "수확물",
+              "vi": "nông sản thu hoạch"
+            }
+          ]
+        },
+        {
+          "en": "Winter covers every branch with snow and ice.",
+          "ko": "겨울에는 가지마다 눈과 얼음이 덮여요.",
+          "words": [
+            {
+              "en": "winter",
+              "ko": "겨울",
+              "vi": "mùa đông"
+            },
+            {
+              "en": "snow",
+              "ko": "눈",
+              "vi": "tuyết"
+            },
+            {
+              "en": "ice",
+              "ko": "얼음",
+              "vi": "băng"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          3
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH",
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "post",
+      "en": "Sending a parcel",
+      "vi": "Gửi bưu kiện",
+      "lines": [
+        {
+          "en": "A letter from my cousin arrives in a yellow envelope.",
+          "vi": "Một lá thư của người anh em họ tôi đến trong phong bì màu vàng.",
+          "ko": "사촌이 보낸 편지가 노란 봉투에 담겨 와요.",
+          "words": [
+            {
+              "en": "letter",
+              "ko": "편지",
+              "vi": "thư"
+            },
+            {
+              "en": "cousin",
+              "ko": "사촌",
+              "vi": "anh chị em họ"
+            },
+            {
+              "en": "envelope",
+              "ko": "봉투",
+              "vi": "phong bì"
+            }
+          ]
+        },
+        {
+          "en": "I write a reply and put a stamp beside the address.",
+          "ko": "답장을 쓰고 주소 옆에 우표를 붙여요.",
+          "words": [
+            {
+              "en": "reply",
+              "ko": "답장",
+              "vi": "thư trả lời"
+            },
+            {
+              "en": "stamp",
+              "ko": "우표",
+              "vi": "tem"
+            },
+            {
+              "en": "address",
+              "ko": "주소",
+              "vi": "địa chỉ"
+            }
+          ]
+        },
+        {
+          "en": "I pack a gift in a box with a ribbon.",
+          "ko": "상자에 선물을 넣고 리본을 묶어요.",
+          "words": [
+            {
+              "en": "gift",
+              "ko": "선물",
+              "vi": "quà"
+            },
+            {
+              "en": "box",
+              "ko": "상자",
+              "vi": "hộp"
+            },
+            {
+              "en": "ribbon",
+              "ko": "리본",
+              "vi": "ruy băng"
+            }
+          ]
+        },
+        {
+          "en": "At the post office a scale shows the weight of my parcel.",
+          "ko": "우체국 저울에 소포를 올려 무게를 재요.",
+          "words": [
+            {
+              "en": "scale",
+              "ko": "저울",
+              "vi": "cân"
+            },
+            {
+              "en": "weight",
+              "ko": "무게",
+              "vi": "trọng lượng"
+            },
+            {
+              "en": "parcel",
+              "ko": "소포",
+              "vi": "bưu kiện"
+            }
+          ]
+        },
+        {
+          "en": "I keep the receipt and track the delivery on my phone.",
+          "ko": "영수증을 보관하고 휴대폰으로 배송 상황을 확인해요.",
+          "words": [
+            {
+              "en": "receipt",
+              "ko": "영수증",
+              "vi": "biên lai"
+            },
+            {
+              "en": "delivery",
+              "ko": "배송",
+              "vi": "giao hàng"
+            },
+            {
+              "en": "phone",
+              "ko": "휴대폰",
+              "vi": "điện thoại di động"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          4
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          4
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH",
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "bank",
+      "en": "Paying at the bank",
+      "vi": "Giao dịch ngân hàng",
+      "lines": [
+        {
+          "en": "At the bank I take a slip and wait for my turn.",
+          "vi": "Ở ngân hàng, tôi lấy số và đợi đến lượt.",
+          "ko": "은행에서 번호표를 뽑고 차례를 기다려요.",
+          "words": [
+            {
+              "en": "bank",
+              "ko": "은행",
+              "vi": "ngân hàng"
+            },
+            {
+              "en": "slip",
+              "ko": "번호표",
+              "vi": "phiếu số thứ tự"
+            },
+            {
+              "en": "turn",
+              "ko": "차례",
+              "vi": "lượt"
+            }
+          ]
+        },
+        {
+          "en": "I take a card and a coin out of my wallet.",
+          "ko": "지갑에서 카드와 동전을 꺼내요.",
+          "words": [
+            {
+              "en": "card",
+              "ko": "카드",
+              "vi": "thẻ"
+            },
+            {
+              "en": "coin",
+              "ko": "동전",
+              "vi": "đồng xu"
+            },
+            {
+              "en": "wallet",
+              "ko": "지갑",
+              "vi": "ví tiền"
+            }
+          ]
+        },
+        {
+          "en": "The teller counts the cash and checks my account.",
+          "ko": "은행원이 현금을 세고 계좌를 확인해요.",
+          "words": [
+            {
+              "en": "teller",
+              "ko": "은행원",
+              "vi": "giao dịch viên"
+            },
+            {
+              "en": "cash",
+              "ko": "현금",
+              "vi": "tiền mặt"
+            },
+            {
+              "en": "account",
+              "ko": "계좌",
+              "vi": "tài khoản"
+            }
+          ]
+        },
+        {
+          "en": "I write the amount and sign the form with a pen.",
+          "ko": "금액을 적고 펜으로 양식에 서명해요.",
+          "words": [
+            {
+              "en": "amount",
+              "ko": "금액",
+              "vi": "số tiền"
+            },
+            {
+              "en": "form",
+              "ko": "양식",
+              "vi": "biểu mẫu"
+            },
+            {
+              "en": "pen",
+              "ko": "펜",
+              "vi": "bút mực"
+            }
+          ]
+        },
+        {
+          "en": "The payment covers the bill and the small service fee.",
+          "ko": "결제 금액에는 청구서에 적힌 요금과 소액의 수수료가 포함돼요.",
+          "words": [
+            {
+              "en": "payment",
+              "ko": "결제",
+              "vi": "thanh toán"
+            },
+            {
+              "en": "bill",
+              "ko": "청구서",
+              "vi": "hóa đơn"
+            },
+            {
+              "en": "fee",
+              "ko": "수수료",
+              "vi": "phí"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH",
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "office",
+      "en": "A morning meeting",
+      "vi": "Cuộc họp buổi sáng",
+      "lines": [
+        {
+          "en": "Our manager calls a meeting at the office.",
+          "vi": "Quản lý của chúng tôi tổ chức một cuộc họp ở văn phòng.",
+          "ko": "관리자가 사무실에서 회의를 열어요.",
+          "words": [
+            {
+              "en": "manager",
+              "ko": "관리자",
+              "vi": "người quản lý"
+            },
+            {
+              "en": "meeting",
+              "ko": "회의",
+              "vi": "cuộc họp"
+            },
+            {
+              "en": "office",
+              "ko": "사무실",
+              "vi": "văn phòng"
+            }
+          ]
+        },
+        {
+          "en": "I set my laptop beside the keyboard and mouse.",
+          "ko": "키보드와 마우스 옆에 노트북을 놓아요.",
+          "words": [
+            {
+              "en": "laptop",
+              "ko": "노트북",
+              "vi": "máy tính xách tay"
+            },
+            {
+              "en": "keyboard",
+              "ko": "키보드",
+              "vi": "bàn phím"
+            },
+            {
+              "en": "mouse",
+              "ko": "마우스",
+              "vi": "chuột máy tính"
+            }
+          ]
+        },
+        {
+          "en": "My colleague opens a file and shares the report.",
+          "ko": "동료가 파일을 열어 보고서를 공유해요.",
+          "words": [
+            {
+              "en": "colleague",
+              "ko": "동료",
+              "vi": "đồng nghiệp"
+            },
+            {
+              "en": "file",
+              "ko": "파일",
+              "vi": "tệp"
+            },
+            {
+              "en": "report",
+              "ko": "보고서",
+              "vi": "báo cáo"
+            }
+          ]
+        },
+        {
+          "en": "We set a deadline for the project and divide the work.",
+          "ko": "프로젝트 기한을 정하고 업무를 나눠요.",
+          "words": [
+            {
+              "en": "deadline",
+              "ko": "기한",
+              "vi": "hạn chót"
+            },
+            {
+              "en": "project",
+              "ko": "프로젝트",
+              "vi": "dự án"
+            },
+            {
+              "en": "work",
+              "ko": "업무",
+              "vi": "công việc"
+            }
+          ]
+        },
+        {
+          "en": "An email with our plan reaches the whole group.",
+          "ko": "계획을 담은 이메일이 모임의 모든 사람에게 도착해요.",
+          "words": [
+            {
+              "en": "email",
+              "ko": "이메일",
+              "vi": "thư điện tử"
+            },
+            {
+              "en": "plan",
+              "ko": "계획",
+              "vi": "kế hoạch"
+            },
+            {
+              "en": "group",
+              "ko": "모임",
+              "vi": "nhóm"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          1
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          1
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "online",
+      "en": "A video call",
+      "vi": "Cuộc gọi video",
+      "lines": [
+        {
+          "en": "I connect the cable and check the battery in my tablet.",
+          "vi": "Tôi cắm dây cáp và kiểm tra pin của máy tính bảng.",
+          "ko": "케이블을 연결하고 태블릿의 배터리를 확인해요.",
+          "words": [
+            {
+              "en": "cable",
+              "ko": "케이블",
+              "vi": "dây cáp"
+            },
+            {
+              "en": "battery",
+              "ko": "배터리",
+              "vi": "pin"
+            },
+            {
+              "en": "tablet",
+              "ko": "태블릿",
+              "vi": "máy tính bảng"
+            }
+          ]
+        },
+        {
+          "en": "A message on the app contains a link to the call.",
+          "ko": "앱에 온 메시지에는 통화 링크가 있어요.",
+          "words": [
+            {
+              "en": "message",
+              "ko": "메시지",
+              "vi": "tin nhắn"
+            },
+            {
+              "en": "app",
+              "ko": "앱",
+              "vi": "ứng dụng"
+            },
+            {
+              "en": "link",
+              "ko": "링크",
+              "vi": "liên kết"
+            }
+          ]
+        },
+        {
+          "en": "I turn on the camera and adjust the microphone volume.",
+          "ko": "카메라를 켜고 마이크 음량을 조절해요.",
+          "words": [
+            {
+              "en": "camera",
+              "ko": "카메라",
+              "vi": "máy ảnh"
+            },
+            {
+              "en": "microphone",
+              "ko": "마이크",
+              "vi": "micrô"
+            },
+            {
+              "en": "volume",
+              "ko": "음량",
+              "vi": "âm lượng"
+            }
+          ]
+        },
+        {
+          "en": "My uncle smiles in the video and shows me a photo.",
+          "ko": "삼촌이 영상에서 웃으며 사진을 보여 줘요.",
+          "words": [
+            {
+              "en": "uncle",
+              "ko": "삼촌",
+              "vi": "chú hoặc cậu"
+            },
+            {
+              "en": "video",
+              "ko": "영상",
+              "vi": "video"
+            },
+            {
+              "en": "photo",
+              "ko": "사진",
+              "vi": "ảnh chụp"
+            }
+          ]
+        },
+        {
+          "en": "Before we end the chat I save the image in a folder.",
+          "ko": "대화를 마치기 전에 이미지를 폴더에 저장해요.",
+          "words": [
+            {
+              "en": "chat",
+              "ko": "대화",
+              "vi": "cuộc trò chuyện"
+            },
+            {
+              "en": "image",
+              "ko": "이미지",
+              "vi": "hình ảnh"
+            },
+            {
+              "en": "folder",
+              "ko": "폴더",
+              "vi": "thư mục"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          2
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          2
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "bookshop",
+      "en": "Picking a book",
+      "vi": "Chọn một cuốn sách",
+      "lines": [
+        {
+          "en": "The bookshop has a shelf for fiction beside the door.",
+          "vi": "Hiệu sách có một kệ tiểu thuyết bên cạnh cửa.",
+          "ko": "서점 문 옆에 소설을 모아 둔 선반이 있어요.",
+          "words": [
+            {
+              "en": "bookshop",
+              "ko": "서점",
+              "vi": "hiệu sách"
+            },
+            {
+              "en": "shelf",
+              "ko": "선반",
+              "vi": "kệ"
+            },
+            {
+              "en": "fiction",
+              "ko": "소설",
+              "vi": "truyện hư cấu"
+            }
+          ]
+        },
+        {
+          "en": "I like the cover, the title and the name of the author.",
+          "ko": "표지와 제목이 마음에 들고 작가 이름도 익숙해요.",
+          "words": [
+            {
+              "en": "cover",
+              "ko": "표지",
+              "vi": "bìa sách"
+            },
+            {
+              "en": "title",
+              "ko": "제목",
+              "vi": "nhan đề"
+            },
+            {
+              "en": "author",
+              "ko": "작가",
+              "vi": "tác giả"
+            }
+          ]
+        },
+        {
+          "en": "In the first chapter a hero follows a secret map.",
+          "ko": "첫 장에서 주인공이 비밀 지도를 따라가요.",
+          "words": [
+            {
+              "en": "chapter",
+              "ko": "장",
+              "vi": "chương"
+            },
+            {
+              "en": "hero",
+              "ko": "주인공",
+              "vi": "nhân vật chính"
+            },
+            {
+              "en": "map",
+              "ko": "지도",
+              "vi": "bản đồ"
+            }
+          ]
+        },
+        {
+          "en": "A drawing on each page gives the reader a clue.",
+          "ko": "쪽마다 있는 삽화가 독자에게 단서를 줘요.",
+          "words": [
+            {
+              "en": "drawing",
+              "ko": "삽화",
+              "vi": "hình minh họa"
+            },
+            {
+              "en": "reader",
+              "ko": "독자",
+              "vi": "độc giả"
+            },
+            {
+              "en": "clue",
+              "ko": "단서",
+              "vi": "manh mối"
+            }
+          ]
+        },
+        {
+          "en": "I buy the book and mark my place with a bookmark for tomorrow.",
+          "ko": "책을 사서 내일 다시 읽을 곳에 책갈피를 꽂아요.",
+          "words": [
+            {
+              "en": "book",
+              "ko": "책",
+              "vi": "sách"
+            },
+            {
+              "en": "bookmark",
+              "ko": "책갈피",
+              "vi": "dấu trang"
+            },
+            {
+              "en": "tomorrow",
+              "ko": "내일",
+              "vi": "ngày mai"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          3
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "clinic",
+      "en": "Visiting a clinic",
+      "vi": "Đến phòng khám",
+      "lines": [
+        {
+          "en": "At the clinic the nurse asks about my sore throat.",
+          "vi": "Ở phòng khám, y tá hỏi về chứng đau họng của tôi.",
+          "ko": "의원에서 간호사가 목이 얼마나 아픈지 물어봐요.",
+          "words": [
+            {
+              "en": "clinic",
+              "ko": "의원",
+              "vi": "phòng khám"
+            },
+            {
+              "en": "nurse",
+              "ko": "간호사",
+              "vi": "y tá"
+            },
+            {
+              "en": "throat",
+              "ko": "목",
+              "vi": "cổ họng"
+            }
+          ]
+        },
+        {
+          "en": "I have a cough, a cold and a slight fever.",
+          "ko": "감기에 걸려 기침이 나고 미열도 있어요.",
+          "words": [
+            {
+              "en": "cough",
+              "ko": "기침",
+              "vi": "cơn ho"
+            },
+            {
+              "en": "cold",
+              "ko": "감기",
+              "vi": "cảm lạnh"
+            },
+            {
+              "en": "fever",
+              "ko": "미열",
+              "vi": "sốt nhẹ"
+            }
+          ]
+        },
+        {
+          "en": "The doctor checks my ear and asks about the pain.",
+          "ko": "의사가 귀를 살펴보고 통증에 대해 물어봐요.",
+          "words": [
+            {
+              "en": "doctor",
+              "ko": "의사",
+              "vi": "bác sĩ"
+            },
+            {
+              "en": "ear",
+              "ko": "귀",
+              "vi": "tai"
+            },
+            {
+              "en": "pain",
+              "ko": "통증",
+              "vi": "cơn đau"
+            }
+          ]
+        },
+        {
+          "en": "I take the prescription to the pharmacy to get my medicine.",
+          "ko": "처방전을 들고 약국에 가서 약을 받아요.",
+          "words": [
+            {
+              "en": "prescription",
+              "ko": "처방전",
+              "vi": "đơn thuốc"
+            },
+            {
+              "en": "pharmacy",
+              "ko": "약국",
+              "vi": "nhà thuốc"
+            },
+            {
+              "en": "medicine",
+              "ko": "약",
+              "vi": "thuốc"
+            }
+          ]
+        },
+        {
+          "en": "At home I write the appointment date on my calendar.",
+          "ko": "집에서 진료 날짜를 달력에 적어요.",
+          "words": [
+            {
+              "en": "home",
+              "ko": "집",
+              "vi": "nhà"
+            },
+            {
+              "en": "date",
+              "ko": "날짜",
+              "vi": "ngày"
+            },
+            {
+              "en": "calendar",
+              "ko": "달력",
+              "vi": "lịch"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          4
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          4
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "laundry",
+      "en": "Washing clothes",
+      "vi": "Giặt quần áo",
+      "lines": [
+        {
+          "en": "I empty the basket and sort the laundry by color.",
+          "vi": "Tôi đổ đồ ra khỏi giỏ và phân loại quần áo theo màu.",
+          "ko": "바구니를 비우고 빨래를 색깔별로 나눠요.",
+          "words": [
+            {
+              "en": "basket",
+              "ko": "바구니",
+              "vi": "giỏ"
+            },
+            {
+              "en": "laundry",
+              "ko": "빨래",
+              "vi": "quần áo cần giặt"
+            },
+            {
+              "en": "empty",
+              "ko": "비우다",
+              "vi": "làm trống"
+            }
+          ]
+        },
+        {
+          "en": "A stain on my skirt needs some detergent.",
+          "ko": "치마에 얼룩이 있어서 세제가 필요해요.",
+          "words": [
+            {
+              "en": "stain",
+              "ko": "얼룩",
+              "vi": "vết bẩn"
+            },
+            {
+              "en": "skirt",
+              "ko": "치마",
+              "vi": "váy"
+            },
+            {
+              "en": "detergent",
+              "ko": "세제",
+              "vi": "chất giặt rửa"
+            }
+          ]
+        },
+        {
+          "en": "I put the cotton pants in the washing machine on a gentle cycle.",
+          "ko": "면 소재 바지를 세탁기에 넣고 약한 코스를 선택해요.",
+          "words": [
+            {
+              "en": "cotton",
+              "ko": "면",
+              "vi": "bông"
+            },
+            {
+              "en": "pants",
+              "ko": "바지",
+              "vi": "quần dài"
+            },
+            {
+              "en": "machine",
+              "ko": "세탁기",
+              "vi": "máy giặt"
+            }
+          ]
+        },
+        {
+          "en": "A sheet dries on the line and a sock hangs from a peg.",
+          "ko": "시트는 빨랫줄에서 마르고 양말 한 짝은 집게에 매달려 있어요.",
+          "words": [
+            {
+              "en": "line",
+              "ko": "빨랫줄",
+              "vi": "dây phơi"
+            },
+            {
+              "en": "sock",
+              "ko": "양말",
+              "vi": "tất"
+            },
+            {
+              "en": "peg",
+              "ko": "집게",
+              "vi": "kẹp phơi"
+            }
+          ]
+        },
+        {
+          "en": "I fold the clothes, put them in the drawer and switch off the iron.",
+          "ko": "옷을 개어 서랍에 넣고 다리미를 꺼요.",
+          "words": [
+            {
+              "en": "clothes",
+              "ko": "옷",
+              "vi": "quần áo"
+            },
+            {
+              "en": "drawer",
+              "ko": "서랍",
+              "vi": "ngăn kéo"
+            },
+            {
+              "en": "iron",
+              "ko": "다리미",
+              "vi": "bàn là"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          0
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "repair",
+      "en": "Hanging a shelf",
+      "vi": "Lắp kệ",
+      "lines": [
+        {
+          "en": "I open the toolbox and take out a hammer and a nail.",
+          "vi": "Tôi mở hộp dụng cụ rồi lấy ra một cái búa và một chiếc đinh.",
+          "ko": "공구함을 열어 망치와 못을 꺼내요.",
+          "words": [
+            {
+              "en": "toolbox",
+              "ko": "공구함",
+              "vi": "hộp dụng cụ"
+            },
+            {
+              "en": "hammer",
+              "ko": "망치",
+              "vi": "búa"
+            },
+            {
+              "en": "nail",
+              "ko": "못",
+              "vi": "đinh"
+            }
+          ]
+        },
+        {
+          "en": "A ruler and a level help me measure the wall.",
+          "ko": "자와 수평계로 벽을 재요.",
+          "words": [
+            {
+              "en": "ruler",
+              "ko": "자",
+              "vi": "thước kẻ"
+            },
+            {
+              "en": "level",
+              "ko": "수평계",
+              "vi": "thước thủy"
+            },
+            {
+              "en": "wall",
+              "ko": "벽",
+              "vi": "tường"
+            }
+          ]
+        },
+        {
+          "en": "I use a drill to make an opening for each screw.",
+          "ko": "드릴로 나사를 넣을 자리에 구멍을 뚫어요.",
+          "words": [
+            {
+              "en": "drill",
+              "ko": "드릴",
+              "vi": "máy khoan"
+            },
+            {
+              "en": "opening",
+              "ko": "구멍",
+              "vi": "lỗ mở"
+            },
+            {
+              "en": "screw",
+              "ko": "나사",
+              "vi": "ốc vít"
+            }
+          ]
+        },
+        {
+          "en": "My father holds the bracket while I turn the screwdriver.",
+          "ko": "아버지가 받침대를 잡고 내가 드라이버를 돌려요.",
+          "words": [
+            {
+              "en": "father",
+              "ko": "아버지",
+              "vi": "cha"
+            },
+            {
+              "en": "bracket",
+              "ko": "받침대",
+              "vi": "giá đỡ"
+            },
+            {
+              "en": "screwdriver",
+              "ko": "드라이버",
+              "vi": "tua vít"
+            }
+          ]
+        },
+        {
+          "en": "We place a plant and a frame on the finished shelf.",
+          "ko": "완성된 선반에 식물과 액자를 올려요.",
+          "words": [
+            {
+              "en": "plant",
+              "ko": "식물",
+              "vi": "cây trồng"
+            },
+            {
+              "en": "frame",
+              "ko": "액자",
+              "vi": "khung ảnh"
+            },
+            {
+              "en": "finished",
+              "ko": "완성된",
+              "vi": "đã hoàn thành"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          1
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          1
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "calendar",
+      "en": "Planning the week",
+      "vi": "Lên lịch trong tuần",
+      "lines": [
+        {
+          "en": "On Monday I mark the start of a new week and month.",
+          "vi": "Vào thứ Hai, tôi đánh dấu ngày bắt đầu một tuần và một tháng mới.",
+          "ko": "월요일에 새 주와 새 달의 시작을 표시해요.",
+          "words": [
+            {
+              "en": "Monday",
+              "ko": "월요일",
+              "vi": "thứ Hai"
+            },
+            {
+              "en": "week",
+              "ko": "주",
+              "vi": "tuần"
+            },
+            {
+              "en": "month",
+              "ko": "달",
+              "vi": "tháng"
+            }
+          ]
+        },
+        {
+          "en": "Tuesday is for class and Wednesday is for practice.",
+          "ko": "화요일에는 수업이 있고 수요일에는 연습이 있어요.",
+          "words": [
+            {
+              "en": "Tuesday",
+              "ko": "화요일",
+              "vi": "thứ Ba"
+            },
+            {
+              "en": "Wednesday",
+              "ko": "수요일",
+              "vi": "thứ Tư"
+            },
+            {
+              "en": "practice",
+              "ko": "연습",
+              "vi": "luyện tập"
+            }
+          ]
+        },
+        {
+          "en": "On Thursday afternoon I prepare for Friday.",
+          "ko": "목요일 오후에는 금요일을 준비해요.",
+          "words": [
+            {
+              "en": "Thursday",
+              "ko": "목요일",
+              "vi": "thứ Năm"
+            },
+            {
+              "en": "afternoon",
+              "ko": "오후",
+              "vi": "buổi chiều"
+            },
+            {
+              "en": "Friday",
+              "ko": "금요일",
+              "vi": "thứ Sáu"
+            }
+          ]
+        },
+        {
+          "en": "Saturday morning is free, so I sleep until noon.",
+          "ko": "토요일 아침에는 일정이 없어서 정오까지 자요.",
+          "words": [
+            {
+              "en": "Saturday",
+              "ko": "토요일",
+              "vi": "thứ Bảy"
+            },
+            {
+              "en": "morning",
+              "ko": "아침",
+              "vi": "buổi sáng"
+            },
+            {
+              "en": "noon",
+              "ko": "정오",
+              "vi": "buổi trưa"
+            }
+          ]
+        },
+        {
+          "en": "On Sunday evening I write one wish for the coming year.",
+          "ko": "일요일 저녁에 다가올 해를 위한 소망을 하나 적어요.",
+          "words": [
+            {
+              "en": "Sunday",
+              "ko": "일요일",
+              "vi": "Chủ nhật"
+            },
+            {
+              "en": "evening",
+              "ko": "저녁",
+              "vi": "buổi tối"
+            },
+            {
+              "en": "year",
+              "ko": "해",
+              "vi": "năm"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          2
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          2
+        ],
+        "paragraphs": [
+          "LONG_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "family",
+      "en": "A family album",
+      "vi": "Album gia đình",
+      "lines": [
+        {
+          "en": "My mother opens an album with a picture of our family.",
+          "vi": "Mẹ tôi mở cuốn album có ảnh gia đình chúng tôi.",
+          "ko": "어머니가 가족사진이 담긴 앨범을 펴요.",
+          "words": [
+            {
+              "en": "mother",
+              "ko": "어머니",
+              "vi": "mẹ"
+            },
+            {
+              "en": "album",
+              "ko": "앨범",
+              "vi": "album"
+            },
+            {
+              "en": "family",
+              "ko": "가족",
+              "vi": "gia đình"
+            }
+          ]
+        },
+        {
+          "en": "My grandmother stands beside my grandfather holding a baby.",
+          "ko": "할머니가 아기를 안고 할아버지 옆에 서 있어요.",
+          "words": [
+            {
+              "en": "grandmother",
+              "ko": "할머니",
+              "vi": "bà"
+            },
+            {
+              "en": "grandfather",
+              "ko": "할아버지",
+              "vi": "ông"
+            },
+            {
+              "en": "baby",
+              "ko": "아기",
+              "vi": "em bé"
+            }
+          ]
+        },
+        {
+          "en": "My aunt waves to her daughter and her son.",
+          "ko": "이모가 딸과 아들에게 손을 흔들어요.",
+          "words": [
+            {
+              "en": "aunt",
+              "ko": "이모",
+              "vi": "dì"
+            },
+            {
+              "en": "daughter",
+              "ko": "딸",
+              "vi": "con gái"
+            },
+            {
+              "en": "son",
+              "ko": "아들",
+              "vi": "con trai"
+            }
+          ]
+        },
+        {
+          "en": "In another photo my parents meet a neighbor at a wedding.",
+          "ko": "다른 사진에서는 부모님이 결혼식에서 이웃을 만나요.",
+          "words": [
+            {
+              "en": "parents",
+              "ko": "부모님",
+              "vi": "cha mẹ"
+            },
+            {
+              "en": "neighbor",
+              "ko": "이웃",
+              "vi": "hàng xóm"
+            },
+            {
+              "en": "wedding",
+              "ko": "결혼식",
+              "vi": "lễ cưới"
+            }
+          ]
+        },
+        {
+          "en": "Each face brings back a memory and its own story.",
+          "ko": "얼굴마다 추억이 떠오르고 저마다 이야기가 있어요.",
+          "words": [
+            {
+              "en": "face",
+              "ko": "얼굴",
+              "vi": "khuôn mặt"
+            },
+            {
+              "en": "memory",
+              "ko": "추억",
+              "vi": "kỷ niệm"
+            },
+            {
+              "en": "story",
+              "ko": "이야기",
+              "vi": "câu chuyện"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          3
+        ],
+        "paragraphs": [
+          "SHORT_PARAGRAPH"
+        ]
+      }
+    },
+    {
+      "id": "theater",
+      "en": "A night at the theater",
+      "vi": "Một tối ở nhà hát",
+      "lines": [
+        {
+          "en": "The theater has a bright sign above the main stairs.",
+          "vi": "Nhà hát có một tấm biển sáng phía trên cầu thang chính.",
+          "ko": "극장의 큰 계단 위에 밝은 간판이 있어요.",
+          "words": [
+            {
+              "en": "theater",
+              "ko": "극장",
+              "vi": "nhà hát"
+            },
+            {
+              "en": "sign",
+              "ko": "간판",
+              "vi": "biển hiệu"
+            },
+            {
+              "en": "stairs",
+              "ko": "계단",
+              "vi": "cầu thang"
+            }
+          ]
+        },
+        {
+          "en": "An actor in a costume steps onto the stage.",
+          "ko": "의상을 입은 배우가 무대 위로 나와요.",
+          "words": [
+            {
+              "en": "actor",
+              "ko": "배우",
+              "vi": "diễn viên"
+            },
+            {
+              "en": "costume",
+              "ko": "의상",
+              "vi": "trang phục biểu diễn"
+            },
+            {
+              "en": "stage",
+              "ko": "무대",
+              "vi": "sân khấu"
+            }
+          ]
+        },
+        {
+          "en": "The comedy begins with a joke that makes the crowd laugh.",
+          "ko": "희극은 군중을 웃게 하는 농담으로 시작해요.",
+          "words": [
+            {
+              "en": "comedy",
+              "ko": "희극",
+              "vi": "hài kịch"
+            },
+            {
+              "en": "joke",
+              "ko": "농담",
+              "vi": "chuyện đùa"
+            },
+            {
+              "en": "crowd",
+              "ko": "군중",
+              "vi": "đám đông"
+            }
+          ]
+        },
+        {
+          "en": "After an hour the lights dim and the final scene begins.",
+          "ko": "한 시간 뒤에 조명이 어두워지고 마지막 장면이 시작돼요.",
+          "words": [
+            {
+              "en": "hour",
+              "ko": "시간",
+              "vi": "giờ"
+            },
+            {
+              "en": "lights",
+              "ko": "조명",
+              "vi": "đèn chiếu sáng"
+            },
+            {
+              "en": "scene",
+              "ko": "장면",
+              "vi": "cảnh"
+            }
+          ]
+        },
+        {
+          "en": "The director takes a bow, and the show comes to an end.",
+          "ko": "연출가가 인사를 하고 공연이 끝나요.",
+          "words": [
+            {
+              "en": "director",
+              "ko": "연출가",
+              "vi": "đạo diễn"
+            },
+            {
+              "en": "show",
+              "ko": "공연",
+              "vi": "buổi biểu diễn"
+            },
+            {
+              "en": "end",
+              "ko": "끝",
+              "vi": "kết thúc"
+            }
+          ]
+        }
+      ],
+      "en-US": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          4
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      },
+      "ko-KR": {
+        "wordGroups": [
+          8,
+          7
+        ],
+        "sentences": [
+          4
+        ],
+        "paragraphs": [
+          "MEDIUM_PARAGRAPH"
+        ]
+      }
+    }
+  ]
+}

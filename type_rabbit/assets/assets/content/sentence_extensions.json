@@ -1,0 +1,1695 @@
+{
+  "reviews": {
+    "en-US/ONE_SENTENCE/5": [
+      "It pauses beside a patch of clover.",
+      "Then it disappears into the tall grass."
+    ],
+    "en-US/ONE_SENTENCE/6": [
+      "Everyone found a shady place to sit.",
+      "We shared the food and talked for a while."
+    ],
+    "en-US/ONE_SENTENCE/7": [
+      "The curtains moved gently in the breeze.",
+      "I closed my book and enjoyed the fresh air."
+    ],
+    "en-US/ONE_SENTENCE/8": [
+      "Its light shone softly through the branches.",
+      "We watched until clouds covered the sky."
+    ],
+    "en-US/ONE_SENTENCE/9": [
+      "The wet leaves sparkled in the sunlight.",
+      "We followed the path back to the house."
+    ],
+    "en-US/ONE_SENTENCE/10": [
+      "A few customers waited by the door.",
+      "The baker greeted them with a warm smile."
+    ],
+    "ko-KR/ONE_SENTENCE/0": [
+      "구름 한 점 없이 파란 하늘이에요.",
+      "산책하기 좋은 날씨예요."
+    ],
+    "ko-KR/ONE_SENTENCE/1": [
+      "짧은 문장을 소리 내어 읽어요.",
+      "조금씩 더 자연스러워져요."
+    ],
+    "ko-KR/ONE_SENTENCE/2": [
+      "나무 아래에서 잠시 쉬어요.",
+      "새소리를 들으며 천천히 걸어요."
+    ],
+    "ko-KR/ONE_SENTENCE/3": [
+      "향긋한 냄새가 기분을 좋게 해요.",
+      "천천히 마시며 이야기를 나눠요."
+    ],
+    "ko-KR/ONE_SENTENCE/4": [
+      "커튼이 살짝 흔들려요.",
+      "책상 위 종이도 함께 움직여요."
+    ]
+  },
+  "scenes": {
+    "scene-wake": {
+      "order": [
+        0,
+        5,
+        6,
+        1,
+        7,
+        2,
+        8,
+        10,
+        3,
+        4,
+        9
+      ],
+      "lines": [
+        {
+          "en": "I sit up slowly and let my eyes adjust to morning light.",
+          "ko": "천천히 일어나 아침 햇살에 눈을 익혀요.",
+          "vi": "Tôi từ từ ngồi dậy và để mắt quen với ánh sáng sớm."
+        },
+        {
+          "en": "The room feels quiet while the house is still asleep.",
+          "ko": "집안이 아직 잠든 동안 방은 조용해요.",
+          "vi": "Căn phòng yên tĩnh khi mọi người trong nhà vẫn ngủ."
+        },
+        {
+          "en": "I fold the blanket neatly at the end of the bed.",
+          "ko": "침대 끝에서 담요를 가지런히 개어요.",
+          "vi": "Tôi gấp gọn chăn ở cuối giường."
+        },
+        {
+          "en": "Cool air comes in when I open the bedroom window.",
+          "ko": "침실 창문을 열자 서늘한 공기가 들어와요.",
+          "vi": "Không khí mát tràn vào khi tôi mở cửa sổ phòng ngủ."
+        },
+        {
+          "en": "I leave the room ready for a fresh new day.",
+          "ko": "새로운 하루를 맞을 준비를 하고 방을 나서요.",
+          "vi": "Tôi rời phòng để sẵn sàng đón một ngày mới."
+        },
+        {
+          "en": "My morning begins with a calm moment by the window.",
+          "ko": "창가에서 차분한 순간으로 아침을 시작해요.",
+          "vi": "Buổi sáng của tôi bắt đầu bằng phút yên bình bên cửa sổ."
+        }
+      ]
+    },
+    "scene-wash": {
+      "order": [
+        0,
+        1,
+        7,
+        2,
+        5,
+        3,
+        8,
+        4,
+        6,
+        9,
+        10
+      ],
+      "lines": [
+        {
+          "en": "The mirror fogs as the warm room fills with steam.",
+          "ko": "따뜻한 방에 김이 차면서 거울이 뿌옇게 흐려져요.",
+          "vi": "Gương mờ đi khi hơi nước phủ đầy căn phòng ấm."
+        },
+        {
+          "en": "I rinse my hands well before reaching for the towel.",
+          "ko": "수건을 집기 전에 손을 깨끗이 헹궈요.",
+          "vi": "Tôi rửa tay kỹ trước khi với lấy khăn."
+        },
+        {
+          "en": "A little water runs down the side of the basin.",
+          "ko": "세면대 옆으로 물이 조금 흘러내려요.",
+          "vi": "Một ít nước chảy xuống bên cạnh chậu rửa."
+        },
+        {
+          "en": "I brush slowly and clean the back of each tooth.",
+          "ko": "천천히 양치하며 치아 안쪽도 닦아요.",
+          "vi": "Tôi chải răng chậm rãi và làm sạch mặt sau từng chiếc."
+        },
+        {
+          "en": "The fresh scent of soap wakes me up for the day.",
+          "ko": "비누의 산뜻한 향이 하루를 시작하게 해요.",
+          "vi": "Hương xà phòng thơm mát giúp tôi tỉnh táo đón ngày mới."
+        },
+        {
+          "en": "I leave the bathroom feeling clean and ready to go.",
+          "ko": "개운한 기분으로 욕실을 나서요.",
+          "vi": "Tôi rời phòng tắm với cảm giác sạch sẽ và sẵn sàng."
+        }
+      ]
+    },
+    "scene-clothes": {
+      "order": [
+        0,
+        5,
+        1,
+        6,
+        2,
+        7,
+        9,
+        3,
+        8,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I choose a clean shirt that feels comfortable today.",
+          "ko": "오늘 편하게 입을 깨끗한 셔츠를 골라요.",
+          "vi": "Hôm nay tôi chọn chiếc áo sạch mặc thoải mái."
+        },
+        {
+          "en": "The sweater keeps me warm in the cool morning air.",
+          "ko": "서늘한 아침 공기에 스웨터가 따뜻하게 해줘요.",
+          "vi": "Chiếc áo len giữ ấm tôi trong không khí sớm se lạnh."
+        },
+        {
+          "en": "I smooth the fabric before I leave the bedroom.",
+          "ko": "침실을 나서기 전에 옷감을 매만져요.",
+          "vi": "Tôi vuốt phẳng vải trước khi rời phòng ngủ."
+        },
+        {
+          "en": "My coat hangs near the door for the trip outside.",
+          "ko": "밖에 나갈 때 입을 코트가 문 옆에 걸려 있어요.",
+          "vi": "Áo khoác của tôi treo gần cửa để mặc khi ra ngoài."
+        },
+        {
+          "en": "I check the mirror and make sure everything fits.",
+          "ko": "거울을 보며 옷이 잘 맞는지 확인해요.",
+          "vi": "Tôi nhìn gương và kiểm tra mọi thứ có vừa vặn không."
+        },
+        {
+          "en": "Getting dressed helps me feel ready for the day.",
+          "ko": "옷을 갖춰 입으면 하루를 시작할 준비가 돼요.",
+          "vi": "Mặc quần áo chỉnh tề giúp tôi sẵn sàng cho ngày mới."
+        }
+      ]
+    },
+    "scene-kitchen": {
+      "order": [
+        0,
+        1,
+        5,
+        2,
+        6,
+        3,
+        7,
+        8,
+        4,
+        9,
+        10
+      ],
+      "lines": [
+        {
+          "en": "My brother brings the toast while I set out breakfast.",
+          "ko": "제가 아침을 차리는 동안 동생이 토스트를 가져와요.",
+          "vi": "Em trai mang bánh mì nướng đến khi tôi dọn bữa sáng."
+        },
+        {
+          "en": "The kettle is warm, so I pour tea into two cups.",
+          "ko": "주전자가 따뜻해서 차를 두 잔 따라요.",
+          "vi": "Ấm nước đã nóng nên tôi rót trà vào hai chiếc cốc."
+        },
+        {
+          "en": "We sit together and enjoy a quiet morning meal.",
+          "ko": "함께 앉아 조용한 아침 식사를 즐겨요.",
+          "vi": "Chúng tôi cùng ngồi ăn sáng trong không khí yên tĩnh."
+        },
+        {
+          "en": "A little jam makes the toast taste sweeter today.",
+          "ko": "잼을 조금 바르니 오늘 토스트가 더 달콤해요.",
+          "vi": "Thêm chút mứt khiến bánh mì hôm nay ngọt hơn."
+        },
+        {
+          "en": "I clear the table when we have finished eating.",
+          "ko": "식사를 마치면 식탁을 치워요.",
+          "vi": "Ăn xong, tôi dọn dẹp bàn ăn."
+        },
+        {
+          "en": "The kitchen is tidy before we head out together.",
+          "ko": "함께 나가기 전에 주방을 깨끗이 정리해요.",
+          "vi": "Nhà bếp gọn gàng trước khi chúng tôi cùng ra ngoài."
+        }
+      ]
+    },
+    "scene-produce": {
+      "order": [
+        5,
+        0,
+        1,
+        2,
+        6,
+        3,
+        7,
+        8,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I choose fresh vegetables for the evening meal.",
+          "ko": "저녁 식사에 쓸 신선한 채소를 골라요.",
+          "vi": "Tôi chọn rau tươi cho bữa tối."
+        },
+        {
+          "en": "The bright colors make the market stall look inviting.",
+          "ko": "선명한 색깔이 시장 가판대를 보기 좋게 해요.",
+          "vi": "Màu sắc tươi sáng khiến sạp hàng trông thật hấp dẫn."
+        },
+        {
+          "en": "I ask the seller to place everything in my bag.",
+          "ko": "판매자에게 모두 가방에 담아 달라고 부탁해요.",
+          "vi": "Tôi nhờ người bán cho tất cả vào túi."
+        },
+        {
+          "en": "A gentle breeze moves through the busy market lane.",
+          "ko": "붐비는 시장 골목에 산들바람이 불어요.",
+          "vi": "Làn gió nhẹ thổi qua lối chợ đông đúc."
+        },
+        {
+          "en": "I carry the vegetables home to prepare a warm soup.",
+          "ko": "따뜻한 국을 만들려고 채소를 집으로 가져가요.",
+          "vi": "Tôi mang rau về nhà để nấu một món súp nóng."
+        },
+        {
+          "en": "The fresh ingredients will make our dinner taste good.",
+          "ko": "신선한 재료로 저녁을 맛있게 만들 거예요.",
+          "vi": "Nguyên liệu tươi sẽ giúp bữa tối của chúng tôi ngon hơn."
+        }
+      ]
+    },
+    "scene-fruitstand": {
+      "order": [
+        5,
+        0,
+        1,
+        6,
+        2,
+        7,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "lines": [
+        {
+          "en": "We choose ripe fruit to bring along for our picnic.",
+          "ko": "소풍에 가져갈 잘 익은 과일을 골라요.",
+          "vi": "Chúng tôi chọn trái cây chín để mang theo khi dã ngoại."
+        },
+        {
+          "en": "My sister washes each piece before we sit down.",
+          "ko": "동생이 앉기 전에 과일을 하나씩 씻어요.",
+          "vi": "Em gái tôi rửa từng quả trước khi chúng tôi ngồi xuống."
+        },
+        {
+          "en": "The sweet fruit makes a lovely snack outdoors.",
+          "ko": "달콤한 과일은 야외에서 먹기 좋은 간식이에요.",
+          "vi": "Trái cây ngọt là món ăn nhẹ tuyệt vời ngoài trời."
+        },
+        {
+          "en": "We find a shady place beneath a broad green tree.",
+          "ko": "넓은 초록 나무 아래 그늘진 곳을 찾아요.",
+          "vi": "Chúng tôi tìm chỗ râm dưới một tán cây xanh rộng."
+        },
+        {
+          "en": "A cool breeze makes the sunny afternoon pleasant.",
+          "ko": "시원한 바람이 화창한 오후를 기분 좋게 해요.",
+          "vi": "Làn gió mát khiến buổi chiều nắng trở nên dễ chịu."
+        },
+        {
+          "en": "We pack the fruit away and continue our walk together.",
+          "ko": "과일을 챙겨 함께 산책을 이어가요.",
+          "vi": "Chúng tôi cất trái cây rồi tiếp tục đi dạo cùng nhau."
+        }
+      ]
+    },
+    "scene-cook": {
+      "order": [
+        0,
+        1,
+        6,
+        7,
+        2,
+        5,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I set out clean bowls and chopsticks for lunch.",
+          "ko": "점심을 위해 깨끗한 그릇과 젓가락을 준비해요.",
+          "vi": "Tôi bày bát sạch và đũa cho bữa trưa."
+        },
+        {
+          "en": "My sister washes the spinach and bean sprouts.",
+          "ko": "언니가 시금치와 콩나물을 씻어요.",
+          "vi": "Chị tôi rửa rau bina và giá đỗ."
+        },
+        {
+          "en": "We slice green onions and place them on a small plate.",
+          "ko": "파를 썰어 작은 접시에 담아 둬요.",
+          "vi": "Chúng tôi thái hành lá và để lên đĩa nhỏ."
+        },
+        {
+          "en": "I ladle the hot broth into each serving bowl.",
+          "ko": "뜨거운 국물을 그릇마다 국자로 담아요.",
+          "vi": "Tôi dùng vá múc nước dùng nóng vào từng tô."
+        },
+        {
+          "en": "We carry the bowls to the table while they are warm.",
+          "ko": "따뜻할 때 그릇을 식탁으로 옮겨요.",
+          "vi": "Chúng tôi mang các tô ra bàn khi còn nóng."
+        },
+        {
+          "en": "My family sits down and begins our lunch together.",
+          "ko": "가족이 함께 앉아 점심을 먹기 시작해요.",
+          "vi": "Gia đình tôi cùng ngồi xuống ăn trưa."
+        }
+      ]
+    },
+    "scene-bake": {
+      "order": [
+        0,
+        1,
+        5,
+        2,
+        6,
+        7,
+        3,
+        8,
+        9,
+        10,
+        4
+      ],
+      "lines": [
+        {
+          "en": "I grease the cake tin so the sides release easily.",
+          "ko": "케이크가 잘 빠지도록 틀 안쪽에 기름을 발라요.",
+          "vi": "Tôi phết dầu vào khuôn để bánh dễ lấy ra."
+        },
+        {
+          "en": "We scrape the last of the mixture from the bowl.",
+          "ko": "그릇에 남은 반죽을 주걱으로 긁어내요.",
+          "vi": "Chúng tôi vét phần hỗn hợp còn lại trong tô."
+        },
+        {
+          "en": "I set the timer and check that the oven door is shut.",
+          "ko": "타이머를 맞추고 오븐 문이 닫혔는지 확인해요.",
+          "vi": "Tôi hẹn giờ và kiểm tra cửa lò đã đóng."
+        },
+        {
+          "en": "We wait until the cake is baked through before opening the oven.",
+          "ko": "케이크가 다 익을 때까지 기다린 뒤 오븐을 열어요.",
+          "vi": "Chúng tôi đợi bánh chín hẳn rồi mới mở lò."
+        },
+        {
+          "en": "I let the cake cool on a rack before decorating it.",
+          "ko": "장식하기 전에 케이크를 식힘망에서 식혀요.",
+          "vi": "Tôi để bánh nguội trên giá trước khi trang trí."
+        },
+        {
+          "en": "My family gathers around the table for the birthday.",
+          "ko": "생일을 맞아 가족이 식탁에 둘러앉아요.",
+          "vi": "Gia đình tôi quây quần bên bàn mừng sinh nhật."
+        }
+      ]
+    },
+    "scene-classroom": {
+      "order": [
+        5,
+        0,
+        1,
+        6,
+        2,
+        7,
+        8,
+        3,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I put my notebook on the desk before class begins.",
+          "ko": "수업이 시작되기 전에 공책을 책상 위에 놓아요.",
+          "vi": "Tôi đặt vở lên bàn trước khi lớp học bắt đầu."
+        },
+        {
+          "en": "Our teacher writes a new word on the board.",
+          "ko": "선생님이 칠판에 새로운 단어를 적어요.",
+          "vi": "Thầy cô viết một từ mới lên bảng."
+        },
+        {
+          "en": "I raise my hand when I know the answer.",
+          "ko": "정답을 알면 손을 들어 발표해요.",
+          "vi": "Tôi giơ tay khi biết câu trả lời."
+        },
+        {
+          "en": "A classmate shares a ruler with the student beside her.",
+          "ko": "친구가 옆자리 학생과 자를 함께 써요.",
+          "vi": "Một bạn cùng lớp chia sẻ thước với bạn bên cạnh."
+        },
+        {
+          "en": "We work quietly in pairs until the bell rings.",
+          "ko": "종이 울릴 때까지 짝과 조용히 공부해요.",
+          "vi": "Chúng tôi làm việc theo cặp trong yên lặng đến khi chuông reo."
+        },
+        {
+          "en": "I pack my books and thank the teacher at the door.",
+          "ko": "책을 챙기고 문 앞에서 선생님께 감사 인사를 해요.",
+          "vi": "Tôi cất sách và cảm ơn thầy cô ở cửa."
+        }
+      ]
+    },
+    "scene-artroom": {
+      "order": [
+        5,
+        0,
+        1,
+        6,
+        2,
+        7,
+        8,
+        3,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I choose a clean sheet of paper for my drawing.",
+          "ko": "그림을 그리려고 깨끗한 종이 한 장을 골라요.",
+          "vi": "Tôi chọn một tờ giấy sạch để vẽ."
+        },
+        {
+          "en": "The teacher sets colored pencils beside each table.",
+          "ko": "선생님이 각 책상 옆에 색연필을 놓아 두어요.",
+          "vi": "Thầy cô đặt bút chì màu cạnh mỗi bàn."
+        },
+        {
+          "en": "I sketch the flowers lightly before adding their color.",
+          "ko": "색을 더하기 전에 꽃을 연하게 스케치해요.",
+          "vi": "Tôi phác nhẹ những bông hoa trước khi tô màu."
+        },
+        {
+          "en": "My friend mixes blue and yellow to make green.",
+          "ko": "친구가 파란색과 노란색을 섞어 초록색을 만들어요.",
+          "vi": "Bạn tôi pha màu xanh dương với vàng để tạo màu xanh lá."
+        },
+        {
+          "en": "We rinse our brushes in a jar of clear water.",
+          "ko": "맑은 물이 담긴 병에 붓을 헹궈요.",
+          "vi": "Chúng tôi rửa cọ trong lọ nước sạch."
+        },
+        {
+          "en": "I place my finished picture on the drying rack.",
+          "ko": "완성한 그림을 건조대 위에 올려 두어요.",
+          "vi": "Tôi đặt bức tranh đã hoàn thành lên giá phơi."
+        }
+      ]
+    },
+    "scene-musicroom": {
+      "order": [
+        0,
+        5,
+        1,
+        7,
+        2,
+        3,
+        6,
+        8,
+        9,
+        10,
+        4
+      ],
+      "lines": [
+        {
+          "en": "I place the music on a stand where everyone can see it.",
+          "ko": "모두가 볼 수 있도록 악보를 보면대에 올려요.",
+          "vi": "Tôi đặt bản nhạc lên giá để mọi người cùng xem."
+        },
+        {
+          "en": "We repeat the first section until the timing feels right.",
+          "ko": "박자가 맞을 때까지 첫 부분을 반복해서 연습해요.",
+          "vi": "Chúng tôi tập lại đoạn đầu đến khi nhịp thật chuẩn."
+        },
+        {
+          "en": "The pianist and I agree on a comfortable starting pitch.",
+          "ko": "피아니스트와 편안한 시작 음을 정해요.",
+          "vi": "Tôi và nghệ sĩ piano thống nhất cao độ bắt đầu phù hợp."
+        },
+        {
+          "en": "Our group practices the transitions between each verse.",
+          "ko": "우리 모임은 각 절 사이의 연결 부분을 연습해요.",
+          "vi": "Nhóm chúng tôi tập chuyển tiếp giữa các đoạn lời."
+        },
+        {
+          "en": "We pause for water and rest before the performance.",
+          "ko": "공연 전에 물을 마시고 잠시 쉬어요.",
+          "vi": "Chúng tôi nghỉ uống nước trước buổi biểu diễn."
+        },
+        {
+          "en": "The host introduces our group before we walk onstage.",
+          "ko": "사회자가 우리 팀을 소개한 뒤 무대에 올라가요.",
+          "vi": "Người dẫn chương trình giới thiệu nhóm trước khi chúng tôi lên sân khấu."
+        }
+      ]
+    },
+    "scene-field": {
+      "order": [
+        0,
+        1,
+        5,
+        6,
+        2,
+        7,
+        8,
+        3,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "Our team stretches together before the game begins.",
+          "ko": "경기가 시작되기 전에 팀원들과 함께 몸을 풀어요.",
+          "vi": "Đội chúng tôi cùng khởi động trước khi trận đấu bắt đầu."
+        },
+        {
+          "en": "The coach explains the next play beside the field.",
+          "ko": "코치님이 경기장 옆에서 다음 작전을 설명해요.",
+          "vi": "Huấn luyện viên giải thích chiến thuật tiếp theo bên sân."
+        },
+        {
+          "en": "I pass the ball carefully to my open teammate.",
+          "ko": "빈 곳에 있는 팀원에게 공을 조심스럽게 패스해요.",
+          "vi": "Tôi chuyền bóng cẩn thận cho đồng đội đang trống."
+        },
+        {
+          "en": "The referee pauses the game when someone falls.",
+          "ko": "누군가 넘어지면 심판이 경기를 잠시 멈춰요.",
+          "vi": "Trọng tài tạm dừng trận đấu khi có người ngã."
+        },
+        {
+          "en": "We encourage one another even when the score is close.",
+          "ko": "점수 차가 작아도 서로를 격려해요.",
+          "vi": "Chúng tôi động viên nhau dù điểm số đang sít sao."
+        },
+        {
+          "en": "After the final whistle, we thank the other team.",
+          "ko": "경기가 끝난 뒤 상대 팀에 감사 인사를 해요.",
+          "vi": "Sau tiếng còi kết thúc, chúng tôi cảm ơn đội bạn."
+        }
+      ]
+    },
+    "scene-swim": {
+      "order": [
+        0,
+        1,
+        2,
+        7,
+        6,
+        5,
+        8,
+        3,
+        4,
+        9,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I rinse my goggles before I step into the water.",
+          "ko": "물에 들어가기 전에 수경을 깨끗이 헹궈요.",
+          "vi": "Tôi tráng kính bơi trước khi bước xuống nước."
+        },
+        {
+          "en": "The coach asks everyone to stay behind the line.",
+          "ko": "코치님은 모두에게 선 뒤에서 기다리라고 해요.",
+          "vi": "Huấn luyện viên bảo mọi người đứng sau vạch."
+        },
+        {
+          "en": "I put my towel where I can reach it easily.",
+          "ko": "수건은 손이 쉽게 닿는 곳에 놓아 둬요.",
+          "vi": "Tôi để khăn ở nơi dễ lấy."
+        },
+        {
+          "en": "A swimmer waves when the lane is clear again.",
+          "ko": "레인이 다시 비자 수영하는 사람이 손을 흔들어요.",
+          "vi": "Một người bơi vẫy tay khi làn bơi lại trống."
+        },
+        {
+          "en": "I rest for a moment and drink some cool water.",
+          "ko": "잠시 쉬면서 시원한 물을 조금 마셔요.",
+          "vi": "Tôi nghỉ một lát và uống chút nước mát."
+        },
+        {
+          "en": "The pool closes soon, so I gather my things.",
+          "ko": "수영장이 곧 문을 닫아서 제 물건을 챙겨요.",
+          "vi": "Hồ bơi sắp đóng cửa nên tôi thu dọn đồ."
+        }
+      ]
+    },
+    "scene-bike": {
+      "order": [
+        0,
+        5,
+        1,
+        8,
+        6,
+        7,
+        2,
+        3,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I roll the bicycle into the shade beside a tree.",
+          "ko": "자전거를 나무 옆 그늘로 끌고 가요.",
+          "vi": "Tôi dắt xe đạp vào bóng râm bên cạnh cây."
+        },
+        {
+          "en": "The tire feels firm after I add a little air.",
+          "ko": "공기를 조금 넣으니 타이어가 단단해졌어요.",
+          "vi": "Lốp xe chắc hơn sau khi tôi bơm thêm hơi."
+        },
+        {
+          "en": "I wipe the grease from my hands with a cloth.",
+          "ko": "천으로 손에 묻은 기름때를 닦아 내요.",
+          "vi": "Tôi dùng khăn lau dầu mỡ trên tay."
+        },
+        {
+          "en": "A neighbor holds the bike while I tighten the bolt.",
+          "ko": "제가 볼트를 조이는 동안 이웃이 자전거를 잡아 줘요.",
+          "vi": "Hàng xóm giữ xe khi tôi siết chặt bu lông."
+        },
+        {
+          "en": "I ring the bell softly before passing a walker.",
+          "ko": "걷는 사람을 지나기 전에 벨을 살짝 울려요.",
+          "vi": "Tôi khẽ rung chuông trước khi vượt người đi bộ."
+        },
+        {
+          "en": "We ride slowly until the path becomes smooth.",
+          "ko": "길이 평평해질 때까지 우리는 천천히 달려요.",
+          "vi": "Chúng tôi đạp chậm đến khi đường bằng phẳng."
+        }
+      ]
+    },
+    "scene-street": {
+      "order": [
+        0,
+        6,
+        9,
+        1,
+        5,
+        2,
+        3,
+        8,
+        4,
+        7,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I pause at the curb and look both ways first.",
+          "ko": "연석에서 잠시 멈춰 양쪽을 먼저 살펴봐요.",
+          "vi": "Tôi dừng ở lề đường và nhìn hai phía trước."
+        },
+        {
+          "en": "A shopkeeper sweeps leaves from the doorway.",
+          "ko": "가게 주인이 출입구의 낙엽을 쓸고 있어요.",
+          "vi": "Chủ cửa hàng quét lá khỏi lối vào."
+        },
+        {
+          "en": "I ask a passerby which way leads to the park.",
+          "ko": "지나가는 사람에게 공원으로 가는 길을 물어요.",
+          "vi": "Tôi hỏi người qua đường lối nào đến công viên."
+        },
+        {
+          "en": "The signal changes, and people cross together.",
+          "ko": "신호가 바뀌자 사람들이 함께 길을 건너요.",
+          "vi": "Đèn tín hiệu đổi màu và mọi người cùng qua đường."
+        },
+        {
+          "en": "A delivery worker wheels a cart past the cafe.",
+          "ko": "배달원이 카페 앞을 지나 수레를 끌고 가요.",
+          "vi": "Nhân viên giao hàng đẩy xe qua quán cà phê."
+        },
+        {
+          "en": "I reach the entrance and check the street name.",
+          "ko": "입구에 도착해 거리 이름을 확인해요.",
+          "vi": "Tôi đến lối vào và xem tên con phố."
+        }
+      ]
+    },
+    "scene-rail": {
+      "order": [
+        0,
+        5,
+        1,
+        2,
+        7,
+        6,
+        8,
+        3,
+        9,
+        10,
+        4
+      ],
+      "lines": [
+        {
+          "en": "I keep my ticket in a pocket near my phone.",
+          "ko": "표를 휴대전화 가까운 주머니에 넣어 둬요.",
+          "vi": "Tôi cất vé trong túi gần điện thoại."
+        },
+        {
+          "en": "A station worker helps me lift my suitcase.",
+          "ko": "역 직원이 제 여행 가방을 들어 주어요.",
+          "vi": "Nhân viên nhà ga giúp tôi nhấc va li."
+        },
+        {
+          "en": "The platform is quiet while we wait for boarding.",
+          "ko": "승차를 기다리는 동안 승강장은 조용해요.",
+          "vi": "Sân ga yên tĩnh khi chúng tôi chờ lên tàu."
+        },
+        {
+          "en": "I let an older passenger take the closer seat.",
+          "ko": "연세가 많은 승객에게 가까운 자리를 양보해요.",
+          "vi": "Tôi nhường ghế gần hơn cho hành khách lớn tuổi."
+        },
+        {
+          "en": "The train moves gently as the doors close behind us.",
+          "ko": "문이 닫힌 뒤 기차가 부드럽게 움직여요.",
+          "vi": "Tàu chuyển bánh nhẹ nhàng khi cửa đóng lại."
+        },
+        {
+          "en": "I gather my bag before our station arrives.",
+          "ko": "우리 역에 도착하기 전에 가방을 챙겨요.",
+          "vi": "Tôi thu dọn túi trước khi tàu đến ga của mình."
+        }
+      ]
+    },
+    "scene-flight": {
+      "order": [
+        0,
+        5,
+        1,
+        6,
+        7,
+        2,
+        8,
+        9,
+        3,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I place my passport in the front pocket of my bag.",
+          "ko": "여권을 가방 앞주머니에 넣어 두어요.",
+          "vi": "Tôi để hộ chiếu vào ngăn trước của túi."
+        },
+        {
+          "en": "The clerk smiles and explains where to line up.",
+          "ko": "직원이 웃으며 어디에 줄을 서야 하는지 알려 줘요.",
+          "vi": "Nhân viên mỉm cười và chỉ chỗ xếp hàng."
+        },
+        {
+          "en": "I buy a bottle of water near the boarding gate.",
+          "ko": "탑승구 근처에서 생수 한 병을 사요.",
+          "vi": "Tôi mua một chai nước gần cửa lên máy bay."
+        },
+        {
+          "en": "The crew asks us to keep the aisle clear.",
+          "ko": "승무원이 통로를 비워 달라고 부탁해요.",
+          "vi": "Tiếp viên nhờ chúng tôi giữ lối đi thông thoáng."
+        },
+        {
+          "en": "I fasten my belt and place my bag under the seat.",
+          "ko": "벨트를 매고 가방을 좌석 아래에 넣어요.",
+          "vi": "Tôi thắt dây an toàn và để túi dưới ghế."
+        },
+        {
+          "en": "We land safely, and I thank the crew on my way out.",
+          "ko": "무사히 착륙한 뒤 나가면서 승무원께 감사해요.",
+          "vi": "Máy bay hạ cánh an toàn, tôi cảm ơn phi hành đoàn."
+        }
+      ]
+    },
+    "scene-hotel": {
+      "order": [
+        0,
+        5,
+        1,
+        6,
+        2,
+        3,
+        7,
+        4,
+        8,
+        9,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I ask the receptionist when breakfast is served.",
+          "ko": "아침 식사는 몇 시에 제공되는지 직원에게 물어요.",
+          "vi": "Tôi hỏi nhân viên lễ tân giờ phục vụ bữa sáng."
+        },
+        {
+          "en": "The key card opens the door on my first try.",
+          "ko": "카드키로 첫 번째 시도에 문을 열어요.",
+          "vi": "Thẻ từ mở cửa ngay lần đầu tôi thử."
+        },
+        {
+          "en": "I open the curtains to let in the morning light.",
+          "ko": "아침 햇살이 들어오도록 커튼을 열어요.",
+          "vi": "Tôi kéo rèm để đón ánh nắng buổi sáng."
+        },
+        {
+          "en": "A housekeeper leaves fresh towels by the sink.",
+          "ko": "객실 직원이 세면대 옆에 깨끗한 수건을 두어요.",
+          "vi": "Nhân viên buồng phòng để khăn sạch cạnh bồn rửa."
+        },
+        {
+          "en": "I ask the desk for directions to a nearby cafe.",
+          "ko": "근처 카페로 가는 길을 프런트에 물어봐요.",
+          "vi": "Tôi hỏi quầy lễ tân đường đến quán cà phê gần đây."
+        },
+        {
+          "en": "Before leaving, I check the room for my charger.",
+          "ko": "나가기 전에 충전기를 두고 왔는지 확인해요.",
+          "vi": "Trước khi đi, tôi kiểm tra xem có quên bộ sạc không."
+        }
+      ]
+    },
+    "scene-shore": {
+      "order": [
+        0,
+        5,
+        1,
+        7,
+        2,
+        9,
+        3,
+        8,
+        4,
+        6,
+        10
+      ],
+      "lines": [
+        {
+          "en": "We spread a blanket near the dunes for lunch.",
+          "ko": "점심을 먹으려고 모래 언덕 근처에 담요를 펴요.",
+          "vi": "Chúng tôi trải chăn gần đụn cát để ăn trưa."
+        },
+        {
+          "en": "I shake the sand from my sandals by the path.",
+          "ko": "길가에서 샌들에 묻은 모래를 털어 내요.",
+          "vi": "Tôi giũ cát khỏi dép bên lối đi."
+        },
+        {
+          "en": "A child builds a small tower with damp sand.",
+          "ko": "아이가 젖은 모래로 작은 탑을 만들어요.",
+          "vi": "Một em nhỏ xây tháp nhỏ bằng cát ướt."
+        },
+        {
+          "en": "We keep our food covered when the gulls come near.",
+          "ko": "갈매기가 가까이 오면 음식을 덮어 두어요.",
+          "vi": "Chúng tôi đậy thức ăn khi mòng biển đến gần."
+        },
+        {
+          "en": "The water feels cold, so I stay near the edge.",
+          "ko": "물이 차가워서 저는 가장자리 가까이 있어요.",
+          "vi": "Nước lạnh nên tôi ở gần mép bờ."
+        },
+        {
+          "en": "We leave the beach clean before heading home.",
+          "ko": "집으로 가기 전에 해변을 깨끗이 정리해요.",
+          "vi": "Chúng tôi dọn sạch bãi biển trước khi về nhà."
+        }
+      ]
+    },
+    "scene-camp": {
+      "order": [
+        0,
+        1,
+        2,
+        5,
+        3,
+        6,
+        7,
+        8,
+        4,
+        9,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I choose a flat place to spread my sleeping bag.",
+          "ko": "침낭을 펼칠 평평한 자리를 골라요.",
+          "vi": "Tôi chọn chỗ bằng phẳng để trải túi ngủ."
+        },
+        {
+          "en": "We keep our food sealed inside a storage box.",
+          "ko": "음식은 보관함 안에 밀봉해서 넣어 둬요.",
+          "vi": "Chúng tôi cất thức ăn kín trong hộp bảo quản."
+        },
+        {
+          "en": "A kettle warms on the fire while we talk.",
+          "ko": "우리가 이야기하는 동안 주전자가 불 위에서 데워져요.",
+          "vi": "Ấm nước nóng lên trên lửa khi chúng tôi trò chuyện."
+        },
+        {
+          "en": "I hang a lantern where everyone can see it.",
+          "ko": "모두가 볼 수 있는 곳에 랜턴을 걸어 둬요.",
+          "vi": "Tôi treo đèn lồng ở nơi mọi người đều thấy."
+        },
+        {
+          "en": "We listen to the quiet forest before going to bed.",
+          "ko": "잠자리에 들기 전에 조용한 숲의 소리를 들어요.",
+          "vi": "Chúng tôi lắng nghe khu rừng yên tĩnh trước khi ngủ."
+        },
+        {
+          "en": "In the morning, I fold the tent and pack carefully.",
+          "ko": "아침에 텐트를 접고 짐을 꼼꼼히 챙겨요.",
+          "vi": "Buổi sáng, tôi gấp lều và thu dọn cẩn thận."
+        }
+      ]
+    },
+    "scene-animals": {
+      "order": [
+        0,
+        5,
+        1,
+        2,
+        6,
+        7,
+        3,
+        8,
+        4,
+        9,
+        10
+      ],
+      "lines": [
+        {
+          "en": "The farmer fills a bucket with clean drinking water.",
+          "ko": "농부가 깨끗한 식수를 양동이에 채워요.",
+          "vi": "Người nông dân đổ nước uống sạch vào xô."
+        },
+        {
+          "en": "A young calf stays close to its mother in the stall.",
+          "ko": "어린 송아지가 우리에서 어미 곁에 머물러요.",
+          "vi": "Bê con ở gần mẹ trong chuồng."
+        },
+        {
+          "en": "I close the gate after carrying feed inside.",
+          "ko": "사료를 안으로 옮긴 뒤 문을 닫아요.",
+          "vi": "Tôi đóng cổng sau khi mang thức ăn vào."
+        },
+        {
+          "en": "The ducks paddle across the pond in a small group.",
+          "ko": "오리들이 작은 무리를 지어 연못을 헤엄쳐요.",
+          "vi": "Đàn vịt nhỏ bơi qua ao."
+        },
+        {
+          "en": "A rooster calls while the morning chores begin.",
+          "ko": "아침 일을 시작할 때 수탉이 울어요.",
+          "vi": "Gà trống gáy khi công việc buổi sáng bắt đầu."
+        },
+        {
+          "en": "We leave the animals resting in the shade.",
+          "ko": "동물들이 그늘에서 쉬도록 두고 나와요.",
+          "vi": "Chúng tôi để các con vật nghỉ trong bóng râm."
+        }
+      ]
+    },
+    "scene-pets": {
+      "order": [
+        0,
+        5,
+        1,
+        9,
+        2,
+        3,
+        6,
+        7,
+        4,
+        8,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I fill the water bowl before taking the dog outside.",
+          "ko": "강아지를 데리고 나가기 전에 물그릇을 채워요.",
+          "vi": "Tôi đổ đầy bát nước trước khi dắt chó ra ngoài."
+        },
+        {
+          "en": "My puppy sits patiently while I brush his coat.",
+          "ko": "강아지가 얌전히 앉아 제가 털을 빗겨요.",
+          "vi": "Chú chó con ngồi ngoan khi tôi chải lông."
+        },
+        {
+          "en": "The kitten stretches and curls up beside the window.",
+          "ko": "아기 고양이가 기지개를 켜고 창가에 웅크려요.",
+          "vi": "Mèo con vươn mình rồi cuộn tròn bên cửa sổ."
+        },
+        {
+          "en": "I put the toy away so no one will trip on it.",
+          "ko": "누구도 걸려 넘어지지 않도록 장난감을 치워요.",
+          "vi": "Tôi cất đồ chơi để không ai vấp phải."
+        },
+        {
+          "en": "The dog waits calmly while I open the garden gate.",
+          "ko": "제가 정원 문을 여는 동안 개가 차분히 기다려요.",
+          "vi": "Chú chó bình tĩnh chờ khi tôi mở cổng vườn."
+        },
+        {
+          "en": "After our walk, I wipe the mud from his paws.",
+          "ko": "산책을 마친 뒤 발에 묻은 진흙을 닦아 줘요.",
+          "vi": "Sau khi đi dạo, tôi lau bùn trên chân chú chó."
+        }
+      ]
+    },
+    "scene-weatherdesk": {
+      "order": [
+        0,
+        1,
+        7,
+        6,
+        5,
+        2,
+        3,
+        4,
+        9,
+        8,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I close the window before the strong wind arrives.",
+          "ko": "강한 바람이 오기 전에 창문을 닫아요.",
+          "vi": "Tôi đóng cửa sổ trước khi gió mạnh đến."
+        },
+        {
+          "en": "We bring the dry clothes inside before the rain.",
+          "ko": "비가 오기 전에 마른 옷을 안으로 들여와요.",
+          "vi": "Chúng tôi mang quần áo khô vào nhà trước cơn mưa."
+        },
+        {
+          "en": "The warm air makes the windows look misty.",
+          "ko": "따뜻한 공기 때문에 창문에 김이 서려요.",
+          "vi": "Không khí ấm làm cửa kính mờ hơi nước."
+        },
+        {
+          "en": "I wear a light jacket when the breeze turns cool.",
+          "ko": "바람이 서늘해지면 얇은 재킷을 입어요.",
+          "vi": "Tôi mặc áo khoác nhẹ khi gió trở lạnh."
+        },
+        {
+          "en": "After the storm, puddles shine along the quiet road.",
+          "ko": "폭풍이 지나간 뒤 조용한 길에 물웅덩이가 빛나요.",
+          "vi": "Sau cơn bão, vũng nước lấp lánh dọc con đường yên ắng."
+        },
+        {
+          "en": "I check the sky again before planning our walk.",
+          "ko": "산책을 계획하기 전에 하늘을 다시 살펴봐요.",
+          "vi": "Tôi xem lại bầu trời trước khi lên kế hoạch đi dạo."
+        }
+      ]
+    },
+    "scene-seasons": {
+      "order": [
+        0,
+        1,
+        5,
+        6,
+        2,
+        7,
+        3,
+        10,
+        8,
+        9,
+        4
+      ],
+      "lines": [
+        {
+          "en": "I water the young plant when the soil feels dry.",
+          "ko": "흙이 마르면 어린 식물에 물을 줘요.",
+          "vi": "Tôi tưới cây non khi đất có vẻ khô."
+        },
+        {
+          "en": "Warm days bring new colors to the garden beds.",
+          "ko": "따뜻한 날이 오면 화단에 새 빛깔이 더해져요.",
+          "vi": "Ngày ấm áp mang màu sắc mới đến luống hoa."
+        },
+        {
+          "en": "We pick ripe fruit and share it after lunch.",
+          "ko": "잘 익은 과일을 따서 점심 뒤에 나눠 먹어요.",
+          "vi": "Chúng tôi hái quả chín và cùng ăn sau bữa trưa."
+        },
+        {
+          "en": "Cool evenings remind me to bring a warmer coat.",
+          "ko": "저녁이 서늘해지면 더 따뜻한 외투를 챙겨요.",
+          "vi": "Tối trời mát nhắc tôi mang áo ấm hơn."
+        },
+        {
+          "en": "The birds gather before the first frost arrives.",
+          "ko": "첫서리가 내리기 전에 새들이 모여들어요.",
+          "vi": "Đàn chim tụ lại trước khi đợt sương giá đầu tiên đến."
+        },
+        {
+          "en": "I sweep fallen leaves from the garden path.",
+          "ko": "정원 길에 떨어진 낙엽을 쓸어 내요.",
+          "vi": "Tôi quét lá rụng khỏi lối đi trong vườn."
+        }
+      ]
+    },
+    "scene-post": {
+      "order": [
+        0,
+        6,
+        1,
+        9,
+        2,
+        7,
+        3,
+        8,
+        4,
+        5,
+        10
+      ],
+      "lines": [
+        {
+          "en": "My cousin asks whether the letter arrived safely.",
+          "ko": "사촌은 편지가 무사히 도착했는지 물어요.",
+          "vi": "Em họ tôi hỏi lá thư đã đến an toàn chưa."
+        },
+        {
+          "en": "I choose a quiet place to write my reply.",
+          "ko": "답장을 쓰려고 조용한 곳을 골라요.",
+          "vi": "Tôi chọn một nơi yên tĩnh để viết thư hồi âm."
+        },
+        {
+          "en": "The ribbon keeps the gift box neatly closed.",
+          "ko": "리본이 선물 상자를 단단히 묶어 줘요.",
+          "vi": "Dải ruy băng giữ hộp quà đóng gọn gàng."
+        },
+        {
+          "en": "The clerk helps me prepare the parcel for travel.",
+          "ko": "직원이 소포를 보내도록 도와줘요.",
+          "vi": "Nhân viên giúp tôi chuẩn bị bưu kiện để gửi đi."
+        },
+        {
+          "en": "I check the address once more before sending it.",
+          "ko": "보내기 전에 주소를 한 번 더 확인해요.",
+          "vi": "Tôi kiểm tra địa chỉ thêm lần nữa trước khi gửi."
+        },
+        {
+          "en": "My cousin will enjoy opening the small package.",
+          "ko": "사촌은 작은 소포를 열며 기뻐할 거예요.",
+          "vi": "Em họ tôi sẽ vui khi mở gói quà nhỏ."
+        }
+      ]
+    },
+    "scene-bank": {
+      "order": [
+        0,
+        5,
+        6,
+        1,
+        2,
+        7,
+        3,
+        9,
+        4,
+        8,
+        10
+      ],
+      "lines": [
+        {
+          "en": "A few people are waiting quietly near the counter.",
+          "ko": "몇 사람이 창구 근처에서 조용히 기다려요.",
+          "vi": "Một vài người đang yên lặng chờ gần quầy."
+        },
+        {
+          "en": "I check my wallet before speaking with the teller.",
+          "ko": "직원과 이야기하기 전에 지갑을 확인해요.",
+          "vi": "Tôi kiểm tra ví trước khi nói chuyện với giao dịch viên."
+        },
+        {
+          "en": "The teller explains each part of the account form.",
+          "ko": "직원이 계좌 양식의 각 항목을 설명해 줘요.",
+          "vi": "Giao dịch viên giải thích từng mục trên mẫu tài khoản."
+        },
+        {
+          "en": "I ask politely when the payment will be recorded.",
+          "ko": "납부 내역이 언제 기록되는지 정중히 물어요.",
+          "vi": "Tôi lịch sự hỏi khi nào khoản thanh toán được ghi nhận."
+        },
+        {
+          "en": "A clear signature helps the bank process the form.",
+          "ko": "서명이 분명하면 은행이 양식을 처리하기 쉬워요.",
+          "vi": "Chữ ký rõ ràng giúp ngân hàng xử lý mẫu đơn."
+        },
+        {
+          "en": "I put the receipt away before leaving the branch.",
+          "ko": "지점을 나서기 전에 영수증을 챙겨요.",
+          "vi": "Tôi cất biên lai trước khi rời khỏi chi nhánh."
+        }
+      ]
+    },
+    "scene-office": {
+      "order": [
+        0,
+        5,
+        1,
+        6,
+        2,
+        7,
+        8,
+        3,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "Everyone arrives on time for the morning meeting.",
+          "ko": "모두 아침 회의에 제시간에 도착해요.",
+          "vi": "Mọi người đến đúng giờ cho cuộc họp buổi sáng."
+        },
+        {
+          "en": "I open the report and review the latest notes.",
+          "ko": "보고서를 열어 최근 메모를 살펴봐요.",
+          "vi": "Tôi mở báo cáo và xem lại các ghi chú mới nhất."
+        },
+        {
+          "en": "My colleague asks me to explain one section.",
+          "ko": "동료가 한 부분을 설명해 달라고 부탁해요.",
+          "vi": "Đồng nghiệp nhờ tôi giải thích một phần."
+        },
+        {
+          "en": "We share ideas and agree on the next steps.",
+          "ko": "우리는 의견을 나누고 다음 단계를 정해요.",
+          "vi": "Chúng tôi chia sẻ ý tưởng và thống nhất các bước tiếp theo."
+        },
+        {
+          "en": "The manager gives each person a clear task.",
+          "ko": "관리자는 모두에게 분명한 일을 맡겨요.",
+          "vi": "Quản lý giao cho mỗi người một nhiệm vụ rõ ràng."
+        },
+        {
+          "en": "I send the meeting notes to the whole team.",
+          "ko": "회의 메모를 팀 전체에 보내요.",
+          "vi": "Tôi gửi ghi chú cuộc họp cho cả nhóm."
+        }
+      ]
+    },
+    "scene-online": {
+      "order": [
+        0,
+        5,
+        1,
+        2,
+        6,
+        3,
+        7,
+        8,
+        4,
+        10,
+        9
+      ],
+      "lines": [
+        {
+          "en": "I place the tablet where the signal is strong.",
+          "ko": "신호가 잘 잡히는 곳에 태블릿을 놓아요.",
+          "vi": "Tôi đặt máy tính bảng ở nơi có tín hiệu mạnh."
+        },
+        {
+          "en": "My uncle joins the call after a short delay.",
+          "ko": "삼촌은 잠시 뒤 통화에 참여해요.",
+          "vi": "Chú tôi tham gia cuộc gọi hơi muộn."
+        },
+        {
+          "en": "I can hear his voice clearly through the speakers.",
+          "ko": "스피커로 삼촌 목소리가 또렷하게 들려요.",
+          "vi": "Tôi nghe rõ giọng chú qua loa."
+        },
+        {
+          "en": "He tells me about the photo from his trip.",
+          "ko": "삼촌은 여행에서 찍은 사진 이야기를 해요.",
+          "vi": "Chú kể cho tôi nghe về bức ảnh trong chuyến đi."
+        },
+        {
+          "en": "We smile and catch up before the evening ends.",
+          "ko": "저녁이 끝나기 전에 웃으며 안부를 나눠요.",
+          "vi": "Chúng tôi mỉm cười và hỏi thăm nhau trước khi tối muộn."
+        },
+        {
+          "en": "I save the picture so I can view it later.",
+          "ko": "나중에 보려고 사진을 저장해 둬요.",
+          "vi": "Tôi lưu bức ảnh để có thể xem lại sau."
+        }
+      ]
+    },
+    "scene-bookshop": {
+      "order": [
+        0,
+        5,
+        1,
+        7,
+        6,
+        2,
+        8,
+        3,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I browse the shelves until one story catches my eye.",
+          "ko": "눈길을 끄는 이야기를 찾을 때까지 서가를 둘러봐요.",
+          "vi": "Tôi xem các kệ sách cho đến khi một câu chuyện thu hút sự chú ý."
+        },
+        {
+          "en": "The author writes about a brave young traveler.",
+          "ko": "작가는 용감한 젊은 여행자에 대해 써요.",
+          "vi": "Tác giả viết về một lữ khách trẻ dũng cảm."
+        },
+        {
+          "en": "The map on the cover looks old and mysterious.",
+          "ko": "표지의 지도는 오래되고 신비로워 보여요.",
+          "vi": "Tấm bản đồ trên bìa trông cũ và bí ẩn."
+        },
+        {
+          "en": "I read a few pages before choosing the book.",
+          "ko": "책을 고르기 전에 몇 쪽을 읽어 봐요.",
+          "vi": "Tôi đọc vài trang trước khi chọn cuốn sách."
+        },
+        {
+          "en": "The shop assistant recommends another quiet story.",
+          "ko": "점원이 잔잔한 이야기 한 권을 더 추천해요.",
+          "vi": "Nhân viên cửa hàng giới thiệu thêm một truyện nhẹ nhàng."
+        },
+        {
+          "en": "I carry my new book home in a paper bag.",
+          "ko": "새 책을 종이봉투에 담아 집으로 가져가요.",
+          "vi": "Tôi mang cuốn sách mới về nhà trong túi giấy."
+        }
+      ]
+    },
+    "scene-clinic": {
+      "order": [
+        0,
+        1,
+        5,
+        6,
+        2,
+        7,
+        3,
+        8,
+        4,
+        10,
+        9
+      ],
+      "lines": [
+        {
+          "en": "The nurse listens carefully while I describe my symptoms.",
+          "ko": "간호사는 증상을 말하는 동안 주의 깊게 들어요.",
+          "vi": "Y tá lắng nghe kỹ khi tôi mô tả triệu chứng."
+        },
+        {
+          "en": "I tell the doctor when the sore throat began.",
+          "ko": "목이 아프기 시작한 때를 의사에게 말해요.",
+          "vi": "Tôi nói với bác sĩ khi nào cơn đau họng bắt đầu."
+        },
+        {
+          "en": "The doctor says I should rest and drink warm water.",
+          "ko": "의사는 쉬면서 따뜻한 물을 마시라고 해요.",
+          "vi": "Bác sĩ dặn tôi nghỉ ngơi và uống nước ấm."
+        },
+        {
+          "en": "I ask the pharmacist how to take the medicine.",
+          "ko": "약사에게 약을 어떻게 먹는지 물어봐요.",
+          "vi": "Tôi hỏi dược sĩ cách uống thuốc."
+        },
+        {
+          "en": "A calm evening at home helps me feel better.",
+          "ko": "집에서 편안히 저녁을 보내면 몸이 나아져요.",
+          "vi": "Một buổi tối yên bình ở nhà giúp tôi thấy khỏe hơn."
+        },
+        {
+          "en": "I keep the next appointment on my calendar.",
+          "ko": "다음 진료 일정을 달력에 적어 둬요.",
+          "vi": "Tôi ghi lịch hẹn tiếp theo vào lịch."
+        }
+      ]
+    },
+    "scene-laundry": {
+      "order": [
+        0,
+        5,
+        1,
+        6,
+        2,
+        7,
+        3,
+        8,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I check every pocket before washing the clothes.",
+          "ko": "빨래하기 전에 주머니를 모두 확인해요.",
+          "vi": "Tôi kiểm tra mọi túi áo quần trước khi giặt."
+        },
+        {
+          "en": "The gentle setting is right for my cotton shirt.",
+          "ko": "부드러운 코스는 면 셔츠에 잘 맞아요.",
+          "vi": "Chế độ giặt nhẹ phù hợp với áo sơ mi cotton."
+        },
+        {
+          "en": "I add detergent and close the machine door.",
+          "ko": "세제를 넣고 세탁기 문을 닫아요.",
+          "vi": "Tôi cho bột giặt vào rồi đóng cửa máy."
+        },
+        {
+          "en": "The clean sheets feel fresh in the afternoon breeze.",
+          "ko": "깨끗한 시트가 오후 바람에 산뜻하게 말라요.",
+          "vi": "Ga sạch khô thơm tho trong làn gió chiều."
+        },
+        {
+          "en": "I match each sock before putting it away.",
+          "ko": "양말을 짝지어 서랍에 넣어요.",
+          "vi": "Tôi ghép từng chiếc tất thành đôi rồi cất đi."
+        },
+        {
+          "en": "The iron is cool before I store it safely.",
+          "ko": "다리미가 식은 뒤 안전하게 보관해요.",
+          "vi": "Tôi cất bàn ủi vào chỗ an toàn sau khi nó nguội."
+        }
+      ]
+    },
+    "scene-repair": {
+      "order": [
+        5,
+        0,
+        1,
+        7,
+        2,
+        3,
+        8,
+        6,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I clear the floor before starting the small repair.",
+          "ko": "간단한 수리를 시작하기 전에 바닥을 치워요.",
+          "vi": "Tôi dọn sàn trước khi bắt đầu sửa chữa nhỏ."
+        },
+        {
+          "en": "My father checks that the shelf is firmly attached.",
+          "ko": "아버지는 선반이 단단히 고정됐는지 확인해요.",
+          "vi": "Bố kiểm tra xem kệ đã được gắn chắc chưa."
+        },
+        {
+          "en": "I measure the board again to make sure it fits.",
+          "ko": "판자가 맞는지 다시 길이를 재요.",
+          "vi": "Tôi đo lại tấm ván để chắc rằng nó vừa."
+        },
+        {
+          "en": "We take turns holding the pieces in place.",
+          "ko": "우리는 부품을 잡아 주는 일을 번갈아 해요.",
+          "vi": "Chúng tôi thay phiên giữ các mảnh đúng vị trí."
+        },
+        {
+          "en": "The new shelf looks level against the wall.",
+          "ko": "새 선반이 벽에 반듯하게 놓였어요.",
+          "vi": "Chiếc kệ mới trông cân bằng sát tường."
+        },
+        {
+          "en": "I put the tools back when the job is finished.",
+          "ko": "작업이 끝나면 도구를 제자리에 돌려놔요.",
+          "vi": "Tôi cất dụng cụ lại chỗ cũ khi xong việc."
+        }
+      ]
+    },
+    "scene-calendar": {
+      "order": [
+        5,
+        0,
+        1,
+        6,
+        2,
+        7,
+        3,
+        8,
+        4,
+        9,
+        10
+      ],
+      "lines": [
+        {
+          "en": "I check the calendar before planning the week.",
+          "ko": "한 주를 계획하기 전에 달력을 확인해요.",
+          "vi": "Tôi xem lịch trước khi lên kế hoạch cho tuần."
+        },
+        {
+          "en": "My class leaves enough time for evening practice.",
+          "ko": "수업 후 저녁 연습을 할 시간이 충분해요.",
+          "vi": "Lớp học chừa đủ thời gian để luyện tập buổi tối."
+        },
+        {
+          "en": "I keep Friday afternoon free for a quiet walk.",
+          "ko": "금요일 오후는 여유롭게 산책하려고 비워 둬요.",
+          "vi": "Tôi để trống chiều thứ Sáu để thong thả đi dạo."
+        },
+        {
+          "en": "Saturday morning is a good time to rest.",
+          "ko": "토요일 아침은 쉬기에 좋은 시간이에요.",
+          "vi": "Sáng thứ Bảy là thời gian thích hợp để nghỉ ngơi."
+        },
+        {
+          "en": "On Sunday I prepare my bag for the new week.",
+          "ko": "일요일에는 새 주를 위해 가방을 준비해요.",
+          "vi": "Vào Chủ nhật, tôi chuẩn bị túi cho tuần mới."
+        },
+        {
+          "en": "A small note helps me remember each plan.",
+          "ko": "짧은 메모가 계획을 기억하는 데 도움이 돼요.",
+          "vi": "Một ghi chú ngắn giúp tôi nhớ từng kế hoạch."
+        }
+      ]
+    },
+    "scene-family": {
+      "order": [
+        0,
+        5,
+        1,
+        6,
+        2,
+        7,
+        3,
+        8,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "My mother tells me who is in each photograph.",
+          "ko": "어머니는 사진마다 누가 있는지 알려 주세요.",
+          "vi": "Mẹ kể cho tôi biết ai có mặt trong từng bức ảnh."
+        },
+        {
+          "en": "My grandparents smile beside the baby in the album.",
+          "ko": "조부모님은 앨범 속 아기 곁에서 웃고 계세요.",
+          "vi": "Ông bà mỉm cười bên em bé trong album."
+        },
+        {
+          "en": "My aunt remembers that happy family wedding.",
+          "ko": "이모는 그 즐거운 가족 결혼식을 기억해요.",
+          "vi": "Dì tôi nhớ đám cưới gia đình vui vẻ ấy."
+        },
+        {
+          "en": "My cousin points out a familiar face near the door.",
+          "ko": "사촌이 문 근처의 낯익은 얼굴을 가리켜요.",
+          "vi": "Em họ tôi chỉ một gương mặt quen gần cửa."
+        },
+        {
+          "en": "We share stories while turning the album pages.",
+          "ko": "앨범을 넘기며 서로 이야기를 나눠요.",
+          "vi": "Chúng tôi kể chuyện cho nhau khi lật từng trang album."
+        },
+        {
+          "en": "I place the album back on the living room shelf.",
+          "ko": "앨범을 거실 선반에 다시 올려놔요.",
+          "vi": "Tôi đặt album lại lên kệ phòng khách."
+        }
+      ]
+    },
+    "scene-theater": {
+      "order": [
+        0,
+        5,
+        1,
+        6,
+        2,
+        7,
+        3,
+        8,
+        9,
+        4,
+        10
+      ],
+      "lines": [
+        {
+          "en": "We find our seats before the curtain rises.",
+          "ko": "막이 오르기 전에 자리를 찾아 앉아요.",
+          "vi": "Chúng tôi tìm chỗ ngồi trước khi màn mở."
+        },
+        {
+          "en": "The actor speaks clearly from the center of the stage.",
+          "ko": "배우가 무대 한가운데서 또렷하게 말해요.",
+          "vi": "Diễn viên nói rõ ràng từ giữa sân khấu."
+        },
+        {
+          "en": "The audience laughs together at the clever joke.",
+          "ko": "관객들은 재치 있는 농담에 함께 웃어요.",
+          "vi": "Khán giả cùng cười trước câu đùa dí dỏm."
+        },
+        {
+          "en": "The story keeps everyone interested until the end.",
+          "ko": "이야기는 끝까지 모두의 관심을 끌어요.",
+          "vi": "Câu chuyện khiến mọi người thích thú đến cuối."
+        },
+        {
+          "en": "The lights fade as the final scene comes to a close.",
+          "ko": "마지막 장면이 끝나자 조명이 어두워져요.",
+          "vi": "Đèn mờ dần khi cảnh cuối khép lại."
+        },
+        {
+          "en": "We applaud the cast before leaving the theater.",
+          "ko": "극장을 나서기 전에 출연진에게 박수를 보내요.",
+          "vi": "Chúng tôi vỗ tay tán thưởng đoàn diễn trước khi rời rạp."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,311 @@
+KEY,en,vi
+_HOME_TITLE,TypeRabbit,TypeRabbit
+_HOME_QUICK_START,Quick Start,Bắt đầu nhanh
+_HOME_TODAY_ASSIGNMENT,Today's Assignment,Bài tập hôm nay
+_HOME_TOTAL_SESSIONS,Sessions Completed,Số buổi hoàn thành
+_HOME_TOTAL_WORDS,Words Typed,Số từ đã gõ
+_STREAK_LABEL,Day Streak,Ngày liên tiếp
+_STREAK_DAYS,days,ngày
+_SESSION_COMPLETE,Session Complete!,Hoàn thành buổi học!
+_SESSION_NEXT_LEVEL,Next Level,Cấp tiếp theo
+_SESSION_HOME,Home,Trang chủ
+_SESSION_TIME_TAKEN,Time Taken,Thời gian
+_SESSION_MISTAKES,Mistakes,Lỗi
+_SESSION_SPEAK,Speak,Phát âm
+_SESSION_MENU,Menu,Thực đơn
+_SESSION_QUIT,Quit Lesson,Thoát bài học
+_SESSION_TYPE_FROM_HERE,Type from here,Gõ từ đây
+_SESSION_ESTIMATED,Estimated,Ước tính
+_BADGE_PERFECT,Perfect!,Hoàn hảo!
+_BADGE_COMPLETE_TIME,Speed Demon!,Tốc độ ánh sáng!
+_LEVELS_TITLE,Levels,Các cấp độ
+_LEVELS_CONGRATS,Congratulations! You've completed all levels!,Chúc mừng! Bạn đã hoàn thành tất cả các cấp độ!
+_LEVELS_ENDLESS_MODE,Endless Mode,Chế độ vô tận
+_LEVELS_PICK_LEVEL,Pick a Level,Chọn cấp độ
+_LEVELS_DIFFICULTY_LETTERS,Letters,Chữ cái
+_LEVELS_DIFFICULTY_WORDS,Words,Từ vựng
+_LEVELS_DIFFICULTY_ONE_SENTENCE,One Sentence,Một câu
+_LEVELS_DIFFICULTY_SHORT_PARAGRAPH,Short Paragraph,Đoạn ngắn
+_LEVELS_DIFFICULTY_MEDIUM_PARAGRAPH,Medium Paragraph,Đoạn vừa
+_LEVELS_DIFFICULTY_LONG_PARAGRAPH,Long Paragraph,Đoạn dài
+_INTRO_TITLE,Welcome to TypeRabbit 🐇,Chào mừng đến với TypeRabbit 🐇
+_INTRO_SELECT_LANGUAGE,Choose your practice language,Chọn ngôn ngữ luyện tập
+_INTRO_NOTIFICATIONS_PROMPT,Get daily reminders to keep your streak alive!,Nhận nhắc nhở hàng ngày để duy trì chuỗi ngày!
+_INTRO_ALLOW_NOTIFICATIONS,Allow Notifications,Cho phép thông báo
+_INTRO_SKIP_NOTIFICATIONS,Maybe Later,Để sau
+_INTRO_GET_STARTED,Get Started,Bắt đầu
+_SETTINGS_TITLE,Settings,Cài đặt
+_SETTINGS_FONT_SIZE,Font Size,Cỡ chữ
+_SETTINGS_APP_BADGE,App Badge (Streak Count),Huy hiệu ứng dụng (Chuỗi ngày)
+_SETTINGS_VIBRATION,Vibration,Rung
+_SETTINGS_NOTIFICATIONS,Daily Reminders,Nhắc nhở hàng ngày
+_SETTINGS_NOTIFICATION_TIME,Reminder Time,Giờ nhắc nhở
+_SETTINGS_UI_LANGUAGE,App language,Giao diện
+_SETTINGS_PRACTICE_LANGUAGE,Practice Language,Ngôn ngữ luyện tập
+_SETTINGS_SOUND_EFFECTS,Sound,Âm thanh
+_SETTINGS_SPEAK_ON_SELECT,Speak on Word Select,Phát âm khi chọn từ
+_SUBSCRIPTION_TITLE,Unlock Unlimited Practice,Mở khóa luyện tập không giới hạn
+_SUBSCRIPTION_BENEFIT,Subscribe to complete unlimited levels every day and never lose your momentum!,Đăng ký để hoàn thành không giới hạn cấp độ mỗi ngày và không bao giờ mất đà!
+_SUBSCRIPTION_SUBSCRIBE,Subscribe Now,Đăng ký ngay
+_SUBSCRIPTION_MAYBE_LATER,Maybe Later,Để sau
+_SUBSCRIPTION_DAILY_LIMIT,You've reached today's free limit. Come back tomorrow or subscribe for unlimited access!,Bạn đã đạt giới hạn miễn phí hôm nay. Quay lại ngày mai hoặc đăng ký để truy cập không giới hạn!
+_NOTIF_MSG_1,Your keyboard misses you 🐇,Bàn phím nhớ bạn lắm 🐇
+_NOTIF_MSG_2,The rabbit is waiting... don't leave it hanging 🥕,Chú thỏ đang chờ... đừng bỏ nó nhé 🥕
+_NOTIF_MSG_3,One paragraph a day keeps the typos away 🌿,Một đoạn văn mỗi ngày giúp bạn gõ không sai 🌿
+_NOTIF_MSG_4,Your streak is lonely. Give it some company! 🔥,Chuỗi ngày của bạn đang cô đơn. Hãy đến với nó! 🔥
+_NOTIF_MSG_5,Even rabbits practice every day. You've got this! 🐇✨,Ngay cả thỏ cũng luyện tập mỗi ngày. Bạn làm được! 🐇✨
+_ERROR_STORAGE_UNAVAILABLE,Storage is unavailable. Your progress may not be saved.,Bộ nhớ không khả dụng. Tiến trình của bạn có thể không được lưu.
+_ERROR_CONTENT_UNAVAILABLE,Content unavailable. Using demo content.,Nội dung không khả dụng. Đang dùng nội dung demo.
+_ERROR_GENERIC,Something went wrong. Please try again.,Đã xảy ra lỗi. Vui lòng thử lại.
+_APP_TAGLINE,Master typing in a new language in under 30 days,Thành thạo gõ ngôn ngữ mới trong 30 ngày
+_APP_SHORT_DESCRIPTION,TypeRabbit - daily typing language that actually sticks,TypeRabbit - luyện gõ ngôn ngữ mỗi ngày và thực sự ghi nhớ
+_SUBSCRIPTION_TAGLINE,Join thousands mastering a new language,Cùng hàng nghìn người chinh phục ngôn ngữ mới
+_HOME_RECENT_STATS,Your Recent Stats,Thống kê gần đây
+_HOME_WEEKLY_CHARACTERS,Weekly Characters,Số ký tự tuần này
+_HOME_LIFETIME_STATS,Lifetime Stats,Thống kê toàn thời gian
+_BADGES_EARNED,Badges Earned,Huy hiệu đạt được
+_HOME_QUICK_START_SUBTITLE,Random content • Any difficulty,Nội dung ngẫu nhiên • Mọi độ khó
+_HOME_TODAY_ASSIGNMENT_SUBTITLE,Browse all levels,Xem tất cả cấp độ
+_J_WELCOME,Choose your app language,Chọn ngôn ngữ hiển thị
+_J_PRACTICE_LANGUAGE,Choose a practice language,Chọn ngôn ngữ để luyện gõ
+_J_CHOOSE_SECTION,Choose your level,Chọn cấp độ của bạn
+_J_STARTING_SECTION_LETTERS,Get to know the keyboard one key at a time. Recommended for beginners.,Làm quen với từng phím. Phù hợp cho người mới bắt đầu.
+_J_STARTING_SECTION_WORDS,Build muscle memory with short everyday words.,Gõ những từ ngắn quen thuộc để ngón tay nhớ vị trí các phím.
+_J_STARTING_SECTION_ONE_SENTENCE,Find your rhythm as you type full sentences with punctuation.,Tìm nhịp gõ của bạn qua những câu hoàn chỉnh có dấu câu.
+_J_STARTING_SECTION_SHORT_PARAGRAPH,Keep a steady pace through longer passages.,Giữ nhịp gõ đều khi luyện với những đoạn văn dài hơn.
+_J_CONTINUE,Continue,Tiếp tục
+_J_START_FIRST,Start first lesson,Bắt đầu bài đầu tiên
+_J_FIRST_HINT,Type the highlighted word. Press Space or Enter to continue.,Gõ từ được tô sáng. Nhấn phím cách hoặc Enter để tiếp tục.
+_J_TYPE_WORD,Type the current word,Gõ từ hiện tại
+_J_DAY,Day {n},Ngày {n}
+_J_START,Start lesson,Bắt đầu bài học
+_J_RESUME,Resume lesson,Tiếp tục bài học
+_J_REPLAY,Replay lesson,Luyện lại bài học
+_J_BACK_MAP,Back to map,Về bản đồ
+_J_NEXT,Next lesson,Bài tiếp theo
+_J_LESSON,Lesson {n},Bài {n}
+_J_MAP,Your practice path,Lộ trình luyện gõ
+_J_LIST,Show lesson list,Hiện danh sách bài học
+_J_SHOW_MAP,Show practice map,Hiện bản đồ luyện gõ
+_J_LOCKED,Locked,Chưa mở khóa
+_J_DONE,Completed,Đã hoàn thành
+_J_TODAY,Practiced today,Đã luyện hôm nay
+_J_PRACTICE_TODAY,Practice today,Luyện hôm nay
+_J_STREAK,Streak,Chuỗi ngày
+_J_BEST,Best streak: {n},Kỷ lục: {n}
+_J_DAYS,{n} days,{n} ngày
+_J_ONE_DAY,1 day,1 ngày
+_J_WORD,Word of the Day,Từ hôm nay
+_J_TYPE_DAILY,Start Practice,Bắt đầu luyện gõ 5 phút
+_J_LISTEN,Listen,Nghe phát âm
+_J_SET_REMINDER,Remind me to keep my streak,Nhắc tôi giữ chuỗi ngày
+_J_REMINDER_COPY,Ready for a word today?,Hôm nay bạn muốn gõ một từ không?
+_J_LATER,Maybe later,Để sau
+_J_REMINDER_DENIED,Notifications are off in system settings.,Thông báo đang tắt trong cài đặt hệ thống.
+_J_OPEN_SETTINGS,Open system settings,Mở cài đặt hệ thống
+_J_REMINDER_TIME,Reminder time,Giờ nhắc
+_J_REMINDER_ON,Daily reminder enabled,Đã bật lời nhắc hằng ngày
+_J_REMINDER_OFF,Daily reminder off,Đang tắt lời nhắc hằng ngày
+_J_FIRST_COMPLETE,First lesson complete,Đã hoàn thành bài đầu tiên
+_J_COMPLETE,Practice complete,Đã hoàn thành lượt luyện
+_J_WORDS,Words,Từ
+_J_SECONDS,Time,Thời gian
+_J_TRY_SAVE,We couldn’t save that yet. Please try again.,Chưa lưu được. Vui lòng thử lại.
+_J_RETRY_SAVE,Retry save,Thử lưu lại
+_J_AVAILABLE_TOMORROW,Available tomorrow,Có thể học vào ngày mai
+_J_ALLOWANCE,{n} new lessons left today,Hôm nay còn {n} bài học mới
+_J_UNLIMITED,Unlimited new lessons,Không giới hạn bài học mới
+_J_SUBSCRIPTION,Unlimited practice,Luyện không giới hạn
+_J_SUBSCRIPTION_COPY,Unlock unlimited new map lessons each day.,Mở khóa số bài học mới không giới hạn mỗi ngày.
+_J_SUBSCRIBE,Subscribe,Đăng ký
+_J_RESTORE,Restore purchases,Khôi phục giao dịch
+_J_STORE_UNAVAILABLE,The store is unavailable right now.,Hiện không thể kết nối cửa hàng.
+_J_SUBSCRIBED,Subscription active,Gói đăng ký đang hoạt động
+_J_PURCHASE_PENDING,Waiting for the store,Đang chờ cửa hàng
+_J_PRACTICE_OPTIONS,Practice options,Tùy chọn luyện gõ
+_J_KEYBOARD_HELP,Add Korean in your device’s keyboard settings. Use the globe or language key to switch to 한국어.,Thêm tiếng Hàn trong cài đặt bàn phím của thiết bị. Dùng phím quả địa cầu hoặc phím ngôn ngữ để chuyển sang 한국어.
+_J_COURSE_COMPLETE,Course complete,Đã hoàn thành khóa học
+_J_SWITCH_TRACK,Switch practice language,Đổi ngôn ngữ luyện gõ
+_J_CLOSE,Close,Đóng
+_J_PICK_TIME,Choose a reminder time,Chọn giờ nhắc
+_J_SETTINGS_REOPEN,Review settings,Xem cài đặt
+_J_PRONUNCIATION_UNAVAILABLE,Pronunciation is unavailable on this device.,Thiết bị này chưa hỗ trợ phát âm.
+_J_HISTORY,Practice history,Lịch sử luyện gõ
+_J_PROGRESS,Progress,Tiến độ
+_J_PRACTICE_ANOTHER,Practice again,Luyện lại
+_J_SHOW_DAY,{n} of {total} words,{n} trên {total} từ
+_J_LEVEL,Lv.{n},Lv.{n}
+_J_SENTENCES,Sentences,Câu
+_J_PARAGRAPHS,Paragraphs,Đoạn văn
+_J_PREVIOUS_FIRST,Practice previous levels first,Hãy luyện các cấp trước
+_J_UNLOCK_NOW,Unlock now,Mở khóa ngay
+_J_WATCH_MOCK_AD,Watch ad (demo),Xem quảng cáo (thử nghiệm)
+_J_MOCK_SUBSCRIBE,Subscribe (demo),Đăng ký (thử nghiệm)
+_J_MOCK_UNLOCK,Demo unlock,Mở khóa thử nghiệm
+_J_DEBUG_SUB,Debug subscription,Đăng ký thử nghiệm
+_J_JUMP_TO_LEVEL,Jump to level,Chuyển đến cấp này
+_J_REMINDER_TITLE,Keep your streak going,Giữ chuỗi luyện tập
+_J_REMINDER_QUESTION,Choose a time for Type Rabbit to remind you when your streak is at risk.,Chọn giờ để Type Rabbit nhắc bạn khi chuỗi luyện tập có thể bị gián đoạn.
+_J_SHORT_LEVEL,Lv.{n},Lv.{n}
+_J_REMINDER_LATER,Later,Để sau
+_J_REMINDER_CONFIRM,Confirm,Xác nhận
+_J_LEVEL_COMPLETE,Level {n} completed,Đã hoàn thành cấp {n}
+_J_LANGUAGE_GROUP,Language,Ngôn ngữ
+_J_LEARNING_LANGUAGE,Learning,Học
+_J_NOTIFICATIONS_GROUP,Notifications,Thông báo
+_J_DEBUG_GROUP,Debug,Gỡ lỗi
+_J_DEBUG_UNLOCKED,All levels unlocked for testing,Đã mở mọi cấp độ để thử nghiệm
+_J_DEBUG_RELOCKED,Test unlock turned off,Đã tắt mở khóa thử nghiệm
+_J_CONTINUE_HINT,Enter text to continue,Nhập chữ để tiếp tục
+_J_RESUME_LEVEL,Resume level {n},Tiếp tục cấp {n}
+_J_ALL_LEVELS,Show all levels,Xem tất cả các cấp
+_J_SHOW_LESS,Show less,Thu gọn
+_J_TYPING_GROUP,Typing,Luyện gõ
+_J_ACCOUNT_GROUP,Account,Tài khoản
+
+_J_RESULT_STARS,{n} out of 3 stars,{n} trên 3 sao
+_J_KEEP_IT_UP,Keep it up!,Cố lên nhé!
+_J_STREAK_STARTED,Streak started,Bắt đầu chuỗi ngày
+_J_GREAT_STREAK,Great Streak!,Chuỗi ngày tuyệt vời!
+_J_WELCOME_BACK,Welcome back,Mừng bạn trở lại
+_J_STREAK_SAFE,Streak safe today,Đã giữ chuỗi hôm nay
+_J_RESULT_DONE,Done,Xong
+_J_RESULT_ANOTHER,Practice another,Luyện thêm một bài
+_J_DAILY_COMPLETE,5-Minute Practice Complete,Đã hoàn thành bài luyện gõ 5 phút
+_J_RECAP_YOU_TYPED,You typed,Bạn đã gõ
+_J_RECAP_IN_TIME,in {duration},trong {duration}
+_J_RECAP_HOURS_ONE,{n} hour,{n} giờ
+_J_RECAP_HOURS,{n} hours,{n} giờ
+_J_RECAP_MINUTES_ONE,{n} minute,{n} phút
+_J_RECAP_MINUTES,{n} minutes,{n} phút
+_J_RECAP_SECONDS_ONE,{n} second,{n} giây
+_J_RECAP_SECONDS,{n} seconds,{n} giây
+_J_RECAP_DARE,I dare you to type faster!,Mình thách bạn gõ nhanh hơn!
+_J_SHARE,Share,Chia sẻ
+_J_RECAP_ENGLISH,English,tiếng Anh
+_J_RECAP_KOREAN,Korean,tiếng Hàn
+_J_RECAP_WORD_ONE,{language} word,từ {language}
+_J_RECAP_WORDS,{language} words,từ {language}
+_J_RECAP_LETTER_ONE,{language} letter,chữ cái {language}
+_J_RECAP_LETTERS,{language} letters,chữ cái {language}
+_J_RECAP_STREAK,Day Streak,Ngày liên tiếp
+_J_RECAP_SHARE,Tell friends,Chia sẻ với bạn bè
+_J_RESULT_SHARE_TEXT,My Type Rabbit result · {result},Kết quả Type Rabbit của mình · {result}
+_J_RECAP_SHARE_TEXT,I typed {typed} {time} on Type Rabbit! {wpm} WPM · {accuracy} accuracy.,Mình đã gõ {typed} {time} trên Type Rabbit! {wpm} từ/phút · Chính xác {accuracy}.
+_J_RECAP_SHARE_EMPTY,I finished typing practice {time} on Type Rabbit.,Mình vừa hoàn thành buổi luyện gõ {time} trên Type Rabbit.
+_J_RECAP_COPIED,Recap text copied,Đã sao chép nội dung tổng kết
+_J_RECAP_SHARE_ERROR,Could not share this recap. Try again.,Chưa thể chia sẻ bản tổng kết. Hãy thử lại.
+_J_PRACTICED,Practiced,Đã luyện
+_J_NOT_PRACTICED,No practice,Chưa luyện
+_J_SAVING,Saving your practice…,Đang lưu lượt luyện…
+_J_WPM,WPM,Từ/phút
+_J_ACCURACY,First-try accuracy,Độ chính xác lần đầu
+_J_YOUR_PROGRESS,Your progress,Tiến độ của bạn
+_J_7_DAYS,7 days,7 ngày
+_J_14_DAYS,14 days,14 ngày
+_J_30_DAYS,30 days,30 ngày
+_J_ALL_TIME,All time,Tất cả
+_J_DAY_SUMMARY,{wpm} WPM · {accuracy} first-try accuracy · {sessions} practice sessions,{wpm} từ/phút · {accuracy} chính xác lần đầu · {sessions} lượt luyện
+_J_NO_PROGRESS,Finish a session to start your graph.,Hoàn thành một lượt luyện để bắt đầu biểu đồ.
+_J_NO_SAMPLE,No practice sessions that day.,Hôm đó không có lượt luyện nào.
+_J_PREVIOUS_SAMPLE,Previous practice day,Ngày luyện trước
+_J_NEXT_SAMPLE,Next practice day,Ngày luyện tiếp theo
+_J_PREMIUM,Type Rabbit Premium,Type Rabbit Premium
+_J_LONGER_HISTORY,30-day and all-time progress graphs,Biểu đồ tiến độ 30 ngày và toàn bộ thời gian
+_J_DIRECT_LEVELS,Jump directly to later levels,Chuyển thẳng đến các cấp sau
+_J_MONTHLY,Monthly,Hằng tháng
+_J_LIFETIME,Lifetime,Trọn đời
+_J_PER_MONTH,{price} per month,{price} mỗi tháng
+_J_ONE_TIME,{price} one time,{price} thanh toán một lần
+_J_BUY_LIFETIME,Get lifetime access,Mua quyền truy cập trọn đời
+_J_LIFETIME_OWNED,Lifetime access active,Đã có quyền truy cập trọn đời
+_J_PRODUCT_UNAVAILABLE,Currently unavailable,Hiện chưa có sẵn
+_J_MANAGE_SUBSCRIPTION,Manage subscription,Quản lý gói đăng ký
+_J_MONTHLY_RENEWS,Your monthly subscription keeps renewing until you cancel it in the store.,Gói hằng tháng tiếp tục gia hạn cho đến khi bạn hủy trong cửa hàng.
+_J_RESTORING,Restoring purchases…,Đang khôi phục giao dịch…
+_J_RESTORED,Premium access restored.,Đã khôi phục quyền truy cập Premium.
+_J_NOTHING_TO_RESTORE,No active purchases to restore.,Không có giao dịch còn hiệu lực để khôi phục.
+_J_ACCURACY_SHORT,accuracy,chính xác
+_J_WORD_UNIT_ONE,word,từ
+_J_WORD_UNIT,words,từ
+_J_PRACTICE,Practice,Luyện gõ
+_J_NEW_LESSONS_LEFT,{n} new lessons left,Còn {n} bài mới
+_J_UNLIMITED_SHORT,Unlimited,Không giới hạn
+_J_NO_PROGRESS_SHORT,No practice this week,Tuần này chưa luyện gõ
+_J_NEXT_LEVEL,Next Level,Bài tiếp theo
+_J_RESULT_REPLAY,Practice Again,Luyện lại
+_J_RESULT_HOME,Home,Trang chủ
+_J_DAILY_PRACTICE,5-Minute Practice,Luyện gõ 5 phút
+_J_DAILY_PRACTICE_DONE,Completed today,Đã hoàn thành hôm nay
+_J_TIME_REMAINING,Time remaining,Thời gian còn lại
+_J_TIMED_PRACTICE_DESCRIPTION,Keep typing new prompts until the timer runs out.,Tiếp tục gõ các bài luyện mới cho đến khi hết giờ.
+_J_SKILLS,Your Skills,Kỹ năng của bạn
+_J_ACCURACY_LABEL,Accuracy,Độ chính xác
+_J_MONTH_RANGE,1 month,1 tháng
+_J_AWESOME,Awesome,Tuyệt vời
+_J_LAND_COMPLETE,{land} completed,Đã hoàn thành {land}
+_J_FEEDBACK,Feedback,Gửi góp ý
+_J_FEEDBACK_UNAVAILABLE,Couldn’t open an email app. You can email us at {email}.,Không mở được ứng dụng email. Bạn có thể gửi góp ý đến {email}.
+_J_PRIVACY_POLICY,Privacy Policy,Chính sách quyền riêng tư
+_J_TERMS_OF_SERVICE,Terms of Service,Điều khoản dịch vụ
+_J_LEGAL_UNAVAILABLE,This link is currently unavailable.,Liên kết này hiện chưa có.
+_J_PREMIUM_INCLUDED,Both plans include all Premium features.,Cả hai gói đều có đầy đủ tính năng Premium.
+_J_CHOOSE_PLAN,Choose a plan,Chọn gói
+_J_MONTHLY_BILLING,Renews monthly,Gia hạn hằng tháng
+_J_LIFETIME_BILLING,One-time purchase,Mua một lần
+_J_CONTINUE_PLAN,Continue with {plan},Tiếp tục với gói {plan}
+_J_EMPTY_RANGE,No practice in this range,Chưa luyện tập trong khoảng thời gian này
+_J_KEYBOARD_SETUP,Set up your keyboard,Chuẩn bị bàn phím
+_J_KEYBOARD_ADD_LANGUAGE,Add your practice language in keyboard settings. Hold the globe or space bar to switch keyboards.,Thêm ngôn ngữ luyện gõ trong cài đặt bàn phím. Nhấn giữ biểu tượng quả địa cầu hoặc phím cách để đổi bàn phím.
+_J_KEYBOARD_GBOARD,Type Rabbit recommends Gboard for the best typing experience.,Type Rabbit khuyến nghị dùng Gboard để gõ tốt nhất.
+_J_KEYBOARD_STORE,Get Gboard from the store,Tải Gboard trên cửa hàng
+_J_KEYBOARD_READY,My keyboard is ready,Tôi đã chuẩn bị rồi
+_J_LEAVE_LESSON,Leave practice?,Rời bài luyện tập?
+_J_LEAVE_LESSON_BODY,Your progress in this attempt will be discarded.,Tiến độ của lượt luyện tập này sẽ bị xoá.
+_J_KEEP_PRACTICING,Keep practicing,Tiếp tục luyện tập
+_J_UNDER_MINUTE,Under a minute,Dưới 1 phút
+_J_ESTIMATE_MINUTES,About {n} min,Khoảng {n} phút
+_J_PROMPTS,prompts,mục
+_J_SAVE_EXPLAIN,Save your place to resume at the current word. Discarding starts this lesson over.,Lưu để tiếp tục từ đang gõ. Nếu bỏ lượt này bạn sẽ phải học lại từ đầu.
+_J_SAVE_EXIT,Save & Exit,Lưu và thoát
+_J_DISCARD,Discard attempt,Bỏ lượt này
+_J_REVIEW,Practice mistakes,Luyện lại từ sai
+_J_RECORD_SPEED,New speed record for this section!,Kỷ lục tốc độ mới trong phần này!
+_J_RECORD_STREAK,Your longest streak yet!,Chuỗi ngày dài nhất của bạn!
+_J_CHECKOUT_SUCCESS,Premium is now active.,Premium đã được kích hoạt.
+_J_CHECKOUT_FAILED,Purchase failed. Please try again.,Mua không thành công. Vui lòng thử lại.
+_J_CHECKOUT_CANCELED,Purchase canceled.,Đã hủy giao dịch.
+_J_CHECKOUT_VERIFY,We couldn’t confirm your purchase. Try Restore purchases.,Chưa xác nhận được giao dịch. Hãy thử khôi phục giao dịch.
+_J_LIFETIME_NOTE,Lifetime does not cancel your monthly plan. Cancel it in the store to stop renewals.,Gói trọn đời không tự hủy gói tháng. Hãy hủy gói tháng trong cửa hàng để dừng gia hạn.
+_J_DIAGNOSTICS,Last error report,Báo cáo lỗi gần nhất
+_J_BACKUP,Back up progress,Sao lưu tiến độ
+_J_IMPORT,Restore progress,Khôi phục tiến độ
+_J_IMPORT_DETAIL,Merge completed lessons and practice history from this backup? Your current lessons and settings will be kept.,Gộp bài đã hoàn thành và lịch sử luyện tập từ bản sao lưu? Bài đang học và cài đặt hiện tại sẽ được giữ lại.
+_J_IMPORT_DONE,Progress restored.,Đã khôi phục tiến độ.
+_J_BACKUP_DONE,Progress saved.,Đã sao lưu tiến độ.
+_J_FILE_ERROR,Couldn’t read or save this backup. Try another file.,Không thể đọc hoặc lưu bản sao lưu này. Hãy thử tệp khác.
+
+_VOICE_HEAR,Hear {language} aloud,Nghe phát âm {language}
+_VOICE_ADD,Add a voice for {language},Thêm giọng đọc {language}
+_VOICE_DESCRIPTION,Download a voice for {language} to hear words and sentences during practice.,Tải giọng đọc {language} để nghe từ và câu khi luyện gõ.
+_VOICE_IOS_LIST,Go back to the main Settings list.,Quay lại danh sách Cài đặt chính.
+_VOICE_IOS_ACCESS,Tap Accessibility › Read & Speak (or Spoken Content).,Chọn Trợ năng › Đọc & Nói (hoặc Nội dung được đọc).
+_VOICE_IOS_DOWNLOAD,Open Voices › {language} and download a voice.,Mở Giọng nói › {language} và tải một giọng đọc.
+_VOICE_ANDROID_OUTPUT,Choose {language} if the voice list opens. Otherwise find Text-to-speech output.,Chọn {language} nếu danh sách giọng đọc hiện ra. Nếu không hãy tìm Đầu ra văn bản thành giọng nói.
+_VOICE_ANDROID_ENGINE,Tap the gear next to your engine and select Install voice data.,Nhấn bánh răng bên cạnh công cụ rồi chọn Cài đặt dữ liệu giọng nói.
+_VOICE_ANDROID_DOWNLOAD,Choose {language} and tap Download.,Chọn {language} rồi nhấn Tải xuống.
+_VOICE_RETURN,We’ll check again when you return.,Ứng dụng sẽ kiểm tra lại khi bạn quay về.
+_VOICE_GUIDE,Show me how,Xem hướng dẫn
+_VOICE_SETTINGS,Open voice settings,Mở cài đặt giọng đọc
+_VOICE_SKIP,Continue without voice,Tiếp tục không cần giọng đọc
+_VOICE_READY,Your {language} voice is ready.,Giọng đọc {language} đã sẵn sàng.
+_VOICE_CHANNEL,Practice voices,Giọng đọc luyện tập
+_SETTINGS_SPEAK_ON_COMPLETION,Pronounce each word,Đọc từng từ thành tiếng
+_J_TYPE_EXPECTED,Type {key} to continue,Nhập {key} để tiếp tục
+_J_SPACE_KEY,Space,Phím cách
+_J_LESSON_LEVEL,Level {n},Cấp độ {n}
+_J_FORFEIT,Forfeit,Bỏ cuộc
+_SETTINGS_THEME,Theme,Giao diện
+_SETTINGS_THEME_SYSTEM,System,Theo hệ thống
+_SETTINGS_THEME_LIGHT,Light,Sáng
+_SETTINGS_THEME_DARK,Dark,Tối

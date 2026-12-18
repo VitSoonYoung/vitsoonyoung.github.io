@@ -1,0 +1,196 @@
+{
+  "contents": [
+    {
+      "language": "en",
+      "content": "a b c d e f g h i j",
+      "character_count": 0,
+      "difficulty": "LETTERS"
+    },
+    {
+      "language": "en",
+      "content": "k l m n o p q r s t",
+      "character_count": 0,
+      "difficulty": "LETTERS"
+    },
+    {
+      "language": "en",
+      "content": "u v w x y z a b c d",
+      "character_count": 0,
+      "difficulty": "LETTERS"
+    },
+    {
+      "language": "en",
+      "content": "a e i o u a e i o u",
+      "character_count": 0,
+      "difficulty": "LETTERS"
+    },
+    {
+      "language": "en",
+      "content": "f j f j d k d k s l",
+      "character_count": 0,
+      "difficulty": "LETTERS"
+    },
+    {
+      "language": "en",
+      "content": "h g h g f d f d j k",
+      "character_count": 0,
+      "difficulty": "LETTERS"
+    },
+    {
+      "language": "en",
+      "content": "apple banana cherry date elderberry fig grape honeydew kiwi lemon",
+      "character_count": 0,
+      "difficulty": "WORDS"
+    },
+    {
+      "language": "en",
+      "content": "table chair window door floor ceiling lamp desk shelf clock",
+      "character_count": 0,
+      "difficulty": "WORDS"
+    },
+    {
+      "language": "en",
+      "content": "river mountain forest ocean valley desert island canyon glacier meadow",
+      "character_count": 0,
+      "difficulty": "WORDS"
+    },
+    {
+      "language": "en",
+      "content": "happy brave clever quiet gentle fierce loyal calm proud swift",
+      "character_count": 0,
+      "difficulty": "WORDS"
+    },
+    {
+      "language": "en",
+      "content": "run jump climb swim fly crawl leap spin roll bounce",
+      "character_count": 0,
+      "difficulty": "WORDS"
+    },
+    {
+      "language": "en",
+      "content": "coffee bread butter honey milk sugar salt pepper flour rice",
+      "character_count": 0,
+      "difficulty": "WORDS"
+    },
+    {
+      "language": "en",
+      "content": "The cat sat on the mat. A dog ran past the gate. Birds sang in the tall oak tree. The wind blew softly through the open window. Children played happily in the sunny park. A butterfly landed on a bright red flower. The river flowed gently toward the sea. Stars began to appear in the evening sky. A candle flickered on the wooden table. The old clock chimed at midnight.",
+      "character_count": 0,
+      "difficulty": "ONE_SENTENCE"
+    },
+    {
+      "language": "en",
+      "content": "She opened the letter and smiled. He walked slowly down the cobblestone street. The rain began to fall just after noon. A small boat drifted across the calm lake. The baker pulled fresh loaves from the oven. Leaves crunched underfoot along the forest path. The kitten curled up beside the warm fireplace. He poured two cups of steaming tea. The market was busy with voices and colour. She watched the sunset from the hilltop.",
+      "character_count": 0,
+      "difficulty": "ONE_SENTENCE"
+    },
+    {
+      "language": "en",
+      "content": "The library was quiet in the early morning. A student flipped through pages of an old atlas. Dust motes floated in the beam of sunlight. The librarian stamped a book with a satisfying thud. A child whispered a question to her mother. The clock on the wall ticked steadily. Someone left a coffee cup on the reading table. A pigeon cooed outside the tall arched window. The smell of old paper filled the air. Two friends shared a book of poetry in the corner.",
+      "character_count": 0,
+      "difficulty": "ONE_SENTENCE"
+    },
+    {
+      "language": "en",
+      "content": "A fox trotted across the snowy field at dawn. The farmhouse lights glowed warmly in the distance. Smoke curled from the chimney into the cold air. A crow called out from a bare branch overhead. The farmer pulled on his boots and stepped outside. Ice had formed along the edge of the pond. His breath made small clouds in the freezing morning. The dog bounded ahead through the deep snow. A tractor sat idle near the old red barn. The sun rose slowly behind a bank of grey clouds.",
+      "character_count": 0,
+      "difficulty": "ONE_SENTENCE"
+    },
+    {
+      "language": "en",
+      "content": "The harbour was alive with the sound of gulls. Fishing boats rocked gently on the morning tide. Nets were spread out to dry on the wooden dock. A sailor coiled a thick rope with practised hands. The smell of salt and fish hung in the air. Children ran along the pier chasing each other. An old man sat on a crate mending a net. The lighthouse stood tall at the end of the breakwater. Waves slapped against the hull of a moored vessel. The captain checked the weather forecast one last time.",
+      "character_count": 0,
+      "difficulty": "ONE_SENTENCE"
+    },
+    {
+      "language": "en",
+      "content": "The sun rose over the quiet village, casting long golden shadows across the cobblestone square. A baker opened his shop early, filling the street with the warm scent of fresh bread. Children gathered at the fountain before school, laughing and splashing in the cool water. The old church bell rang eight times, signalling the start of another ordinary day.",
+      "character_count": 0,
+      "difficulty": "SHORT_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "A small cat appeared on the doorstep one rainy evening, soaking wet and shivering. The family brought it inside, dried it with a towel, and offered it a bowl of warm milk. By morning, the cat had claimed the best spot on the sofa and showed no intention of leaving. They decided to keep it and named it Pepper.",
+      "character_count": 0,
+      "difficulty": "SHORT_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "The garden had been neglected for years, overrun with weeds and tangled vines. One spring weekend, the family decided to restore it together. They pulled weeds, turned the soil, and planted rows of vegetables and flowers. By evening, the garden looked alive again, and everyone felt a quiet sense of pride.",
+      "character_count": 0,
+      "difficulty": "SHORT_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "The train arrived at the station exactly on time, which surprised everyone on the platform. Passengers hurried aboard, dragging luggage and clutching tickets. The doors hissed shut, and the train glided smoothly out of the station. Within minutes, the city gave way to open fields stretching toward the horizon.",
+      "character_count": 0,
+      "difficulty": "SHORT_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "She had always wanted to learn to paint but never found the time. One autumn, she finally signed up for a class at the local community centre. The first lesson was humbling, but the instructor was patient and encouraging. By the end of the term, she had completed three small canvases that she was genuinely proud of.",
+      "character_count": 0,
+      "difficulty": "SHORT_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "The Amazon rainforest is one of the most biodiverse places on Earth, home to millions of species of plants, animals, and insects. Stretching across nine countries in South America, it covers an area of approximately 5.5 million square kilometres. The forest plays a critical role in regulating the global climate by absorbing vast quantities of carbon dioxide. Its rivers and streams form an intricate network that drains nearly half of the continent. Indigenous communities have lived in and around the forest for thousands of years, developing deep knowledge of its plants and ecosystems. Deforestation driven by agriculture, logging, and mining has destroyed significant portions of the forest in recent decades. Scientists warn that continued destruction could push the Amazon past a tipping point, transforming large areas into savannah. Conservation efforts involve governments, NGOs, and local communities working together to protect remaining forest. Satellite monitoring now allows researchers to track deforestation in near real time. The fate of the Amazon is widely seen as central to the future of the global environment.",
+      "character_count": 0,
+      "difficulty": "MEDIUM_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "Coffee is one of the most widely consumed beverages in the world, with billions of cups drunk every day. The coffee plant originated in Ethiopia, where legend holds that a goat herder first noticed the energising effect of its berries. From Ethiopia, coffee cultivation spread to the Arabian Peninsula, where it became central to social and intellectual life. By the seventeenth century, coffeehouses had appeared across Europe, serving as gathering places for merchants, writers, and politicians. Today, Brazil is the world largest producer of coffee, followed by Vietnam and Colombia. The two main commercial species are Arabica, prized for its smooth flavour, and Robusta, known for its stronger, more bitter taste. Roasting transforms the green coffee bean through a complex series of chemical reactions that develop its characteristic aroma and flavour. Espresso, filter coffee, cold brew, and instant coffee represent just a few of the many preparation methods enjoyed around the world. The global coffee industry employs tens of millions of people, from farmers and pickers to roasters and baristas. Despite its popularity, excessive consumption can cause anxiety, disrupted sleep, and elevated heart rate in some individuals.",
+      "character_count": 0,
+      "difficulty": "MEDIUM_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "The history of the bicycle stretches back to the early nineteenth century, when the first human-powered two-wheeled vehicle appeared in Germany. Early designs had no pedals and were propelled by pushing the feet along the ground. The addition of pedals in the 1860s transformed the bicycle into a practical means of transport. By the late nineteenth century, the safety bicycle with equal-sized wheels and a chain drive had made cycling accessible to a much wider population. The bicycle played a significant role in the emancipation of women, offering unprecedented freedom of movement. In the twentieth century, the rise of the automobile pushed the bicycle to the margins in many countries. However, growing concerns about urban congestion, air pollution, and public health have sparked a global cycling renaissance. Cities around the world are investing in dedicated cycling infrastructure, including protected lanes and bike-sharing schemes. Modern bicycles range from lightweight carbon-fibre racing machines to robust cargo bikes capable of carrying heavy loads. Cycling is now recognised as one of the most efficient and sustainable forms of urban transport available.",
+      "character_count": 0,
+      "difficulty": "MEDIUM_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "Sleep is a fundamental biological process that is essential for physical and mental health. During sleep, the brain consolidates memories, clears metabolic waste, and repairs neural connections. Adults typically require between seven and nine hours of sleep per night, though individual needs vary. Chronic sleep deprivation is associated with a wide range of health problems, including obesity, diabetes, cardiovascular disease, and impaired immune function. The sleep cycle consists of several stages, including light sleep, deep sleep, and rapid eye movement sleep, each serving distinct physiological functions. Modern lifestyles, characterised by artificial light, screen use, and irregular schedules, have disrupted natural sleep patterns for many people. Sleep disorders such as insomnia, sleep apnoea, and restless leg syndrome affect a significant proportion of the population. Good sleep hygiene practices, including maintaining a consistent sleep schedule and limiting caffeine intake, can improve sleep quality. Some researchers argue that the widespread use of alarm clocks represents a form of chronic sleep disruption. Understanding and prioritising sleep is increasingly recognised as a cornerstone of overall wellbeing.",
+      "character_count": 0,
+      "difficulty": "MEDIUM_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "The ocean covers approximately seventy-one percent of the Earth surface and contains about ninety-seven percent of the planet water. It is divided into five major basins: the Pacific, Atlantic, Indian, Southern, and Arctic oceans. The Pacific is by far the largest, covering more area than all of the world landmasses combined. Ocean currents act as a global conveyor belt, distributing heat around the planet and profoundly influencing regional climates. The deep ocean remains one of the least explored environments on Earth, with vast areas never visited by humans or remotely operated vehicles. Marine ecosystems range from the sunlit surface waters teeming with phytoplankton to the crushing darkness of the hadal zone in the deepest trenches. Coral reefs, often called the rainforests of the sea, support an extraordinary diversity of life despite covering less than one percent of the ocean floor. Human activities including overfishing, pollution, and climate change are placing marine ecosystems under severe stress. Ocean acidification, caused by the absorption of excess carbon dioxide, threatens the ability of shellfish and corals to build their calcium carbonate structures. Protecting the health of the ocean is essential not only for marine life but for the billions of people who depend on it for food, livelihoods, and climate regulation.",
+      "character_count": 0,
+      "difficulty": "MEDIUM_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "The invention of the printing press by Johannes Gutenberg around 1440 is widely regarded as one of the most transformative events in human history. Before the press, books were copied by hand, a slow and expensive process that kept literacy and knowledge confined to a small elite. Gutenberg movable type system allowed texts to be reproduced quickly and at relatively low cost, making books available to a far wider audience. Within decades of its invention, the press had spread across Europe, producing millions of copies of religious texts, scientific works, and political pamphlets. The rapid dissemination of ideas facilitated by the press is credited with accelerating the Renaissance, the Reformation, and the Scientific Revolution. Martin Luther Ninety-Five Theses spread across Germany within weeks thanks to the printing press, igniting the Protestant Reformation. The press also standardised spelling and grammar, contributing to the development of national languages and identities. Critics of the press noted from the beginning that it could spread dangerous ideas as easily as beneficial ones, a tension that persists in debates about information technology today. The printing press fundamentally altered the relationship between knowledge and power, democratising access to information in ways that had profound and lasting consequences. Its legacy can be seen in every newspaper, textbook, and digital screen that shapes how we understand the world.",
+      "character_count": 0,
+      "difficulty": "LONG_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "The city of Rome was not built in a day, as the saying goes, and its history spans nearly three thousand years of continuous habitation. According to tradition, the city was founded in 753 BC by the twin brothers Romulus and Remus, though archaeological evidence suggests settlement of the area dates back even further. From a small collection of villages on the hills above the Tiber River, Rome grew into the capital of a republic and then an empire that at its height controlled territory stretching from Britain to Mesopotamia. The Romans were remarkable engineers and administrators, constructing roads, aqueducts, and legal systems that shaped the development of Western civilisation. The fall of the Western Roman Empire in 476 AD did not end Rome importance; the city became the seat of the Catholic Church and remained a centre of political and cultural power throughout the medieval period. The Renaissance brought an extraordinary flowering of art and architecture to Rome, with popes commissioning works from Michelangelo, Raphael, and Bramante. The city was unified with the rest of Italy in 1871 and became the capital of the new Italian state. Today, Rome is home to more than four million people and receives tens of millions of tourists each year, drawn by its unparalleled concentration of ancient ruins, Renaissance masterpieces, and Baroque fountains. The Colosseum, the Pantheon, the Vatican Museums, and the Sistine Chapel are among the most visited sites in the world. Walking through Rome is an experience unlike any other, where ancient history and modern life coexist on every street corner.",
+      "character_count": 0,
+      "difficulty": "LONG_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "The development of the internet has transformed nearly every aspect of modern life, from how we communicate and consume information to how we shop, work, and form relationships. What began as a small network of computers connecting American universities and research institutions in the late 1960s has grown into a global infrastructure connecting billions of devices. The World Wide Web, invented by Tim Berners-Lee in 1989, made the internet accessible to ordinary users by providing a system of interlinked documents navigable through a browser. The rise of social media platforms in the 2000s further changed the nature of online interaction, enabling individuals to broadcast their thoughts and experiences to global audiences. E-commerce has disrupted traditional retail, with companies like Amazon reshaping consumer expectations around convenience and delivery speed. Remote work, accelerated by the pandemic of 2020, demonstrated that many jobs could be performed from anywhere with a reliable internet connection. The internet has also created new challenges, including the spread of misinformation, concerns about privacy and surveillance, and the concentration of power in a small number of technology companies. Cybersecurity has become a critical concern for governments, businesses, and individuals alike. The digital divide, the gap between those with reliable internet access and those without, remains a significant source of global inequality. As the internet continues to evolve, questions about its governance, regulation, and impact on democracy and human rights are among the most pressing issues of our time.",
+      "character_count": 0,
+      "difficulty": "LONG_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "Antarctica is the coldest, driest, and windiest continent on Earth, and the least populated by humans. Covering approximately 14 million square kilometres, it contains about 90 percent of the world ice and 70 percent of its fresh water. The continent was first sighted by explorers in the early nineteenth century and was not reached by humans until 1911, when Norwegian explorer Roald Amundsen led the first expedition to the South Pole. Antarctica has no permanent human residents, but it hosts rotating populations of scientists at research stations maintained by dozens of countries. The Antarctic Treaty of 1959, signed by twelve nations and now adhered to by over fifty, designates the continent as a scientific preserve and bans military activity. Ice cores drilled from the Antarctic ice sheet provide scientists with a detailed record of Earth climate stretching back hundreds of thousands of years. The continent is home to remarkable wildlife, including emperor penguins, Weddell seals, and vast colonies of seabirds. Climate change is causing the Antarctic ice sheet to lose mass at an accelerating rate, contributing to rising sea levels around the world. The West Antarctic Ice Sheet is considered particularly vulnerable, and its potential collapse could raise global sea levels by several metres. Antarctica remains one of the last truly wild places on Earth, a continent defined by extremes and shaped by forces that dwarf human scale.",
+      "character_count": 0,
+      "difficulty": "LONG_PARAGRAPH"
+    },
+    {
+      "language": "en",
+      "content": "The history of aviation is a story of human ambition, ingenuity, and the relentless desire to conquer the sky. For centuries, people dreamed of flight, inspired by birds and frustrated by the limitations of the human body. The Wright brothers, Orville and Wilbur, achieved the first powered, controlled flight in December 1903 at Kitty Hawk, North Carolina, covering just 37 metres in 12 seconds. Within a decade, aircraft were being used in warfare, and by the 1920s commercial aviation had begun to take shape. The jet age, ushered in by the introduction of commercial jet aircraft in the late 1950s, dramatically reduced travel times and made long-distance air travel accessible to a growing middle class. The Boeing 747, introduced in 1969, transformed mass air travel with its wide-body design capable of carrying hundreds of passengers. Today, the global aviation industry operates tens of thousands of flights per day, connecting virtually every corner of the world. Modern aircraft are marvels of engineering, incorporating advanced materials, computerised flight systems, and highly efficient engines. Aviation has shrunk the world, enabling the rapid movement of people, goods, and ideas across continents and oceans. At the same time, the industry faces growing pressure to reduce its environmental impact, with researchers and manufacturers exploring electric propulsion, sustainable fuels, and more efficient aircraft designs.",
+      "character_count": 0,
+      "difficulty": "LONG_PARAGRAPH"
+    }
+  ]
+}

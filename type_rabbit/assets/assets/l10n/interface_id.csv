@@ -1,0 +1,314 @@
+KEY,id
+_HOME_TITLE,TypeRabbit
+_HOME_QUICK_START,Mulai Cepat
+_HOME_TODAY_ASSIGNMENT,Tugas Hari Ini
+_HOME_TOTAL_SESSIONS,Sesi Selesai
+_HOME_TOTAL_WORDS,Kata yang Diketik
+_STREAK_LABEL,Rentetan Hari
+_STREAK_DAYS,hari
+_SESSION_COMPLETE,Sesi Selesai!
+_SESSION_NEXT_LEVEL,Level Berikutnya
+_SESSION_HOME,Beranda
+_SESSION_TIME_TAKEN,Waktu
+_SESSION_MISTAKES,Kesalahan
+_SESSION_SPEAK,Ucapkan
+_SESSION_MENU,Menu
+_SESSION_QUIT,Keluar dari Pelajaran
+_SESSION_TYPE_FROM_HERE,Ketik dari sini
+_SESSION_ESTIMATED,Perkiraan
+_BADGE_PERFECT,Sempurna!
+_BADGE_COMPLETE_TIME,Kilat!
+_LEVELS_TITLE,Level
+_LEVELS_CONGRATS,Selamat! Kamu telah menyelesaikan semua level!
+_LEVELS_ENDLESS_MODE,Mode Tanpa Batas
+_LEVELS_PICK_LEVEL,Pilih Level
+_LEVELS_DIFFICULTY_LETTERS,Huruf
+_LEVELS_DIFFICULTY_WORDS,Kata
+_LEVELS_DIFFICULTY_ONE_SENTENCE,Satu Kalimat
+_LEVELS_DIFFICULTY_SHORT_PARAGRAPH,Paragraf Pendek
+_LEVELS_DIFFICULTY_MEDIUM_PARAGRAPH,Paragraf Sedang
+_LEVELS_DIFFICULTY_LONG_PARAGRAPH,Paragraf Panjang
+_INTRO_TITLE,Selamat datang di TypeRabbit 🐇
+_INTRO_SELECT_LANGUAGE,Pilih bahasa latihan
+_INTRO_NOTIFICATIONS_PROMPT,Dapatkan pengingat harian agar rentetanmu terus berjalan!
+_INTRO_ALLOW_NOTIFICATIONS,Izinkan Notifikasi
+_INTRO_SKIP_NOTIFICATIONS,Mungkin Nanti
+_INTRO_GET_STARTED,Mulai
+_SETTINGS_TITLE,Pengaturan
+_SETTINGS_FONT_SIZE,Ukuran Font
+_SETTINGS_APP_BADGE,Lencana Aplikasi (Rentetan)
+_SETTINGS_VIBRATION,Getaran
+_SETTINGS_NOTIFICATIONS,Pengingat Harian
+_SETTINGS_NOTIFICATION_TIME,Waktu Pengingat
+_SETTINGS_UI_LANGUAGE,Antarmuka
+_SETTINGS_PRACTICE_LANGUAGE,Bahasa Latihan
+_SETTINGS_SOUND_EFFECTS,Suara
+_SETTINGS_SPEAK_ON_SELECT,Ucapkan saat memilih kata
+_SUBSCRIPTION_TITLE,Buka latihan tanpa batas
+_SUBSCRIPTION_BENEFIT,Berlangganan untuk menyelesaikan level tanpa batas setiap hari dan menjaga semangatmu!
+_SUBSCRIPTION_SUBSCRIBE,Berlangganan Sekarang
+_SUBSCRIPTION_MAYBE_LATER,Mungkin Nanti
+_SUBSCRIPTION_DAILY_LIMIT,Batas gratis hari ini tercapai. Kembali besok atau berlangganan untuk akses tanpa batas!
+_NOTIF_MSG_1,Keyboard-mu merindukanmu 🐇
+_NOTIF_MSG_2,Kelinci sedang menunggu... jangan biarkan ia menunggu 🥕
+_NOTIF_MSG_3,Satu paragraf sehari membantu menghindari salah ketik 🌿
+_NOTIF_MSG_4,"Rentetanmu terasa sepi. Temani, yuk! 🔥"
+_NOTIF_MSG_5,Kelinci pun berlatih setiap hari. Kamu pasti bisa! 🐇✨
+_ERROR_STORAGE_UNAVAILABLE,Penyimpanan tidak tersedia. Progresmu mungkin tidak tersimpan.
+_ERROR_CONTENT_UNAVAILABLE,Konten tidak tersedia. Menggunakan konten demo.
+_ERROR_GENERIC,Terjadi kesalahan. Coba lagi.
+_APP_TAGLINE,Kuasai mengetik dalam bahasa baru dalam kurang dari 30 hari
+_APP_SHORT_DESCRIPTION,TypeRabbit - latihan mengetik harian yang benar-benar melekat
+_SUBSCRIPTION_TAGLINE,Bergabunglah dengan ribuan orang yang menguasai bahasa baru
+_HOME_RECENT_STATS,Statistik terkinimu
+_HOME_WEEKLY_CHARACTERS,Karakter Mingguan
+_HOME_LIFETIME_STATS,Statistik sepanjang waktu
+_BADGES_EARNED,Lencana yang diperoleh
+_HOME_QUICK_START_SUBTITLE,Konten acak • Semua tingkat kesulitan
+_HOME_TODAY_ASSIGNMENT_SUBTITLE,Jelajahi semua level
+_J_WELCOME,Pilih bahasa aplikasi
+_J_PRACTICE_LANGUAGE,Pilih bahasa latihan
+_J_CHOOSE_SECTION,Pilih levelmu
+_J_STARTING_SECTION_LETTERS,Kenali keyboard satu tombol demi satu tombol. Disarankan untuk pemula.
+_J_STARTING_SECTION_WORDS,Bangun memori otot dengan kata-kata sehari-hari yang singkat.
+_J_STARTING_SECTION_ONE_SENTENCE,Temukan ritmemu dengan mengetik kalimat lengkap beserta tanda baca.
+_J_STARTING_SECTION_SHORT_PARAGRAPH,Jaga kecepatan tetap stabil saat mengetik teks yang lebih panjang.
+_J_CONTINUE,Lanjutkan
+_J_START_FIRST,Mulai pelajaran pertama
+_J_FIRST_HINT,Ketik kata yang disorot. Tekan Spasi atau Enter untuk melanjutkan.
+_J_TYPE_WORD,Ketik kata saat ini
+_J_DAY,Hari {n}
+_J_START,Mulai pelajaran
+_J_RESUME,Lanjutkan pelajaran
+_J_REPLAY,Ulangi pelajaran
+_J_BACK_MAP,Kembali ke peta
+_J_NEXT,Pelajaran berikutnya
+_J_LESSON,Pelajaran {n}
+_J_MAP,Jalur latihanmu
+_J_LIST,Tampilkan daftar pelajaran
+_J_SHOW_MAP,Tampilkan peta latihan
+_J_LOCKED,Terkunci
+_J_DONE,Selesai
+_J_TODAY,Berlatih hari ini
+_J_PRACTICE_TODAY,Berlatih hari ini
+_J_STREAK,Rentetan
+_J_BEST,Rentetan terbaik: {n}
+_J_DAYS,{n} hari
+_J_ONE_DAY,1 hari
+_J_WORD,Kata Hari Ini
+_J_TYPE_DAILY,Mulai Latihan
+_J_LISTEN,Dengarkan
+_J_SET_REMINDER,Ingatkan saya agar rentetan tetap berjalan
+_J_REMINDER_COPY,Siap mengetik satu kata hari ini?
+_J_LATER,Nanti saja
+_J_REMINDER_DENIED,Notifikasi dimatikan di pengaturan sistem.
+_J_OPEN_SETTINGS,Buka pengaturan sistem
+_J_REMINDER_TIME,Waktu pengingat
+_J_REMINDER_ON,Pengingat harian aktif
+_J_REMINDER_OFF,Pengingat harian nonaktif
+_J_FIRST_COMPLETE,Pelajaran pertama selesai
+_J_COMPLETE,Latihan selesai
+_J_WORDS,Kata
+_J_SECONDS,Waktu
+_J_TRY_SAVE,Belum dapat disimpan. Coba lagi.
+_J_RETRY_SAVE,Coba simpan lagi
+_J_AVAILABLE_TOMORROW,Tersedia besok
+_J_ALLOWANCE,Sisa {n} pelajaran baru hari ini
+_J_UNLIMITED,Pelajaran baru tanpa batas
+_J_SUBSCRIPTION,Latihan tanpa batas
+_J_SUBSCRIPTION_COPY,Buka pelajaran peta baru tanpa batas setiap hari.
+_J_SUBSCRIBE,Berlangganan
+_J_RESTORE,Pulihkan pembelian
+_J_STORE_UNAVAILABLE,Toko sedang tidak tersedia.
+_J_SUBSCRIBED,Langganan aktif
+_J_PURCHASE_PENDING,Menunggu toko
+_J_PRACTICE_OPTIONS,Opsi latihan
+_J_KEYBOARD_HELP,Tambahkan bahasa Korea di pengaturan keyboard perangkat. Gunakan tombol globe atau bahasa untuk beralih ke 한국어.
+_J_COURSE_COMPLETE,Kursus selesai
+_J_SWITCH_TRACK,Ganti bahasa latihan
+_J_CLOSE,Tutup
+_J_PICK_TIME,Pilih waktu pengingat
+_J_SETTINGS_REOPEN,Tinjau pengaturan
+_J_PRONUNCIATION_UNAVAILABLE,Pelafalan tidak tersedia di perangkat ini.
+_J_HISTORY,Riwayat latihan
+_J_PROGRESS,Progres
+_J_PRACTICE_ANOTHER,Berlatih lagi
+_J_SHOW_DAY,{n} dari {total} kata
+_J_LEVEL,Lv. {n}
+_J_SENTENCES,Kalimat
+_J_PARAGRAPHS,Paragraf
+_J_PREVIOUS_FIRST,Latih level sebelumnya terlebih dahulu
+_J_UNLOCK_NOW,Buka sekarang
+_J_WATCH_MOCK_AD,Tonton iklan (demo)
+_J_MOCK_SUBSCRIBE,Berlangganan (demo)
+_J_MOCK_UNLOCK,Buka demo
+_J_DEBUG_SUB,Langganan debug
+_J_JUMP_TO_LEVEL,Lompat ke level
+_J_REMINDER_TITLE,Pertahankan rentetanmu
+_J_REMINDER_QUESTION,Pilih waktu agar Type Rabbit mengingatkanmu saat rentetanmu berisiko terputus.
+_J_SHORT_LEVEL,Lv. {n}
+_J_REMINDER_LATER,Nanti
+_J_REMINDER_CONFIRM,Konfirmasi
+_J_LEVEL_COMPLETE,Level {n} Selesai
+_J_LANGUAGE_GROUP,Bahasa
+_J_LEARNING_LANGUAGE,Belajar
+_J_NOTIFICATIONS_GROUP,Notifikasi
+_J_DEBUG_GROUP,Debug
+_J_DEBUG_UNLOCKED,Semua level terbuka untuk pengujian
+_J_DEBUG_RELOCKED,Pembukaan uji coba dimatikan
+_J_CONTINUE_HINT,Masukkan teks untuk melanjutkan
+_J_RESUME_LEVEL,Lanjutkan level {n}
+_J_ALL_LEVELS,Tampilkan semua level
+_J_SHOW_LESS,Tampilkan lebih sedikit
+_J_TYPING_GROUP,Mengetik
+_J_ACCOUNT_GROUP,Akun
+_J_RESULT_STARS,{n} dari 3 bintang
+_J_KEEP_IT_UP,Teruskan!
+_J_STREAK_STARTED,Rentetan dimulai
+_J_GREAT_STREAK,Rentetan hebat!
+_J_WELCOME_BACK,Selamat datang kembali
+_J_STREAK_SAFE,Rentetan aman hari ini
+_J_RESULT_DONE,Selesai
+_J_RESULT_ANOTHER,Latihan lainnya
+_J_DAILY_COMPLETE,Latihan 5 Menit Selesai
+_J_RECAP_YOU_TYPED,Kamu mengetik
+_J_RECAP_IN_TIME,dalam {duration}
+_J_RECAP_HOURS_ONE,{n} jam
+_J_RECAP_HOURS,{n} jam
+_J_RECAP_MINUTES_ONE,{n} menit
+_J_RECAP_MINUTES,{n} menit
+_J_RECAP_SECONDS_ONE,{n} detik
+_J_RECAP_SECONDS,{n} detik
+_J_RECAP_DARE,Aku tantang kamu mengetik lebih cepat!
+_J_SHARE,Bagikan
+_J_RECAP_ENGLISH,Inggris
+_J_RECAP_KOREAN,Korea
+_J_RECAP_WORD_ONE,kata {language}
+_J_RECAP_WORDS,kata {language}
+_J_RECAP_LETTER_ONE,huruf {language}
+_J_RECAP_LETTERS,huruf {language}
+_J_RECAP_STREAK,Rentetan Hari
+_J_RECAP_SHARE,Ceritakan kepada teman
+_J_RESULT_SHARE_TEXT,Hasil Type Rabbit-ku · {result}
+_J_RECAP_SHARE_TEXT,Aku mengetik {typed} {time} di Type Rabbit! {wpm} KPM · akurasi {accuracy}.
+_J_RECAP_SHARE_EMPTY,Aku menyelesaikan latihan mengetik {time} di Type Rabbit.
+_J_RECAP_COPIED,Rekap disalin
+_J_RECAP_SHARE_ERROR,Rekap ini tidak dapat dibagikan. Coba lagi.
+_J_PRACTICED,Berlatih
+_J_NOT_PRACTICED,Tidak berlatih
+_J_SAVING,Menyimpan latihanmu…
+_J_WPM,KPM
+_J_ACCURACY,Akurasi percobaan pertama
+_J_YOUR_PROGRESS,Progresmu
+_J_7_DAYS,7 hari
+_J_14_DAYS,14 hari
+_J_30_DAYS,30 hari
+_J_ALL_TIME,Sepanjang waktu
+_J_DAY_SUMMARY,{wpm} KPM · akurasi percobaan pertama {accuracy} · {sessions} sesi latihan
+_J_NO_PROGRESS,Selesaikan sesi untuk memulai grafikmu.
+_J_NO_SAMPLE,Tidak ada sesi latihan pada hari itu.
+_J_PREVIOUS_SAMPLE,Hari latihan sebelumnya
+_J_NEXT_SAMPLE,Hari latihan berikutnya
+_J_PREMIUM,Type Rabbit Premium
+_J_LONGER_HISTORY,Grafik progres 30 hari dan sepanjang waktu
+_J_DIRECT_LEVELS,Langsung ke level selanjutnya
+_J_MONTHLY,Bulanan
+_J_LIFETIME,Seumur hidup
+_J_PER_MONTH,{price} per bulan
+_J_ONE_TIME,{price} sekali bayar
+_J_BUY_LIFETIME,Dapatkan akses seumur hidup
+_J_LIFETIME_OWNED,Akses seumur hidup aktif
+_J_PRODUCT_UNAVAILABLE,Saat ini tidak tersedia
+_J_MANAGE_SUBSCRIPTION,Kelola langganan
+_J_MONTHLY_RENEWS,Langganan bulananmu terus diperpanjang sampai kamu membatalkannya di toko.
+_J_RESTORING,Memulihkan pembelian…
+_J_RESTORED,Akses Premium dipulihkan.
+_J_NOTHING_TO_RESTORE,Tidak ada pembelian aktif untuk dipulihkan.
+_J_ACCURACY_SHORT,akurasi
+_J_WORD_UNIT_ONE,kata
+_J_WORD_UNIT,kata
+_J_PRACTICE,Latihan
+_J_NEW_LESSONS_LEFT,Sisa {n} pelajaran baru
+_J_UNLIMITED_SHORT,Tanpa batas
+_J_NO_PROGRESS_SHORT,Tidak ada latihan minggu ini
+_J_NEXT_LEVEL,Level Berikutnya
+_J_RESULT_REPLAY,Latihan Lagi
+_J_RESULT_HOME,Beranda
+_J_DAILY_PRACTICE,Latihan 5 Menit
+_J_DAILY_PRACTICE_DONE,Selesai hari ini
+_J_TIME_REMAINING,Waktu tersisa
+_J_TIMED_PRACTICE_DESCRIPTION,Terus ketik teks baru sampai waktu habis.
+_J_SKILLS,Keterampilanmu
+_J_ACCURACY_LABEL,Akurasi
+_J_MONTH_RANGE,1 bulan
+_J_AWESOME,Keren
+_J_LAND_COMPLETE,{land} selesai
+_J_FEEDBACK,Masukan
+_J_FEEDBACK_UNAVAILABLE,Tidak dapat membuka aplikasi email. Kirim email ke {email}.
+_J_PRIVACY_POLICY,Kebijakan Privasi
+_J_TERMS_OF_SERVICE,Ketentuan Layanan
+_J_LEGAL_UNAVAILABLE,Tautan ini sedang tidak tersedia.
+_J_PREMIUM_INCLUDED,Kedua paket mencakup semua fitur Premium.
+_J_CHOOSE_PLAN,Pilih paket
+_J_MONTHLY_BILLING,Diperpanjang bulanan
+_J_LIFETIME_BILLING,Pembelian satu kali
+_J_CONTINUE_PLAN,Lanjutkan dengan {plan}
+_J_EMPTY_RANGE,Tidak ada latihan dalam rentang ini
+_J_KEYBOARD_SETUP,Siapkan keyboard
+_J_KEYBOARD_ADD_LANGUAGE,Tambahkan bahasa latihan di pengaturan keyboard. Tekan lama tombol globe atau spasi untuk beralih keyboard.
+_J_KEYBOARD_GBOARD,Type Rabbit merekomendasikan Gboard untuk pengalaman mengetik terbaik.
+_J_KEYBOARD_STORE,Dapatkan Gboard dari toko
+_J_KEYBOARD_READY,Keyboard saya siap
+_J_LEAVE_LESSON,Tinggalkan latihan?
+_J_LEAVE_LESSON_BODY,Progres percobaan ini akan dihapus.
+_J_KEEP_PRACTICING,Lanjutkan berlatih
+_J_UNDER_MINUTE,Kurang dari satu menit
+_J_ESTIMATE_MINUTES,Sekitar {n} mnt
+_J_PROMPTS,prompt
+_J_SAVE_EXPLAIN,"Simpan progres untuk melanjutkan dari kata saat ini. Jika dibuang, pelajaran dimulai ulang."
+_J_SAVE_EXIT,Simpan & Keluar
+_J_DISCARD,Buang percobaan
+_J_REVIEW,Latih kesalahan
+_J_RECORD_SPEED,Rekor kecepatan baru untuk bagian ini!
+_J_RECORD_STREAK,Rentetan terpanjangmu!
+_J_CHECKOUT_SUCCESS,Premium kini aktif.
+_J_CHECKOUT_FAILED,Pembelian gagal. Coba lagi.
+_J_CHECKOUT_CANCELED,Pembelian dibatalkan.
+_J_CHECKOUT_VERIFY,Pembelian belum dapat dikonfirmasi. Coba pulihkan pembelian.
+_J_LIFETIME_NOTE,Akses seumur hidup tidak membatalkan paket bulanan. Batalkan di toko untuk menghentikan perpanjangan.
+_J_DIAGNOSTICS,Laporan kesalahan terakhir
+_J_BACKUP,Cadangkan progres
+_J_IMPORT,Pulihkan progres
+_J_IMPORT_DETAIL,Gabungkan pelajaran selesai dan riwayat latihan dari cadangan ini? Pelajaran dan pengaturan saat ini tetap dipertahankan.
+_J_IMPORT_DONE,Progres dipulihkan.
+_J_BACKUP_DONE,Progres disimpan.
+_J_FILE_ERROR,Cadangan ini tidak dapat dibaca atau disimpan. Coba file lain.
+_VOICE_HEAR,Dengarkan {language}
+_VOICE_ADD,Tambahkan suara untuk {language}
+_VOICE_DESCRIPTION,Unduh suara {language} untuk mendengarkan kata dan kalimat saat berlatih.
+_VOICE_IOS_LIST,Kembali ke daftar Pengaturan utama.
+_VOICE_IOS_ACCESS,Ketuk Aksesibilitas › Baca & Bicara (atau Konten Lisan).
+_VOICE_IOS_DOWNLOAD,Buka Suara › {language} dan unduh suara.
+_VOICE_ANDROID_OUTPUT,"Pilih {language} jika daftar suara terbuka. Jika tidak, cari keluaran Text-to-speech."
+_VOICE_ANDROID_ENGINE,"Ketuk ikon roda gigi di samping mesin, lalu pilih Instal data suara."
+_VOICE_ANDROID_DOWNLOAD,Pilih {language} lalu ketuk Unduh.
+_VOICE_RETURN,Kami akan memeriksa kembali saat kamu kembali.
+_VOICE_GUIDE,Tunjukkan caranya
+_VOICE_SETTINGS,Buka pengaturan suara
+_VOICE_SKIP,Lanjutkan tanpa suara
+_VOICE_READY,Suara {language} siap.
+_VOICE_CHANNEL,Suara latihan
+_J_STARTUP_FAILED,Type Rabbit tidak dapat dimulai. Coba lagi.
+_J_TRY_AGAIN,Coba lagi
+_J_REMINDER_NOTIFICATION,Latihan singkat akan menjaga rentetan {count} harimu tetap menyala.
+_J_REMINDER_CHANNEL,Pengingat latihan
+_J_RECAP_VIETNAMESE,Bahasa Vietnam
+_SETTINGS_SPEAK_ON_COMPLETION,Ucapkan setiap kata
+_J_TYPE_EXPECTED,Ketik {key} untuk melanjutkan
+_J_SPACE_KEY,Spasi
+_J_LESSON_LEVEL,Level {n}
+_J_FORFEIT,Menyerah
+_SETTINGS_THEME,Tema
+_SETTINGS_THEME_SYSTEM,Sistem
+_SETTINGS_THEME_LIGHT,Terang
+_SETTINGS_THEME_DARK,Gelap

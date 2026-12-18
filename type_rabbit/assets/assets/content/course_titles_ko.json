@@ -1,0 +1,174 @@
+{
+  "intro": "첫 모음 익히기",
+  "review": "타자 유창성 복습",
+  "letters": {
+    "en-US": {
+      "keys1": "모음과 첫 자음",
+      "keys2": "글자 조합하기",
+      "keys3": "윗줄 키 연습",
+      "keys4": "헷갈리기 쉬운 글자",
+      "keys5": "두 글자 소리",
+      "keys6": "단어 끝소리",
+      "keys7": "X, V, Z 연습",
+      "keys8": "대문자, 숫자, 문장 부호"
+    },
+    "ko-KR": {
+      "keys1": "한글 모음과 기본 자음",
+      "keys2": "한글 음절 만들기",
+      "keys3": "ㅂ, ㅅ, ㅈ이 들어간 음절",
+      "keys4": "예사소리, 거센소리, 된소리",
+      "keys5": "모음 구별과 조합",
+      "keys6": "받침",
+      "keys7": "겹받침",
+      "keys8": "숫자, 시간, 문장 부호"
+    },
+    "vi-VN": {
+      "keys1": "베트남어 모음과 첫 자음",
+      "keys2": "모음과 자음 더 익히기",
+      "keys3": "성조가 있는 모음",
+      "keys4": "다섯 가지 성조 부호",
+      "keys5": "익숙한 모음과 성조 부호",
+      "keys6": "이중 모음과 성조 부호",
+      "keys7": "자주 쓰는 베트남어 음절",
+      "keys8": "베트남어 종합 복습"
+    }
+  },
+  "titles": {
+    "home": "집에서",
+    "food": "아침 식사",
+    "bag": "등교 준비",
+    "park": "공원 산책",
+    "market": "시장에서",
+    "trip": "기차 타기",
+    "weather": "변덕스러운 날씨",
+    "garden": "씨앗 키우기",
+    "library": "책 고르기",
+    "visit": "방문 계획 세우기",
+    "keys1": "한글 모음과 기본 자음",
+    "keys2": "한글 음절 만들기",
+    "keys3": "ㅂ, ㅅ, ㅈ이 들어간 음절",
+    "keys4": "예사소리, 거센소리, 된소리",
+    "keys5": "모음 구별과 조합",
+    "keys6": "받침",
+    "keys7": "겹받침",
+    "keys8": "숫자, 시간, 문장 부호",
+    "scene-wake": "일어나기",
+    "scene-wash": "세면대에서",
+    "scene-clothes": "옷 입기",
+    "scene-kitchen": "식탁 차리기",
+    "scene-produce": "채소 고르기",
+    "scene-fruitstand": "소풍 갈 때 먹을 과일",
+    "scene-cook": "함께 점심 만들기",
+    "scene-bake": "생일 케이크",
+    "scene-classroom": "수업 시작",
+    "scene-artroom": "포스터 그리기",
+    "scene-musicroom": "밴드 연습",
+    "scene-field": "운동장에서",
+    "scene-swim": "수영장에서",
+    "scene-bike": "자전거 수리하기",
+    "scene-street": "시내 가로지르기",
+    "scene-rail": "기차 갈아타기",
+    "scene-flight": "비행기 탑승",
+    "scene-hotel": "체크인",
+    "scene-shore": "바닷가의 아침",
+    "scene-camp": "텐트 치기",
+    "scene-animals": "농장 동물 구경하기",
+    "scene-pets": "반려동물 돌보기",
+    "scene-weatherdesk": "일기예보 확인하기",
+    "scene-seasons": "정원의 사계절",
+    "scene-post": "소포 보내기",
+    "scene-bank": "은행 업무 보기",
+    "scene-office": "아침 회의",
+    "scene-online": "영상 통화",
+    "scene-bookshop": "책 고르기",
+    "scene-clinic": "병원 방문하기",
+    "scene-laundry": "빨래하기",
+    "scene-repair": "선반 달기",
+    "scene-calendar": "한 주 계획하기",
+    "scene-family": "가족 앨범",
+    "scene-theater": "극장에서 보내는 밤"
+  },
+  "starters": {
+    "sun": {
+      "word": "해",
+      "sentence": "해가 떠요."
+    },
+    "sky": {
+      "word": "하늘",
+      "sentence": "하늘이 파래요."
+    },
+    "sea": {
+      "word": "바다",
+      "sentence": "바다가 보여요."
+    },
+    "nhà": {
+      "word": "집",
+      "sentence": "우리 집은 가까워요."
+    },
+    "mẹ": {
+      "word": "엄마",
+      "sentence": "엄마가 차를 끓여요."
+    },
+    "bố": {
+      "word": "아빠",
+      "sentence": "아빠가 책을 읽어요."
+    },
+    "cơm": {
+      "word": "밥",
+      "sentence": "밥을 먹어요."
+    },
+    "bạn": {
+      "word": "친구",
+      "sentence": "친구가 우리 집에 와요."
+    },
+    "sách": {
+      "word": "책",
+      "sentence": "책을 읽어요."
+    }
+  },
+  "focusWords": {
+    "en-US": {
+      "cup": "컵",
+      "lamp": "등",
+      "egg": "달걀",
+      "plate": "접시",
+      "bag": "가방",
+      "page": "페이지",
+      "tree": "나무",
+      "bench": "벤치",
+      "pear": "배",
+      "basket": "바구니",
+      "map": "지도",
+      "ticket": "표",
+      "sky": "하늘",
+      "jacket": "재킷",
+      "seed": "씨앗",
+      "shoot": "새싹",
+      "book": "책",
+      "title": "제목",
+      "plan": "계획",
+      "address": "주소"
+    },
+    "vi-VN": {
+      "cốc": "컵",
+      "đèn": "등",
+      "food:bánh": "빵",
+      "trà": "차",
+      "sách": "책",
+      "bút": "펜",
+      "cây": "나무",
+      "bóng": "공",
+      "rau": "채소",
+      "cam": "오렌지",
+      "vé": "표",
+      "ga": "역",
+      "mưa": "비",
+      "dù": "우산",
+      "hạt": "씨앗",
+      "lá": "잎",
+      "thẻ": "카드",
+      "quà": "선물",
+      "visit:bánh": "케이크"
+    }
+  }
+}

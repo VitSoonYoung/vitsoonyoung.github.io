@@ -1,0 +1,314 @@
+KEY,zh
+_HOME_TITLE,TypeRabbit
+_HOME_QUICK_START,快速开始
+_HOME_TODAY_ASSIGNMENT,今日任务
+_HOME_TOTAL_SESSIONS,已完成课程
+_HOME_TOTAL_WORDS,已输入单词
+_STREAK_LABEL,连续学习天数
+_STREAK_DAYS,天
+_SESSION_COMPLETE,课程完成！
+_SESSION_NEXT_LEVEL,下一级
+_SESSION_HOME,首页
+_SESSION_TIME_TAKEN,用时
+_SESSION_MISTAKES,错误
+_SESSION_SPEAK,朗读
+_SESSION_MENU,菜单
+_SESSION_QUIT,退出课程
+_SESSION_TYPE_FROM_HERE,从这里开始输入
+_SESSION_ESTIMATED,预计
+_BADGE_PERFECT,完美！
+_BADGE_COMPLETE_TIME,极速！
+_LEVELS_TITLE,关卡
+_LEVELS_CONGRATS,恭喜！你已完成所有关卡！
+_LEVELS_ENDLESS_MODE,无限模式
+_LEVELS_PICK_LEVEL,选择关卡
+_LEVELS_DIFFICULTY_LETTERS,字母
+_LEVELS_DIFFICULTY_WORDS,单词
+_LEVELS_DIFFICULTY_ONE_SENTENCE,一句话
+_LEVELS_DIFFICULTY_SHORT_PARAGRAPH,短段落
+_LEVELS_DIFFICULTY_MEDIUM_PARAGRAPH,中等段落
+_LEVELS_DIFFICULTY_LONG_PARAGRAPH,长段落
+_INTRO_TITLE,欢迎使用 TypeRabbit 🐇
+_INTRO_SELECT_LANGUAGE,选择练习语言
+_INTRO_NOTIFICATIONS_PROMPT,每日提醒，保持连续学习！
+_INTRO_ALLOW_NOTIFICATIONS,允许通知
+_INTRO_SKIP_NOTIFICATIONS,稍后再说
+_INTRO_GET_STARTED,开始使用
+_SETTINGS_TITLE,设置
+_SETTINGS_FONT_SIZE,字体大小
+_SETTINGS_APP_BADGE,应用徽章（连续天数）
+_SETTINGS_VIBRATION,振动
+_SETTINGS_NOTIFICATIONS,每日提醒
+_SETTINGS_NOTIFICATION_TIME,提醒时间
+_SETTINGS_UI_LANGUAGE,界面
+_SETTINGS_PRACTICE_LANGUAGE,练习语言
+_SETTINGS_SOUND_EFFECTS,声音
+_SETTINGS_SPEAK_ON_SELECT,选词时朗读
+_SUBSCRIPTION_TITLE,解锁无限练习
+_SUBSCRIPTION_BENEFIT,订阅后每天可完成不限数量的关卡，保持学习动力！
+_SUBSCRIPTION_SUBSCRIBE,立即订阅
+_SUBSCRIPTION_MAYBE_LATER,稍后再说
+_SUBSCRIPTION_DAILY_LIMIT,今天已达到免费上限。明天再来，或订阅以无限使用！
+_NOTIF_MSG_1,键盘想你了 🐇
+_NOTIF_MSG_2,兔子正在等你……别让它久等 🥕
+_NOTIF_MSG_3,每天练一段，打字少出错 🌿
+_NOTIF_MSG_4,你的连续记录有点孤单，来陪陪它吧！🔥
+_NOTIF_MSG_5,兔子也每天练习。你一定行！🐇✨
+_ERROR_STORAGE_UNAVAILABLE,存储空间不可用，进度可能无法保存。
+_ERROR_CONTENT_UNAVAILABLE,内容不可用，正在使用演示内容。
+_ERROR_GENERIC,出了点问题，请重试。
+_APP_TAGLINE,不到 30 天掌握一门新语言的打字
+_APP_SHORT_DESCRIPTION,TypeRabbit - 真正有效的每日语言打字练习
+_SUBSCRIPTION_TAGLINE,加入数千名掌握新语言的用户
+_HOME_RECENT_STATS,近期统计
+_HOME_WEEKLY_CHARACTERS,每周字符数
+_HOME_LIFETIME_STATS,累计统计
+_BADGES_EARNED,已获得徽章
+_HOME_QUICK_START_SUBTITLE,随机内容 • 任意难度
+_HOME_TODAY_ASSIGNMENT_SUBTITLE,浏览所有关卡
+_J_WELCOME,选择应用语言
+_J_PRACTICE_LANGUAGE,选择练习语言
+_J_CHOOSE_SECTION,选择关卡
+_J_STARTING_SECTION_LETTERS,逐个按键熟悉键盘。推荐初学者使用。
+_J_STARTING_SECTION_WORDS,用简短的日常词语建立肌肉记忆。
+_J_STARTING_SECTION_ONE_SENTENCE,输入带标点的完整句子，找到自己的节奏。
+_J_STARTING_SECTION_SHORT_PARAGRAPH,在较长的段落中保持稳定速度。
+_J_CONTINUE,继续
+_J_START_FIRST,开始第一课
+_J_FIRST_HINT,输入高亮单词。按空格键或 Enter 继续。
+_J_TYPE_WORD,输入当前单词
+_J_DAY,第 {n} 天
+_J_START,开始课程
+_J_RESUME,继续课程
+_J_REPLAY,重练课程
+_J_BACK_MAP,返回地图
+_J_NEXT,下一课
+_J_LESSON,第 {n} 课
+_J_MAP,你的练习路径
+_J_LIST,显示课程列表
+_J_SHOW_MAP,显示练习地图
+_J_LOCKED,已锁定
+_J_DONE,已完成
+_J_TODAY,今日已练习
+_J_PRACTICE_TODAY,今日练习
+_J_STREAK,连续记录
+_J_BEST,最佳连续记录：{n}
+_J_DAYS,{n} 天
+_J_ONE_DAY,1 天
+_J_WORD,每日一词
+_J_TYPE_DAILY,开始练习
+_J_LISTEN,聆听
+_J_SET_REMINDER,提醒我保持连续记录
+_J_REMINDER_COPY,今天想练一个单词吗？
+_J_LATER,稍后
+_J_REMINDER_DENIED,系统设置中已关闭通知。
+_J_OPEN_SETTINGS,打开系统设置
+_J_REMINDER_TIME,提醒时间
+_J_REMINDER_ON,每日提醒已开启
+_J_REMINDER_OFF,每日提醒已关闭
+_J_FIRST_COMPLETE,完成第一课
+_J_COMPLETE,练习完成
+_J_WORDS,单词
+_J_SECONDS,时间
+_J_TRY_SAVE,暂时无法保存，请重试。
+_J_RETRY_SAVE,重试保存
+_J_AVAILABLE_TOMORROW,明天可用
+_J_ALLOWANCE,今天还剩 {n} 节新课
+_J_UNLIMITED,不限新课程
+_J_SUBSCRIPTION,无限练习
+_J_SUBSCRIPTION_COPY,每天解锁不限数量的新地图课程。
+_J_SUBSCRIBE,订阅
+_J_RESTORE,恢复购买
+_J_STORE_UNAVAILABLE,商店暂时不可用。
+_J_SUBSCRIBED,订阅有效
+_J_PURCHASE_PENDING,正在等待商店响应
+_J_PRACTICE_OPTIONS,练习选项
+_J_KEYBOARD_HELP,在设备键盘设置中添加韩语。使用地球图标键或语言键切换到 한국어。
+_J_COURSE_COMPLETE,课程完成
+_J_SWITCH_TRACK,切换练习语言
+_J_CLOSE,关闭
+_J_PICK_TIME,选择提醒时间
+_J_SETTINGS_REOPEN,检查设置
+_J_PRONUNCIATION_UNAVAILABLE,此设备不支持发音。
+_J_HISTORY,练习记录
+_J_PROGRESS,进度
+_J_PRACTICE_ANOTHER,再练一次
+_J_SHOW_DAY,共 {total} 个单词中的第 {n} 个
+_J_LEVEL,等级 {n}
+_J_SENTENCES,句子
+_J_PARAGRAPHS,段落
+_J_PREVIOUS_FIRST,请先练习之前的关卡
+_J_UNLOCK_NOW,立即解锁
+_J_WATCH_MOCK_AD,观看广告（演示）
+_J_MOCK_SUBSCRIBE,订阅（演示）
+_J_MOCK_UNLOCK,演示解锁
+_J_DEBUG_SUB,调试订阅
+_J_JUMP_TO_LEVEL,跳转到关卡
+_J_REMINDER_TITLE,保持连续学习
+_J_REMINDER_QUESTION,选择提醒时间；连续记录可能中断时，Type Rabbit 会通知你。
+_J_SHORT_LEVEL,等级 {n}
+_J_REMINDER_LATER,稍后
+_J_REMINDER_CONFIRM,确认
+_J_LEVEL_COMPLETE,第 {n} 关完成
+_J_LANGUAGE_GROUP,语言
+_J_LEARNING_LANGUAGE,学习
+_J_NOTIFICATIONS_GROUP,通知
+_J_DEBUG_GROUP,调试
+_J_DEBUG_UNLOCKED,测试已解锁所有关卡
+_J_DEBUG_RELOCKED,已关闭测试解锁
+_J_CONTINUE_HINT,输入文本以继续
+_J_RESUME_LEVEL,继续第 {n} 关
+_J_ALL_LEVELS,显示所有关卡
+_J_SHOW_LESS,收起
+_J_TYPING_GROUP,打字
+_J_ACCOUNT_GROUP,账户
+_J_RESULT_STARS,3 颗星中获得 {n} 颗
+_J_KEEP_IT_UP,继续加油！
+_J_STREAK_STARTED,开始连续学习
+_J_GREAT_STREAK,连续记录很棒！
+_J_WELCOME_BACK,欢迎回来
+_J_STREAK_SAFE,今日连续记录已保住
+_J_RESULT_DONE,完成
+_J_RESULT_ANOTHER,再练一个
+_J_DAILY_COMPLETE,5 分钟练习完成
+_J_RECAP_YOU_TYPED,你输入了
+_J_RECAP_IN_TIME,用时 {duration}
+_J_RECAP_HOURS_ONE,{n} 小时
+_J_RECAP_HOURS,{n} 小时
+_J_RECAP_MINUTES_ONE,{n} 分钟
+_J_RECAP_MINUTES,{n} 分钟
+_J_RECAP_SECONDS_ONE,{n} 秒
+_J_RECAP_SECONDS,{n} 秒
+_J_RECAP_DARE,我敢说你还能打得更快！
+_J_SHARE,分享
+_J_RECAP_ENGLISH,英语
+_J_RECAP_KOREAN,韩语
+_J_RECAP_WORD_ONE,{language} 单词
+_J_RECAP_WORDS,{language} 单词
+_J_RECAP_LETTER_ONE,{language} 字母
+_J_RECAP_LETTERS,{language} 字母
+_J_RECAP_STREAK,连续学习天数
+_J_RECAP_SHARE,告诉朋友
+_J_RESULT_SHARE_TEXT,我的 Type Rabbit 成绩 · {result}
+_J_RECAP_SHARE_TEXT,我在 Type Rabbit 输入了 {typed}，用时 {time}！{wpm} WPM · 准确率 {accuracy}。
+_J_RECAP_SHARE_EMPTY,我在 Type Rabbit 完成了 {time} 的打字练习。
+_J_RECAP_COPIED,已复制回顾内容
+_J_RECAP_SHARE_ERROR,无法分享此回顾，请重试。
+_J_PRACTICED,已练习
+_J_NOT_PRACTICED,未练习
+_J_SAVING,正在保存练习…
+_J_WPM,WPM
+_J_ACCURACY,首次输入准确率
+_J_YOUR_PROGRESS,你的进度
+_J_7_DAYS,7 天
+_J_14_DAYS,14 天
+_J_30_DAYS,30 天
+_J_ALL_TIME,全部时间
+_J_DAY_SUMMARY,{wpm} WPM · 首次输入准确率 {accuracy} · 练习 {sessions} 次
+_J_NO_PROGRESS,完成一次课程即可生成图表。
+_J_NO_SAMPLE,当天没有练习记录。
+_J_PREVIOUS_SAMPLE,上一个练习日
+_J_NEXT_SAMPLE,下一个练习日
+_J_PREMIUM,Type Rabbit Premium
+_J_LONGER_HISTORY,30 天和全部时间的进度图表
+_J_DIRECT_LEVELS,直接跳转到后续关卡
+_J_MONTHLY,月付
+_J_LIFETIME,终身
+_J_PER_MONTH,每月 {price}
+_J_ONE_TIME,一次性支付 {price}
+_J_BUY_LIFETIME,获取终身访问权
+_J_LIFETIME_OWNED,终身访问权已生效
+_J_PRODUCT_UNAVAILABLE,目前不可用
+_J_MANAGE_SUBSCRIPTION,管理订阅
+_J_MONTHLY_RENEWS,月度订阅会持续续费，直到你在商店取消。
+_J_RESTORING,正在恢复购买…
+_J_RESTORED,已恢复 Premium 权限。
+_J_NOTHING_TO_RESTORE,没有可恢复的有效购买。
+_J_ACCURACY_SHORT,准确率
+_J_WORD_UNIT_ONE,单词
+_J_WORD_UNIT,单词
+_J_PRACTICE,练习
+_J_NEW_LESSONS_LEFT,还剩 {n} 节新课
+_J_UNLIMITED_SHORT,无限
+_J_NO_PROGRESS_SHORT,本周没有练习
+_J_NEXT_LEVEL,下一关
+_J_RESULT_REPLAY,再练一次
+_J_RESULT_HOME,首页
+_J_DAILY_PRACTICE,5 分钟练习
+_J_DAILY_PRACTICE_DONE,今日已完成
+_J_TIME_REMAINING,剩余时间
+_J_TIMED_PRACTICE_DESCRIPTION,计时结束前继续输入新的练习内容。
+_J_SKILLS,你的技能
+_J_ACCURACY_LABEL,准确率
+_J_MONTH_RANGE,1 个月
+_J_AWESOME,太棒了
+_J_LAND_COMPLETE,已完成 {land}
+_J_FEEDBACK,反馈
+_J_FEEDBACK_UNAVAILABLE,无法打开邮件应用。你可以发送邮件至 {email}。
+_J_PRIVACY_POLICY,隐私政策
+_J_TERMS_OF_SERVICE,服务条款
+_J_LEGAL_UNAVAILABLE,此链接目前不可用。
+_J_PREMIUM_INCLUDED,两个方案均包含全部 Premium 功能。
+_J_CHOOSE_PLAN,选择方案
+_J_MONTHLY_BILLING,按月续费
+_J_LIFETIME_BILLING,一次性购买
+_J_CONTINUE_PLAN,继续使用{plan}
+_J_EMPTY_RANGE,此时间段没有练习
+_J_KEYBOARD_SETUP,设置键盘
+_J_KEYBOARD_ADD_LANGUAGE,在键盘设置中添加练习语言。长按地球图标键或空格键切换键盘。
+_J_KEYBOARD_GBOARD,Type Rabbit 推荐使用 Gboard，获得更好的打字体验。
+_J_KEYBOARD_STORE,前往商店获取 Gboard
+_J_KEYBOARD_READY,我的键盘已准备就绪
+_J_LEAVE_LESSON,退出练习？
+_J_LEAVE_LESSON_BODY,本次尝试的进度将被丢弃。
+_J_KEEP_PRACTICING,继续练习
+_J_UNDER_MINUTE,不到一分钟
+_J_ESTIMATE_MINUTES,约 {n} 分钟
+_J_PROMPTS,练习内容
+_J_SAVE_EXPLAIN,保存进度后可从当前单词继续。丢弃则会从头开始本课程。
+_J_SAVE_EXIT,保存并退出
+_J_DISCARD,丢弃本次尝试
+_J_REVIEW,练习错词
+_J_RECORD_SPEED,本关速度新纪录！
+_J_RECORD_STREAK,这是你目前最长的连续记录！
+_J_CHECKOUT_SUCCESS,Premium 已生效。
+_J_CHECKOUT_FAILED,购买失败，请重试。
+_J_CHECKOUT_CANCELED,购买已取消。
+_J_CHECKOUT_VERIFY,无法确认购买。请尝试恢复购买。
+_J_LIFETIME_NOTE,终身访问权不会取消月度方案。请在商店取消月度方案以停止续费。
+_J_DIAGNOSTICS,最近的错误报告
+_J_BACKUP,备份进度
+_J_IMPORT,恢复进度
+_J_IMPORT_DETAIL,要合并此备份中的已完成课程和练习记录吗？当前课程和设置将保留。
+_J_IMPORT_DONE,进度已恢复。
+_J_BACKUP_DONE,进度已保存。
+_J_FILE_ERROR,无法读取或保存此备份，请尝试其他文件。
+_VOICE_HEAR,朗读 {language}
+_VOICE_ADD,添加 {language} 语音
+_VOICE_DESCRIPTION,下载 {language} 语音，即可在练习时听单词和句子。
+_VOICE_IOS_LIST,返回设置主列表。
+_VOICE_IOS_ACCESS,点按辅助功能 › 朗读与说话（或朗读内容）。
+_VOICE_IOS_DOWNLOAD,打开语音 › {language} 并下载语音。
+_VOICE_ANDROID_OUTPUT,如果出现语音列表，请选择 {language}。否则请查找文字转语音输出。
+_VOICE_ANDROID_ENGINE,点按引擎旁的齿轮，然后选择安装语音数据。
+_VOICE_ANDROID_DOWNLOAD,选择 {language} 并点按下载。
+_VOICE_RETURN,返回后我们会再次检查。
+_VOICE_GUIDE,查看操作方法
+_VOICE_SETTINGS,打开语音设置
+_VOICE_SKIP,不使用语音继续
+_VOICE_READY,{language} 语音已准备就绪。
+_VOICE_CHANNEL,练习语音
+_J_STARTUP_FAILED,TypeRabbit 无法启动，请重试。
+_J_TRY_AGAIN,重试
+_J_REMINDER_NOTIFICATION,快速练习一下，让你的连续学习 {count} 天记录继续闪耀。
+_J_REMINDER_CHANNEL,练习提醒
+_J_RECAP_VIETNAMESE,越南语
+_SETTINGS_SPEAK_ON_COMPLETION,逐词朗读
+_J_TYPE_EXPECTED,输入 {key} 以继续
+_J_SPACE_KEY,空格键
+_J_LESSON_LEVEL,第 {n} 级
+_J_FORFEIT,放弃
+_SETTINGS_THEME,主题
+_SETTINGS_THEME_SYSTEM,跟随系统
+_SETTINGS_THEME_LIGHT,浅色
+_SETTINGS_THEME_DARK,深色

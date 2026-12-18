@@ -1,0 +1,314 @@
+KEY,fr
+_HOME_TITLE,TypeRabbit
+_HOME_QUICK_START,Démarrage rapide
+_HOME_TODAY_ASSIGNMENT,Défi du jour
+_HOME_TOTAL_SESSIONS,Séances terminées
+_HOME_TOTAL_WORDS,Mots saisis
+_STREAK_LABEL,Série de jours
+_STREAK_DAYS,jours
+_SESSION_COMPLETE,Séance terminée !
+_SESSION_NEXT_LEVEL,Niveau suivant
+_SESSION_HOME,Accueil
+_SESSION_TIME_TAKEN,Durée
+_SESSION_MISTAKES,Erreurs
+_SESSION_SPEAK,Prononcer
+_SESSION_MENU,Menu
+_SESSION_QUIT,Quitter la leçon
+_SESSION_TYPE_FROM_HERE,Saisissez à partir d’ici
+_SESSION_ESTIMATED,Estimé
+_BADGE_PERFECT,Parfait !
+_BADGE_COMPLETE_TIME,Vitesse éclair !
+_LEVELS_TITLE,Niveaux
+_LEVELS_CONGRATS,Félicitations ! Vous avez terminé tous les niveaux !
+_LEVELS_ENDLESS_MODE,Mode infini
+_LEVELS_PICK_LEVEL,Choisir un niveau
+_LEVELS_DIFFICULTY_LETTERS,Lettres
+_LEVELS_DIFFICULTY_WORDS,Mots
+_LEVELS_DIFFICULTY_ONE_SENTENCE,Une phrase
+_LEVELS_DIFFICULTY_SHORT_PARAGRAPH,Petit paragraphe
+_LEVELS_DIFFICULTY_MEDIUM_PARAGRAPH,Paragraphe moyen
+_LEVELS_DIFFICULTY_LONG_PARAGRAPH,Long paragraphe
+_INTRO_TITLE,Bienvenue sur TypeRabbit 🐇
+_INTRO_SELECT_LANGUAGE,Choisissez votre langue de pratique
+_INTRO_NOTIFICATIONS_PROMPT,Recevez un rappel chaque jour pour garder votre série !
+_INTRO_ALLOW_NOTIFICATIONS,Autoriser les notifications
+_INTRO_SKIP_NOTIFICATIONS,Peut-être plus tard
+_INTRO_GET_STARTED,Commencer
+_SETTINGS_TITLE,Paramètres
+_SETTINGS_FONT_SIZE,Taille de police
+_SETTINGS_APP_BADGE,Badge de l’app (série)
+_SETTINGS_VIBRATION,Vibrations
+_SETTINGS_NOTIFICATIONS,Rappels quotidiens
+_SETTINGS_NOTIFICATION_TIME,Heure du rappel
+_SETTINGS_UI_LANGUAGE,Interface
+_SETTINGS_PRACTICE_LANGUAGE,Langue de pratique
+_SETTINGS_SOUND_EFFECTS,Son
+_SETTINGS_SPEAK_ON_SELECT,Prononcer à la sélection d’un mot
+_SUBSCRIPTION_TITLE,Débloquer la pratique illimitée
+_SUBSCRIPTION_BENEFIT,Abonnez-vous pour terminer un nombre illimité de niveaux chaque jour et garder votre élan !
+_SUBSCRIPTION_SUBSCRIBE,S’abonner
+_SUBSCRIPTION_MAYBE_LATER,Peut-être plus tard
+_SUBSCRIPTION_DAILY_LIMIT,Vous avez atteint votre limite gratuite du jour. Revenez demain ou abonnez-vous pour un accès illimité !
+_NOTIF_MSG_1,Ton clavier s’ennuie de toi 🐇
+_NOTIF_MSG_2,Le lapin t’attend… ne le laisse pas tomber 🥕
+_NOTIF_MSG_3,Un paragraphe par jour éloigne les fautes 🌿
+_NOTIF_MSG_4,Ta série se sent seule. Tiens-lui compagnie ! 🔥
+_NOTIF_MSG_5,Même les lapins s’entraînent chaque jour. Tu peux le faire ! 🐇✨
+_ERROR_STORAGE_UNAVAILABLE,Stockage indisponible. Votre progression ne sera peut-être pas enregistrée.
+_ERROR_CONTENT_UNAVAILABLE,Contenu indisponible. Contenu de démonstration utilisé.
+_ERROR_GENERIC,Une erreur s’est produite. Réessayez.
+_APP_TAGLINE,Maîtrisez la saisie dans une nouvelle langue en moins de 30 jours
+_APP_SHORT_DESCRIPTION,TypeRabbit : la pratique quotidienne qui aide vraiment à retenir une langue
+_SUBSCRIPTION_TAGLINE,Rejoignez des milliers de personnes qui maîtrisent une nouvelle langue
+_HOME_RECENT_STATS,Vos statistiques récentes
+_HOME_WEEKLY_CHARACTERS,Caractères cette semaine
+_HOME_LIFETIME_STATS,Statistiques cumulées
+_BADGES_EARNED,Badges obtenus
+_HOME_QUICK_START_SUBTITLE,Contenu aléatoire • Toute difficulté
+_HOME_TODAY_ASSIGNMENT_SUBTITLE,Parcourir tous les niveaux
+_J_WELCOME,Choisissez la langue de l’application
+_J_PRACTICE_LANGUAGE,Choisissez une langue de pratique
+_J_CHOOSE_SECTION,Choisissez votre niveau
+_J_STARTING_SECTION_LETTERS,Découvrez le clavier touche par touche. Recommandé aux débutants.
+_J_STARTING_SECTION_WORDS,Développez votre mémoire musculaire avec des mots courts du quotidien.
+_J_STARTING_SECTION_ONE_SENTENCE,Trouvez votre rythme en saisissant des phrases complètes avec leur ponctuation.
+_J_STARTING_SECTION_SHORT_PARAGRAPH,Gardez un rythme régulier dans des textes plus longs.
+_J_CONTINUE,Continuer
+_J_START_FIRST,Commencer la première leçon
+_J_FIRST_HINT,Saisissez le mot en surbrillance. Appuyez sur Espace ou Entrée pour continuer.
+_J_TYPE_WORD,Saisir le mot actuel
+_J_DAY,Jour {n}
+_J_START,Commencer la leçon
+_J_RESUME,Reprendre la leçon
+_J_REPLAY,Rejouer la leçon
+_J_BACK_MAP,Retour à la carte
+_J_NEXT,Leçon suivante
+_J_LESSON,Leçon {n}
+_J_MAP,Votre parcours de pratique
+_J_LIST,Afficher la liste des leçons
+_J_SHOW_MAP,Afficher la carte de pratique
+_J_LOCKED,Verrouillé
+_J_DONE,Terminé
+_J_TODAY,Entraînement effectué aujourd’hui
+_J_PRACTICE_TODAY,S’entraîner aujourd’hui
+_J_STREAK,Série
+_J_BEST,Meilleure série : {n}
+_J_DAYS,{n} jours
+_J_ONE_DAY,1 jour
+_J_WORD,Mot du jour
+_J_TYPE_DAILY,Commencer la pratique
+_J_LISTEN,Écouter
+_J_SET_REMINDER,Rappelle-moi de garder ma série
+_J_REMINDER_COPY,Prêt à apprendre un mot aujourd’hui ?
+_J_LATER,Plus tard
+_J_REMINDER_DENIED,Les notifications sont désactivées dans les réglages système.
+_J_OPEN_SETTINGS,Ouvrir les réglages système
+_J_REMINDER_TIME,Heure du rappel
+_J_REMINDER_ON,Rappel quotidien activé
+_J_REMINDER_OFF,Rappel quotidien désactivé
+_J_FIRST_COMPLETE,Première leçon terminée
+_J_COMPLETE,Pratique terminée
+_J_WORDS,Mots
+_J_SECONDS,Temps
+_J_TRY_SAVE,Enregistrement impossible pour le moment. Réessayez.
+_J_RETRY_SAVE,Réessayer l’enregistrement
+_J_AVAILABLE_TOMORROW,Disponible demain
+_J_ALLOWANCE,Il vous reste {n} nouvelles leçons aujourd’hui
+_J_UNLIMITED,Nouvelles leçons illimitées
+_J_SUBSCRIPTION,Pratique illimitée
+_J_SUBSCRIPTION_COPY,Débloquez chaque jour un nombre illimité de nouvelles leçons sur la carte.
+_J_SUBSCRIBE,S’abonner
+_J_RESTORE,Restaurer les achats
+_J_STORE_UNAVAILABLE,La boutique est indisponible pour le moment.
+_J_SUBSCRIBED,Abonnement actif
+_J_PURCHASE_PENDING,En attente de la boutique
+_J_PRACTICE_OPTIONS,Options de pratique
+_J_KEYBOARD_HELP,Ajoutez le coréen dans les réglages du clavier de votre appareil. Utilisez la touche globe ou langue pour passer à 한국어.
+_J_COURSE_COMPLETE,Cours terminé
+_J_SWITCH_TRACK,Changer de langue de pratique
+_J_CLOSE,Fermer
+_J_PICK_TIME,Choisir une heure de rappel
+_J_SETTINGS_REOPEN,Vérifier les réglages
+_J_PRONUNCIATION_UNAVAILABLE,La prononciation n’est pas disponible sur cet appareil.
+_J_HISTORY,Historique de pratique
+_J_PROGRESS,Progression
+_J_PRACTICE_ANOTHER,S’entraîner à nouveau
+_J_SHOW_DAY,{n} sur {total} mots
+_J_LEVEL,Niv. {n}
+_J_SENTENCES,Phrases
+_J_PARAGRAPHS,Paragraphes
+_J_PREVIOUS_FIRST,Entraînez-vous d’abord aux niveaux précédents
+_J_UNLOCK_NOW,Débloquer maintenant
+_J_WATCH_MOCK_AD,Regarder une annonce (démo)
+_J_MOCK_SUBSCRIBE,S’abonner (démo)
+_J_MOCK_UNLOCK,Déblocage démo
+_J_DEBUG_SUB,Abonnement de débogage
+_J_JUMP_TO_LEVEL,Accéder au niveau
+_J_REMINDER_TITLE,Continuez votre série
+_J_REMINDER_QUESTION,Choisissez l’heure à laquelle Type Rabbit vous préviendra si votre série risque de s’interrompre.
+_J_SHORT_LEVEL,Niv. {n}
+_J_REMINDER_LATER,Plus tard
+_J_REMINDER_CONFIRM,Confirmer
+_J_LEVEL_COMPLETE,Niveau {n} terminé
+_J_LANGUAGE_GROUP,Langues
+_J_LEARNING_LANGUAGE,Apprentissage
+_J_NOTIFICATIONS_GROUP,Notifications
+_J_DEBUG_GROUP,Débogage
+_J_DEBUG_UNLOCKED,Tous les niveaux débloqués pour les tests
+_J_DEBUG_RELOCKED,Déblocage de test désactivé
+_J_CONTINUE_HINT,Saisissez du texte pour continuer
+_J_RESUME_LEVEL,Reprendre le niveau {n}
+_J_ALL_LEVELS,Afficher tous les niveaux
+_J_SHOW_LESS,Afficher moins
+_J_TYPING_GROUP,Saisie
+_J_ACCOUNT_GROUP,Compte
+_J_RESULT_STARS,{n} étoiles sur 3
+_J_KEEP_IT_UP,Continuez comme ça !
+_J_STREAK_STARTED,Série commencée
+_J_GREAT_STREAK,Belle série !
+_J_WELCOME_BACK,Bon retour
+_J_STREAK_SAFE,Série préservée aujourd’hui
+_J_RESULT_DONE,Terminé
+_J_RESULT_ANOTHER,S’entraîner à autre chose
+_J_DAILY_COMPLETE,Pratique de 5 minutes terminée
+_J_RECAP_YOU_TYPED,Vous avez saisi
+_J_RECAP_IN_TIME,en {duration}
+_J_RECAP_HOURS_ONE,{n} heure
+_J_RECAP_HOURS,{n} heures
+_J_RECAP_MINUTES_ONE,{n} minute
+_J_RECAP_MINUTES,{n} minutes
+_J_RECAP_SECONDS_ONE,{n} seconde
+_J_RECAP_SECONDS,{n} secondes
+_J_RECAP_DARE,Je vous mets au défi de taper plus vite !
+_J_SHARE,Partager
+_J_RECAP_ENGLISH,Anglais
+_J_RECAP_KOREAN,Coréen
+_J_RECAP_WORD_ONE,mot en {language}
+_J_RECAP_WORDS,mots en {language}
+_J_RECAP_LETTER_ONE,lettre en {language}
+_J_RECAP_LETTERS,lettres en {language}
+_J_RECAP_STREAK,Série de jours
+_J_RECAP_SHARE,En parler à vos amis
+_J_RESULT_SHARE_TEXT,Mon résultat Type Rabbit · {result}
+_J_RECAP_SHARE_TEXT,J’ai saisi {typed} {time} sur Type Rabbit ! {wpm} mots/min · précision {accuracy}.
+_J_RECAP_SHARE_EMPTY,J’ai terminé une séance de saisie de {time} sur Type Rabbit.
+_J_RECAP_COPIED,Récapitulatif copié
+_J_RECAP_SHARE_ERROR,Impossible de partager ce récapitulatif. Réessayez.
+_J_PRACTICED,Entraîné
+_J_NOT_PRACTICED,Aucun entraînement
+_J_SAVING,Enregistrement de votre séance…
+_J_WPM,Mots/min
+_J_ACCURACY,Précision au premier essai
+_J_YOUR_PROGRESS,Votre progression
+_J_7_DAYS,7 jours
+_J_14_DAYS,14 jours
+_J_30_DAYS,30 jours
+_J_ALL_TIME,Depuis toujours
+_J_DAY_SUMMARY,{wpm} mots/min · précision au premier essai {accuracy} · {sessions} séances
+_J_NO_PROGRESS,Terminez une séance pour commencer votre graphique.
+_J_NO_SAMPLE,Aucune séance de pratique ce jour-là.
+_J_PREVIOUS_SAMPLE,Jour de pratique précédent
+_J_NEXT_SAMPLE,Jour de pratique suivant
+_J_PREMIUM,Type Rabbit Premium
+_J_LONGER_HISTORY,Graphiques de progression sur 30 jours et depuis toujours
+_J_DIRECT_LEVELS,Accéder directement aux niveaux suivants
+_J_MONTHLY,Mensuel
+_J_LIFETIME,À vie
+_J_PER_MONTH,{price} par mois
+_J_ONE_TIME,{price} en un paiement
+_J_BUY_LIFETIME,Obtenir l’accès à vie
+_J_LIFETIME_OWNED,Accès à vie actif
+_J_PRODUCT_UNAVAILABLE,Actuellement indisponible
+_J_MANAGE_SUBSCRIPTION,Gérer l’abonnement
+_J_MONTHLY_RENEWS,Votre abonnement mensuel se renouvelle jusqu’à son annulation dans la boutique.
+_J_RESTORING,Restauration des achats…
+_J_RESTORED,Accès Premium restauré.
+_J_NOTHING_TO_RESTORE,Aucun achat actif à restaurer.
+_J_ACCURACY_SHORT,précision
+_J_WORD_UNIT_ONE,mot
+_J_WORD_UNIT,mots
+_J_PRACTICE,Pratique
+_J_NEW_LESSONS_LEFT,Il reste {n} nouvelles leçons
+_J_UNLIMITED_SHORT,Illimité
+_J_NO_PROGRESS_SHORT,Aucune pratique cette semaine
+_J_NEXT_LEVEL,Niveau suivant
+_J_RESULT_REPLAY,S’entraîner à nouveau
+_J_RESULT_HOME,Accueil
+_J_DAILY_PRACTICE,Pratique de 5 minutes
+_J_DAILY_PRACTICE_DONE,Terminé aujourd’hui
+_J_TIME_REMAINING,Temps restant
+_J_TIMED_PRACTICE_DESCRIPTION,Continuez à saisir de nouveaux textes jusqu’à la fin du compte à rebours.
+_J_SKILLS,Vos compétences
+_J_ACCURACY_LABEL,Précision
+_J_MONTH_RANGE,1 mois
+_J_AWESOME,Génial
+_J_LAND_COMPLETE,{land} terminé
+_J_FEEDBACK,Avis
+_J_FEEDBACK_UNAVAILABLE,Impossible d’ouvrir une application de messagerie. Vous pouvez nous écrire à {email}.
+_J_PRIVACY_POLICY,Politique de confidentialité
+_J_TERMS_OF_SERVICE,Conditions d’utilisation
+_J_LEGAL_UNAVAILABLE,Ce lien est actuellement indisponible.
+_J_PREMIUM_INCLUDED,Les deux formules incluent toutes les fonctionnalités Premium.
+_J_CHOOSE_PLAN,Choisir une formule
+_J_MONTHLY_BILLING,Renouvellement mensuel
+_J_LIFETIME_BILLING,Achat unique
+_J_CONTINUE_PLAN,Continuer avec {plan}
+_J_EMPTY_RANGE,Aucune pratique sur cette période
+_J_KEYBOARD_SETUP,Configurer votre clavier
+_J_KEYBOARD_ADD_LANGUAGE,Ajoutez votre langue de pratique dans les réglages du clavier. Maintenez la touche globe ou la barre d’espace pour changer de clavier.
+_J_KEYBOARD_GBOARD,Type Rabbit recommande Gboard pour une expérience de saisie optimale.
+_J_KEYBOARD_STORE,Télécharger Gboard depuis la boutique
+_J_KEYBOARD_READY,Mon clavier est prêt
+_J_LEAVE_LESSON,Quitter la pratique ?
+_J_LEAVE_LESSON_BODY,Votre progression pour cette tentative sera supprimée.
+_J_KEEP_PRACTICING,Continuer à s’entraîner
+_J_UNDER_MINUTE,Moins d’une minute
+_J_ESTIMATE_MINUTES,Environ {n} min
+_J_PROMPTS,consignes
+_J_SAVE_EXPLAIN,"Enregistrez votre progression pour reprendre au mot actuel. En abandonnant, vous recommencerez la leçon."
+_J_SAVE_EXIT,Enregistrer et quitter
+_J_DISCARD,Abandonner la tentative
+_J_REVIEW,Revoir les erreurs
+_J_RECORD_SPEED,Nouveau record de vitesse pour cette section !
+_J_RECORD_STREAK,Votre plus longue série !
+_J_CHECKOUT_SUCCESS,Premium est activé.
+_J_CHECKOUT_FAILED,Échec de l’achat. Veuillez réessayer.
+_J_CHECKOUT_CANCELED,Achat annulé.
+_J_CHECKOUT_VERIFY,Impossible de confirmer votre achat. Essayez de restaurer les achats.
+_J_LIFETIME_NOTE,L’accès à vie n’annule pas votre formule mensuelle. Résiliez-la dans la boutique pour arrêter son renouvellement.
+_J_DIAGNOSTICS,Dernier rapport d’erreur
+_J_BACKUP,Sauvegarder la progression
+_J_IMPORT,Restaurer la progression
+_J_IMPORT_DETAIL,Fusionner les leçons terminées et l’historique de pratique de cette sauvegarde ? Vos leçons et réglages actuels seront conservés.
+_J_IMPORT_DONE,Progression restaurée.
+_J_BACKUP_DONE,Progression enregistrée.
+_J_FILE_ERROR,Impossible de lire ou d’enregistrer cette sauvegarde. Essayez un autre fichier.
+_VOICE_HEAR,Écouter {language} à voix haute
+_VOICE_ADD,Ajouter une voix pour {language}
+_VOICE_DESCRIPTION,Téléchargez une voix {language} pour écouter les mots et les phrases pendant la pratique.
+_VOICE_IOS_LIST,Revenez à la liste principale des réglages.
+_VOICE_IOS_ACCESS,Touchez Accessibilité › Lire et parler (ou Contenu énoncé).
+_VOICE_IOS_DOWNLOAD,Ouvrez Voix › {language} et téléchargez une voix.
+_VOICE_ANDROID_OUTPUT,"Choisissez {language} si la liste s’affiche. Sinon, recherchez Sortie de synthèse vocale."
+_VOICE_ANDROID_ENGINE,Touchez l’engrenage à côté du moteur et sélectionnez Installer les données vocales.
+_VOICE_ANDROID_DOWNLOAD,"Choisissez {language}, puis touchez Télécharger."
+_VOICE_RETURN,Nous vérifierons à nouveau à votre retour.
+_VOICE_GUIDE,Me montrer comment
+_VOICE_SETTINGS,Ouvrir les réglages de voix
+_VOICE_SKIP,Continuer sans voix
+_VOICE_READY,Votre voix {language} est prête.
+_VOICE_CHANNEL,Voix de pratique
+_J_STARTUP_FAILED,Type Rabbit n’a pas pu démarrer. Réessayez.
+_J_TRY_AGAIN,Réessayer
+_J_REMINDER_NOTIFICATION,Une courte séance fera briller votre série de {count} jours.
+_J_REMINDER_CHANNEL,Rappels de pratique
+_J_RECAP_VIETNAMESE,Vietnamien
+_SETTINGS_SPEAK_ON_COMPLETION,Prononcer chaque mot
+_J_TYPE_EXPECTED,Saisissez {key} pour continuer
+_J_SPACE_KEY,Espace
+_J_LESSON_LEVEL,Niveau {n}
+_J_FORFEIT,Abandonner
+_SETTINGS_THEME,Thème
+_SETTINGS_THEME_SYSTEM,Système
+_SETTINGS_THEME_LIGHT,Clair
+_SETTINGS_THEME_DARK,Sombre

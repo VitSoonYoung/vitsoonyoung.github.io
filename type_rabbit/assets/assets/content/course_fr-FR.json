@@ -1,0 +1,1992 @@
+{
+  "name": "Français (France)",
+  "flag": "🇫🇷",
+  "sample": "Bonjour ! J’aime apprendre quelque chose de nouveau chaque jour.",
+  "introduction": "a e i",
+  "typingRate": 3.6,
+  "keyboardTitle": {
+    "en": "French keyboard",
+    "vi": "Bàn phím tiếng Pháp",
+    "ko": "프랑스어 키보드",
+    "fr": "Clavier français"
+  },
+  "keyboardHelp": {
+    "en": "Use the French keyboard for accents and ç. Finish the composed letter before submitting.",
+    "vi": "Dùng bàn phím tiếng Pháp để gõ dấu và ç. Hoàn tất ký tự rồi mới gửi.",
+    "ko": "악센트와 ç는 프랑스어 키보드로 입력하세요. 문자를 완성한 다음 제출하세요.",
+    "fr": "Utilisez le clavier français pour saisir les accents et ç. Terminez la lettre avant de l’envoyer."
+  },
+  "letters": [
+    {
+      "id": "vowels",
+      "title": {
+        "en": "French vowels",
+        "vi": "Nguyên âm tiếng Pháp",
+        "ko": "프랑스어 모음",
+        "fr": "Voyelles françaises"
+      },
+      "drills": [
+        "a e i",
+        "o u y",
+        "ami lune vélo"
+      ]
+    },
+    {
+      "id": "consonants",
+      "title": {
+        "en": "First consonants",
+        "vi": "Phụ âm đầu tiên",
+        "ko": "첫 자음",
+        "fr": "Premières consonnes"
+      },
+      "drills": [
+        "m n s l",
+        "p t c d",
+        "maman salon porte"
+      ]
+    },
+    {
+      "id": "accents",
+      "title": {
+        "en": "Accent marks",
+        "vi": "Dấu trọng âm",
+        "ko": "악센트 표시",
+        "fr": "Accents"
+      },
+      "drills": [
+        "é è ê ë",
+        "où ou à a",
+        "père mère forêt"
+      ]
+    },
+    {
+      "id": "cedilla",
+      "title": {
+        "en": "The cedilla",
+        "vi": "Dấu móc dưới chữ c",
+        "ko": "세디유",
+        "fr": "La cédille"
+      },
+      "drills": [
+        "ç ça ço çu",
+        "garçon façon leçon",
+        "français reçu façade"
+      ]
+    },
+    {
+      "id": "nasals",
+      "title": {
+        "en": "Nasal vowel patterns",
+        "vi": "Nguyên âm mũi",
+        "ko": "비모음 패턴",
+        "fr": "Voyelles nasales"
+      },
+      "drills": [
+        "an en on in",
+        "bon vent pain",
+        "blanc matin long"
+      ]
+    },
+    {
+      "id": "pairs",
+      "title": {
+        "en": "Common letter pairs",
+        "vi": "Cặp chữ thường gặp",
+        "ko": "자주 쓰는 글자 조합",
+        "fr": "Groupes de lettres courants"
+      },
+      "drills": [
+        "ch ou oi ai",
+        "chat jour voix",
+        "chaise maison étoile"
+      ]
+    },
+    {
+      "id": "liaisons",
+      "title": {
+        "en": "Everyday words",
+        "vi": "Từ ngữ hằng ngày",
+        "ko": "일상 단어",
+        "fr": "Mots du quotidien"
+      },
+      "drills": [
+        "bonjour merci salut",
+        "s’il vous plaît excusez-moi",
+        "à bientôt bonne journée"
+      ]
+    },
+    {
+      "id": "review",
+      "title": {
+        "en": "French review",
+        "vi": "Ôn tập tiếng Pháp",
+        "ko": "프랑스어 복습",
+        "fr": "Révision de français"
+      },
+      "drills": [
+        "je tu nous vous",
+        "Comment allez-vous ?",
+        "À demain !"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "text": "réveil",
+      "alignment": "af599eb847a68fe4"
+    },
+    {
+      "text": "oreiller",
+      "alignment": "de979758c8873b95"
+    },
+    {
+      "text": "couverture",
+      "alignment": "1abe3c9c34ae9fbe"
+    },
+    {
+      "text": "matelas",
+      "alignment": "484b8e41cf9c11c4"
+    },
+    {
+      "text": "rideau",
+      "alignment": "41c777707d1b4d12"
+    },
+    {
+      "text": "lumière",
+      "alignment": "6ba7ed37df3075a2"
+    },
+    {
+      "text": "chaussons",
+      "alignment": "23523245bf22410e"
+    },
+    {
+      "text": "chambre",
+      "alignment": "de57d1eeafd2632c"
+    },
+    {
+      "text": "horloge",
+      "alignment": "9b8e2615440de309"
+    },
+    {
+      "text": "petit-déjeuner",
+      "alignment": "b1019f1767db0072"
+    },
+    {
+      "text": "serviette",
+      "alignment": "a104abe4a150651f"
+    },
+    {
+      "text": "miroir",
+      "alignment": "954ef500a531f641"
+    },
+    {
+      "text": "robinet",
+      "alignment": "67328812988acaf9"
+    },
+    {
+      "text": "lavabo",
+      "alignment": "170377bcd9fd852c"
+    },
+    {
+      "text": "eau",
+      "alignment": "3ff1501ca49d09eb"
+    },
+    {
+      "text": "savon",
+      "alignment": "b92608c0ea307d09"
+    },
+    {
+      "text": "dentifrice",
+      "alignment": "718ed1968b195689"
+    },
+    {
+      "text": "bouche",
+      "alignment": "7e44fc3d602d3e91"
+    },
+    {
+      "text": "cheveux",
+      "alignment": "7e4bd92bbbf01f28"
+    },
+    {
+      "text": "armoire",
+      "alignment": "5c5882a41ed993bd"
+    },
+    {
+      "text": "chemise",
+      "alignment": "839f21c338c8b2b2"
+    },
+    {
+      "text": "cintre",
+      "alignment": "1ddac8cdf8972c34"
+    },
+    {
+      "text": "bouton",
+      "alignment": "e2a27e71d7f287ca"
+    },
+    {
+      "text": "manche",
+      "alignment": "615a463be580260f"
+    },
+    {
+      "text": "pull",
+      "alignment": "4da2c143ade97ee9"
+    },
+    {
+      "text": "jean",
+      "alignment": "a9e8fc946346b63d"
+    },
+    {
+      "text": "ceinture",
+      "alignment": "b1a761747798b870"
+    },
+    {
+      "text": "manteau",
+      "alignment": "45c5a3503f4a19b6"
+    },
+    {
+      "text": "poche",
+      "alignment": "fb236e5caffc944a"
+    },
+    {
+      "text": "chaussettes",
+      "alignment": "e230480622e415fa"
+    },
+    {
+      "text": "bottes",
+      "alignment": "ad1b9c3a95d8ff57"
+    },
+    {
+      "text": "chapeau",
+      "alignment": "cd420a7b4394b968"
+    },
+    {
+      "text": "bol",
+      "alignment": "c86ac09391aa18dc"
+    },
+    {
+      "text": "cuillère",
+      "alignment": "96b1932a3c045c3f"
+    },
+    {
+      "text": "table",
+      "alignment": "f9eea3190a7b0b0a"
+    },
+    {
+      "text": "frère",
+      "alignment": "d44185c895878192"
+    },
+    {
+      "text": "fourchette",
+      "alignment": "b44f8da73063d5f9"
+    },
+    {
+      "text": "couteau",
+      "alignment": "1115e39f71c89bd7"
+    },
+    {
+      "text": "bouilloire",
+      "alignment": "b156d4719b0cc351"
+    },
+    {
+      "text": "cuisinière",
+      "alignment": "9e565d0a3b499ab3"
+    },
+    {
+      "text": "jus",
+      "alignment": "211c83e026c68975"
+    },
+    {
+      "text": "verre",
+      "alignment": "86094c0958473666"
+    },
+    {
+      "text": "bouteille",
+      "alignment": "86fa3bef71b8604c"
+    },
+    {
+      "text": "plateau",
+      "alignment": "0a628d929de6a578"
+    },
+    {
+      "text": "carotte",
+      "alignment": "b652b70d83679869"
+    },
+    {
+      "text": "légume",
+      "alignment": "b601f4692a08dc0d"
+    },
+    {
+      "text": "oignon",
+      "alignment": "b6a30935227b2384"
+    },
+    {
+      "text": "ail",
+      "alignment": "7a2ab8779271845a"
+    },
+    {
+      "text": "gingembre",
+      "alignment": "0bb072e9107c90eb"
+    },
+    {
+      "text": "concombre",
+      "alignment": "39fac6efdfdb8ea6"
+    },
+    {
+      "text": "tomate",
+      "alignment": "8c5835bc826d960e"
+    },
+    {
+      "text": "poivron",
+      "alignment": "c4857003cae0ebb8"
+    },
+    {
+      "text": "chou",
+      "alignment": "c83992ae54733183"
+    },
+    {
+      "text": "laitue",
+      "alignment": "e5aa9750e48202eb"
+    },
+    {
+      "text": "champignon",
+      "alignment": "bdd59755c4b09dc7"
+    },
+    {
+      "text": "épinard",
+      "alignment": "093f8cbfdea8ec20"
+    },
+    {
+      "text": "radis",
+      "alignment": "dafb86796bafe465"
+    },
+    {
+      "text": "pomme",
+      "alignment": "8b3d8f6a3d54d1d7"
+    },
+    {
+      "text": "pêche",
+      "alignment": "fac0379dfeeaac17"
+    },
+    {
+      "text": "orange",
+      "alignment": "8c7157efc3fa75db"
+    },
+    {
+      "text": "banane",
+      "alignment": "858be03c86171666"
+    },
+    {
+      "text": "raisin",
+      "alignment": "4d4ca52607d5e0bd"
+    },
+    {
+      "text": "melon",
+      "alignment": "2bab311f07c20a25"
+    },
+    {
+      "text": "pastèque",
+      "alignment": "09b5bee3d909faff"
+    },
+    {
+      "text": "fraise",
+      "alignment": "186d623db011322e"
+    },
+    {
+      "text": "cerise",
+      "alignment": "a19b66ede48c8d69"
+    },
+    {
+      "text": "citron",
+      "alignment": "5e9b20091ea3eae0"
+    },
+    {
+      "text": "mangue",
+      "alignment": "a4bc5fc3b4bc6bcb"
+    },
+    {
+      "text": "ananas",
+      "alignment": "a623a532c48dbbfd"
+    },
+    {
+      "text": "farine",
+      "alignment": "8ff7b2b695a00931"
+    },
+    {
+      "text": "sel",
+      "alignment": "ff46a7e7376ce91c"
+    },
+    {
+      "text": "pâte",
+      "alignment": "2551d2205c8e894d"
+    },
+    {
+      "text": "huile",
+      "alignment": "a31fefe39292a682"
+    },
+    {
+      "text": "casserole",
+      "alignment": "e66dc178edc50ee3"
+    },
+    {
+      "text": "nouilles",
+      "alignment": "622143d00df2feb6"
+    },
+    {
+      "text": "bouillon",
+      "alignment": "3691306796c4283e"
+    },
+    {
+      "text": "bœuf",
+      "alignment": "a2821e751eaca252"
+    },
+    {
+      "text": "sauce",
+      "alignment": "ff58d7f8ecc9c6dc"
+    },
+    {
+      "text": "déjeuner",
+      "alignment": "0dbddb6aec9d6708"
+    },
+    {
+      "text": "sucre",
+      "alignment": "5078e6e3594f66cf"
+    },
+    {
+      "text": "cacao",
+      "alignment": "1b28d2c4d3d11857"
+    },
+    {
+      "text": "gâteau",
+      "alignment": "6857da1daa14d626"
+    },
+    {
+      "text": "œuf",
+      "alignment": "c2d4fdcffc6ad5f4"
+    },
+    {
+      "text": "crème",
+      "alignment": "52e9fa433f69c845"
+    },
+    {
+      "text": "four",
+      "alignment": "0f66e8bfa68984fe"
+    },
+    {
+      "text": "cuisine",
+      "alignment": "a9cadc6e6d521312"
+    },
+    {
+      "text": "chocolat",
+      "alignment": "db7652ed847d5293"
+    },
+    {
+      "text": "bougie",
+      "alignment": "87d4187e3aab38b5"
+    },
+    {
+      "text": "sonnerie",
+      "alignment": "a2300b8aa23604f6"
+    },
+    {
+      "text": "enseignant",
+      "alignment": "e232fa071bf7d3b8"
+    },
+    {
+      "text": "élève",
+      "alignment": "c7caa8860a6bc838"
+    },
+    {
+      "text": "tableau",
+      "alignment": "5c1d803c57340134"
+    },
+    {
+      "text": "cahiers",
+      "alignment": "0834fa795c23a767"
+    },
+    {
+      "text": "page",
+      "alignment": "e49be9946ff5f901"
+    },
+    {
+      "text": "question",
+      "alignment": "739262a7d0a681da"
+    },
+    {
+      "text": "réponse",
+      "alignment": "d0b922c667a37167"
+    },
+    {
+      "text": "ami",
+      "alignment": "7dac423e71de0a0e"
+    },
+    {
+      "text": "devoirs",
+      "alignment": "a2cc974e0affed39"
+    },
+    {
+      "text": "affiche",
+      "alignment": "1bb3765e67746905"
+    },
+    {
+      "text": "crayon",
+      "alignment": "a9c809a902fd91c8"
+    },
+    {
+      "text": "papier",
+      "alignment": "7d58553aafa74f06"
+    },
+    {
+      "text": "cercle",
+      "alignment": "765ec8804ae21528"
+    },
+    {
+      "text": "carré",
+      "alignment": "7f4222928b58932a"
+    },
+    {
+      "text": "triangle",
+      "alignment": "bec928329a0e9d03"
+    },
+    {
+      "text": "pinceau",
+      "alignment": "80dc2f8fa1f25432"
+    },
+    {
+      "text": "peinture",
+      "alignment": "1ca97fbfa359cfb3"
+    },
+    {
+      "text": "couleur",
+      "alignment": "230c1228b0ad7852"
+    },
+    {
+      "text": "encre",
+      "alignment": "e58f4b7af613b515"
+    },
+    {
+      "text": "colle",
+      "alignment": "79f6365f69b275e4"
+    },
+    {
+      "text": "guitare",
+      "alignment": "c5e806ec3c58cf67"
+    },
+    {
+      "text": "piano",
+      "alignment": "b042e6dddf5ac475"
+    },
+    {
+      "text": "tambour",
+      "alignment": "5dc78e413f5174d3"
+    },
+    {
+      "text": "chanson",
+      "alignment": "566253a25933b94a"
+    },
+    {
+      "text": "voix",
+      "alignment": "7c50f151fae38c60"
+    },
+    {
+      "text": "concert",
+      "alignment": "066867b063322042"
+    },
+    {
+      "text": "public",
+      "alignment": "ddb385e8e27702f7"
+    },
+    {
+      "text": "équipe",
+      "alignment": "b891cc7daa7a7f2c"
+    },
+    {
+      "text": "entraîneur",
+      "alignment": "af04cdc8825e8cd3"
+    },
+    {
+      "text": "terrain",
+      "alignment": "f1beea613f084704"
+    },
+    {
+      "text": "joueur",
+      "alignment": "3dc37f7f29094ad4"
+    },
+    {
+      "text": "ballon",
+      "alignment": "d89c08e8d7c73bca"
+    },
+    {
+      "text": "but",
+      "alignment": "7aa7ad322a6374a6"
+    },
+    {
+      "text": "bonnet",
+      "alignment": "3f7e6df1c0e587e3"
+    },
+    {
+      "text": "casier",
+      "alignment": "65c3be55b3922c2f"
+    },
+    {
+      "text": "piscine",
+      "alignment": "eba34cb4bfbb3795"
+    },
+    {
+      "text": "couloir",
+      "alignment": "d13724f7e8ca0ee9"
+    },
+    {
+      "text": "vélo",
+      "alignment": "abe0801d110d3834"
+    },
+    {
+      "text": "pneu",
+      "alignment": "22511fbabeda1e4e"
+    },
+    {
+      "text": "roue",
+      "alignment": "b8b3aa1a13b05eb7"
+    },
+    {
+      "text": "pompe",
+      "alignment": "60aaf006f45c19f3"
+    },
+    {
+      "text": "frein",
+      "alignment": "fea2ccfe03d716e0"
+    },
+    {
+      "text": "pédale",
+      "alignment": "3ceef3becc6ed1fc"
+    },
+    {
+      "text": "chaîne",
+      "alignment": "714c77ed8d72f940"
+    },
+    {
+      "text": "casque",
+      "alignment": "d390dfc12d502349"
+    },
+    {
+      "text": "chemin",
+      "alignment": "79c76b4b56cd0809"
+    },
+    {
+      "text": "colline",
+      "alignment": "7d91deed2407234f"
+    },
+    {
+      "text": "pont",
+      "alignment": "0f6d4f6f573ba515"
+    },
+    {
+      "text": "bâtiment",
+      "alignment": "6d8bb26baaa32753"
+    },
+    {
+      "text": "rue",
+      "alignment": "e8f242823373a780"
+    },
+    {
+      "text": "coin",
+      "alignment": "6b3372f512bed6b2"
+    },
+    {
+      "text": "trottoir",
+      "alignment": "52416fba190b392f"
+    },
+    {
+      "text": "taxi",
+      "alignment": "4b515c66fc0f2c59"
+    },
+    {
+      "text": "camion",
+      "alignment": "60db355ee5e2bfc5"
+    },
+    {
+      "text": "moto",
+      "alignment": "d36e2aa532baae8b"
+    },
+    {
+      "text": "conducteur",
+      "alignment": "2e950b25403ad3fa"
+    },
+    {
+      "text": "enfant",
+      "alignment": "ded269f422d39c1e"
+    },
+    {
+      "text": "circulation",
+      "alignment": "9a1518e30e408884"
+    },
+    {
+      "text": "gare",
+      "alignment": "b250d790f0f762c4"
+    },
+    {
+      "text": "billet",
+      "alignment": "5ea2af0804176c6d"
+    },
+    {
+      "text": "écran",
+      "alignment": "8b62c2615df24e92"
+    },
+    {
+      "text": "train",
+      "alignment": "05c654a1a68f23f0"
+    },
+    {
+      "text": "passager",
+      "alignment": "a293fe828fa76953"
+    },
+    {
+      "text": "siège",
+      "alignment": "f8654f06c19e8445"
+    },
+    {
+      "text": "aéroport",
+      "alignment": "d7bbd3ec89c38d5d"
+    },
+    {
+      "text": "passeport",
+      "alignment": "c166819f755e8d80"
+    },
+    {
+      "text": "bagages",
+      "alignment": "10b6bf8587ea8c29"
+    },
+    {
+      "text": "hôtel",
+      "alignment": "1d9a0bedc64d51e3"
+    },
+    {
+      "text": "réservation",
+      "alignment": "86c9f608f86edafb"
+    },
+    {
+      "text": "ascenseur",
+      "alignment": "501f0717e790dbac"
+    },
+    {
+      "text": "balcon",
+      "alignment": "e0fff5be12ef2e57"
+    },
+    {
+      "text": "rivière",
+      "alignment": "260d0fce27744ceb"
+    },
+    {
+      "text": "plage",
+      "alignment": "32a09357fe08cb00"
+    },
+    {
+      "text": "sable",
+      "alignment": "d6c882332dab9858"
+    },
+    {
+      "text": "vague",
+      "alignment": "24b11f63d39df873"
+    },
+    {
+      "text": "coquillage",
+      "alignment": "cb210ddc6906655f"
+    },
+    {
+      "text": "bateau",
+      "alignment": "ce7c0eb8a52a16b8"
+    },
+    {
+      "text": "île",
+      "alignment": "53839940f2667b8b"
+    },
+    {
+      "text": "forêt",
+      "alignment": "adb52179de2f37d0"
+    },
+    {
+      "text": "lac",
+      "alignment": "76e2d1d741c66228"
+    },
+    {
+      "text": "tente",
+      "alignment": "b5e4eee06669f0e4"
+    },
+    {
+      "text": "corde",
+      "alignment": "57fc5afe87259f53"
+    },
+    {
+      "text": "boussole",
+      "alignment": "6283f0d45ce759a0"
+    },
+    {
+      "text": "ferme",
+      "alignment": "950afa937c5eab5b"
+    },
+    {
+      "text": "clôture",
+      "alignment": "74e17edd0dac71c5"
+    },
+    {
+      "text": "vache",
+      "alignment": "7c4862d9c2c7eedc"
+    },
+    {
+      "text": "cheval",
+      "alignment": "40f3e723bf4be3bb"
+    },
+    {
+      "text": "cochon",
+      "alignment": "93e3004f9f9c2f14"
+    },
+    {
+      "text": "chèvre",
+      "alignment": "025e81520178896a"
+    },
+    {
+      "text": "mouton",
+      "alignment": "8b1e365e9aefb624"
+    },
+    {
+      "text": "canard",
+      "alignment": "a594aa2393506a46"
+    },
+    {
+      "text": "poulet",
+      "alignment": "a7e7b37f815ffd1f"
+    },
+    {
+      "text": "lapin",
+      "alignment": "5c0276fd4da52153"
+    },
+    {
+      "text": "grenouille",
+      "alignment": "b832a436828487fa"
+    },
+    {
+      "text": "chiot",
+      "alignment": "1154b3b5212b58c8"
+    },
+    {
+      "text": "collier",
+      "alignment": "71039d49e04e3f32"
+    },
+    {
+      "text": "laisse",
+      "alignment": "7f052a53e62b7abb"
+    },
+    {
+      "text": "chat",
+      "alignment": "9beea0219cdbef8f"
+    },
+    {
+      "text": "chaton",
+      "alignment": "ade48d23676bb658"
+    },
+    {
+      "text": "oiseau",
+      "alignment": "231291baee9da673"
+    },
+    {
+      "text": "prévisions",
+      "alignment": "43866483eb7828d1"
+    },
+    {
+      "text": "température",
+      "alignment": "96cf82343683daa3"
+    },
+    {
+      "text": "brouillard",
+      "alignment": "7efcc3e4d51a31cc"
+    },
+    {
+      "text": "orage",
+      "alignment": "1e0d08754ae33d75"
+    },
+    {
+      "text": "pluie",
+      "alignment": "b8323bd806f6d0c4"
+    },
+    {
+      "text": "arc-en-ciel",
+      "alignment": "5ed6e38c4590489f"
+    },
+    {
+      "text": "printemps",
+      "alignment": "006269adbc0633f9"
+    },
+    {
+      "text": "graine",
+      "alignment": "ea49aeafd5851ff6"
+    },
+    {
+      "text": "racine",
+      "alignment": "7a764d04584bbd98"
+    },
+    {
+      "text": "feuille",
+      "alignment": "bdfea9a114b7d2fd"
+    },
+    {
+      "text": "été",
+      "alignment": "1b52455d292f1233"
+    },
+    {
+      "text": "fleur",
+      "alignment": "94e563adba6354d2"
+    },
+    {
+      "text": "automne",
+      "alignment": "3e0e3ec7987ea1d7"
+    },
+    {
+      "text": "hiver",
+      "alignment": "8aa3642bf2df158b"
+    },
+    {
+      "text": "lettre",
+      "alignment": "d5380835181a9da1"
+    },
+    {
+      "text": "enveloppe",
+      "alignment": "f190a6874dfff3d2"
+    },
+    {
+      "text": "timbre",
+      "alignment": "7b2a3959aaddc155"
+    },
+    {
+      "text": "adresse",
+      "alignment": "13c0a32ad754778f"
+    },
+    {
+      "text": "cadeau",
+      "alignment": "27d5722849688a07"
+    },
+    {
+      "text": "boîte",
+      "alignment": "658f5e5ccc7df619"
+    },
+    {
+      "text": "banque",
+      "alignment": "ea4be4bfcf40d64d"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "wake",
+      "lines": [
+        {
+          "text": "Je me redresse lentement et laisse mes yeux s’habituer à la lumière du matin.",
+          "alignment": "f4eeacbea205f106"
+        },
+        {
+          "text": "La chambre est calme tandis que la maison dort encore.",
+          "alignment": "8262ebdabd7941b1"
+        },
+        {
+          "text": "Je plie soigneusement la couverture au pied du lit.",
+          "alignment": "b37604d835b0b84f"
+        },
+        {
+          "text": "L’air frais entre quand j’ouvre la fenêtre de la chambre.",
+          "alignment": "afd47649fa9e3e4d"
+        },
+        {
+          "text": "Ma matinée commence par un moment paisible près de la fenêtre.",
+          "alignment": "30a9214ede957d07"
+        },
+        {
+          "text": "Je laisse la chambre prête pour une nouvelle journée.",
+          "alignment": "0fbc245f918f1a65"
+        }
+      ]
+    },
+    {
+      "id": "wash",
+      "lines": [
+        {
+          "text": "Un peu d’eau coule le long du lavabo.",
+          "alignment": "3524af429ef2ffc3"
+        },
+        {
+          "text": "Le miroir s’embue tandis que la vapeur remplit la pièce chaude.",
+          "alignment": "aee247e08f0a52e8"
+        },
+        {
+          "text": "Je me brosse les dents lentement et en nettoie le fond.",
+          "alignment": "ac52cc6c35bdd456"
+        },
+        {
+          "text": "Je me rince bien les mains avant de prendre la serviette.",
+          "alignment": "21cc37c7c4513fa2"
+        },
+        {
+          "text": "Le parfum frais du savon me réveille pour la journée.",
+          "alignment": "21c6a88c967e37e5"
+        },
+        {
+          "text": "Je sors de la salle de bains propre et prêt à partir.",
+          "alignment": "6f6afe626fb1869b"
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "lines": [
+        {
+          "text": "Je choisis aujourd’hui une chemise propre et confortable.",
+          "alignment": "3f718778c0884a98"
+        },
+        {
+          "text": "Le pull me tient chaud dans l’air frais du matin.",
+          "alignment": "7ba03c26f5199a5b"
+        },
+        {
+          "text": "Je lisse le tissu avant de quitter la chambre.",
+          "alignment": "8eda863c1aa7d226"
+        },
+        {
+          "text": "Je me regarde dans le miroir et vérifie que tout me va.",
+          "alignment": "462e19d1a4d050c9"
+        },
+        {
+          "text": "Mon manteau est près de la porte pour sortir.",
+          "alignment": "8ae07be3bd0c201c"
+        },
+        {
+          "text": "M’habiller m’aide à me sentir prêt pour la journée.",
+          "alignment": "7f160cef1a2e7c4c"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "lines": [
+        {
+          "text": "Mon frère apporte les tartines pendant que je prépare le petit-déjeuner.",
+          "alignment": "258afcfd9f230f2e"
+        },
+        {
+          "text": "La bouilloire est chaude, alors je verse du thé dans deux tasses.",
+          "alignment": "26c272a2a8d69756"
+        },
+        {
+          "text": "Nous nous asseyons ensemble pour un petit-déjeuner tranquille.",
+          "alignment": "50b30c96676c39e1"
+        },
+        {
+          "text": "Un peu de confiture rend les tartines plus sucrées aujourd’hui.",
+          "alignment": "7899efd8af8a6b9b"
+        },
+        {
+          "text": "Je débarrasse la table quand nous avons fini de manger.",
+          "alignment": "fb284bb8c2f95456"
+        },
+        {
+          "text": "La cuisine est rangée avant que nous partions ensemble.",
+          "alignment": "840ab306147b545d"
+        }
+      ]
+    },
+    {
+      "id": "produce",
+      "lines": [
+        {
+          "text": "Je choisis des légumes frais pour le repas du soir.",
+          "alignment": "69ec6b770439b57f"
+        },
+        {
+          "text": "Les couleurs vives rendent l’étal du marché accueillant.",
+          "alignment": "dd912df634f8519b"
+        },
+        {
+          "text": "Je demande au vendeur de mettre le tout dans mon sac.",
+          "alignment": "6e98429c0a89c9d7"
+        },
+        {
+          "text": "Une douce brise traverse l’allée animée du marché.",
+          "alignment": "23d428104675960a"
+        },
+        {
+          "text": "Je rapporte les légumes à la maison pour préparer une soupe chaude.",
+          "alignment": "f5882f6e9a03ee2e"
+        },
+        {
+          "text": "Les ingrédients frais donneront bon goût à notre dîner.",
+          "alignment": "69e6bdf3d1702d6f"
+        }
+      ]
+    },
+    {
+      "id": "fruitstand",
+      "lines": [
+        {
+          "text": "Nous choisissons des fruits mûrs pour notre pique-nique.",
+          "alignment": "c6b4b93428378e89"
+        },
+        {
+          "text": "Ma sœur lave chaque fruit avant que nous nous asseyions.",
+          "alignment": "9d4e007676c96f5e"
+        },
+        {
+          "text": "Ces fruits sucrés font un délicieux goûter en plein air.",
+          "alignment": "1d1f26421cb030d4"
+        },
+        {
+          "text": "Nous trouvons un endroit ombragé sous un grand arbre feuillu.",
+          "alignment": "839a05541ad8a768"
+        },
+        {
+          "text": "Une brise fraîche rend l’après-midi ensoleillé agréable.",
+          "alignment": "cb6c9ebef77cc6ef"
+        },
+        {
+          "text": "Nous rangeons les fruits et continuons notre promenade ensemble.",
+          "alignment": "b919fccb3b3f27b0"
+        }
+      ]
+    },
+    {
+      "id": "cook",
+      "lines": [
+        {
+          "text": "Ma sœur lave les épinards et les pousses de soja.",
+          "alignment": "f13f64517ce02efd"
+        },
+        {
+          "text": "Nous éminçons les oignons verts et les mettons dans une petite assiette.",
+          "alignment": "83caaad693b04831"
+        },
+        {
+          "text": "Je sors des bols propres et des baguettes pour le déjeuner.",
+          "alignment": "d88eb6dc55a65c85"
+        },
+        {
+          "text": "Je verse le bouillon chaud dans chaque bol.",
+          "alignment": "3531b951de30ef65"
+        },
+        {
+          "text": "Nous portons les bols à table pendant qu’ils sont encore chauds.",
+          "alignment": "3dbea5ef582b94be"
+        },
+        {
+          "text": "Ma famille s’assoit et commence à déjeuner ensemble.",
+          "alignment": "aed8077654fe6792"
+        }
+      ]
+    },
+    {
+      "id": "bake",
+      "lines": [
+        {
+          "text": "Je beurre le moule pour que le gâteau se démoule facilement.",
+          "alignment": "6c8bb3e32f5ee54f"
+        },
+        {
+          "text": "Nous raclons le reste de la pâte dans le bol.",
+          "alignment": "73c70d9a1d227b1d"
+        },
+        {
+          "text": "Je règle le minuteur et vérifie que la porte du four est fermée.",
+          "alignment": "73f14a1e28512e8b"
+        },
+        {
+          "text": "Nous attendons que le gâteau soit bien cuit avant d’ouvrir le four.",
+          "alignment": "17da16fe27c202f1"
+        },
+        {
+          "text": "Je laisse le gâteau refroidir sur une grille avant de le décorer.",
+          "alignment": "ab80156e432bb814"
+        },
+        {
+          "text": "Ma famille se réunit autour de la table pour l’anniversaire.",
+          "alignment": "2ee0caf893a89a58"
+        }
+      ]
+    },
+    {
+      "id": "classroom",
+      "lines": [
+        {
+          "text": "Je pose mon cahier sur le bureau avant le début du cours.",
+          "alignment": "ca207e99940f124e"
+        },
+        {
+          "text": "Notre enseignante écrit un nouveau mot au tableau.",
+          "alignment": "7dc2b58cfebc8824"
+        },
+        {
+          "text": "Je lève la main quand je connais la réponse.",
+          "alignment": "6ff461a89b75c2b9"
+        },
+        {
+          "text": "Une camarade prête une règle à l’élève assise à côté d’elle.",
+          "alignment": "90486eb7a5b1bbbb"
+        },
+        {
+          "text": "Nous travaillons tranquillement par deux jusqu’à la sonnerie.",
+          "alignment": "99fd7faf1fe50cff"
+        },
+        {
+          "text": "Je range mes livres et remercie l’enseignante près de la porte.",
+          "alignment": "3c4f825ec2a84fd4"
+        }
+      ]
+    },
+    {
+      "id": "artroom",
+      "lines": [
+        {
+          "text": "Je choisis une feuille de papier propre pour mon dessin.",
+          "alignment": "75a4e4f284bf51b1"
+        },
+        {
+          "text": "L’enseignante pose des crayons de couleur près de chaque table.",
+          "alignment": "c4b7f60842af4fc7"
+        },
+        {
+          "text": "J’esquisse légèrement les fleurs avant de les colorier.",
+          "alignment": "bea01c9e8888dd1e"
+        },
+        {
+          "text": "Mon ami mélange du bleu et du jaune pour obtenir du vert.",
+          "alignment": "75c50c12f04ea85f"
+        },
+        {
+          "text": "Nous rinçons nos pinceaux dans un pot d’eau claire.",
+          "alignment": "645201c6c5afe687"
+        },
+        {
+          "text": "Je pose mon dessin terminé sur l’étagère de séchage.",
+          "alignment": "c07be265c87e00ca"
+        }
+      ]
+    },
+    {
+      "id": "musicroom",
+      "lines": [
+        {
+          "text": "Je place la partition sur un pupitre bien visible de tous.",
+          "alignment": "c5fd5c3381127e13"
+        },
+        {
+          "text": "Le pianiste et moi choisissons une note de départ confortable.",
+          "alignment": "ad4e40a21d7357b8"
+        },
+        {
+          "text": "Nous répétons le premier passage jusqu’à ce que le rythme soit juste.",
+          "alignment": "7e572402789c9fe9"
+        },
+        {
+          "text": "Notre groupe répète les transitions entre chaque couplet.",
+          "alignment": "4db4a70b44cf57da"
+        },
+        {
+          "text": "Nous faisons une pause pour boire et nous reposer avant le spectacle.",
+          "alignment": "f7b7fffbedf93bd2"
+        },
+        {
+          "text": "L’animateur présente notre groupe avant notre entrée sur scène.",
+          "alignment": "61d93c2e0641e7d5"
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "lines": [
+        {
+          "text": "Notre équipe s’étire ensemble avant le début du match.",
+          "alignment": "ca6e47dce3db1e9b"
+        },
+        {
+          "text": "L’entraîneur explique la prochaine action près du terrain.",
+          "alignment": "1c55365c74ed24e6"
+        },
+        {
+          "text": "Je passe le ballon avec soin à mon coéquipier démarqué.",
+          "alignment": "2acf6c598506e3c7"
+        },
+        {
+          "text": "L’arbitre arrête le match quand quelqu’un tombe.",
+          "alignment": "c4fcd8d858b96884"
+        },
+        {
+          "text": "Nous nous encourageons même lorsque le score est serré.",
+          "alignment": "c87b08488d0cf8c7"
+        },
+        {
+          "text": "Après le coup de sifflet final, nous remercions l’autre équipe.",
+          "alignment": "06e0cf4a7136b8a1"
+        }
+      ]
+    },
+    {
+      "id": "swim",
+      "lines": [
+        {
+          "text": "Je pose ma serviette à portée de main.",
+          "alignment": "058eda124e43128d"
+        },
+        {
+          "text": "L’entraîneur demande à tout le monde de rester derrière la ligne.",
+          "alignment": "9bde65a318f6ab27"
+        },
+        {
+          "text": "Je rince mes lunettes avant d’entrer dans l’eau.",
+          "alignment": "9c8d51b89183a1f9"
+        },
+        {
+          "text": "Un nageur fait signe quand la ligne d’eau est de nouveau libre.",
+          "alignment": "12b4483a7fa6fdc7"
+        },
+        {
+          "text": "Je me repose un instant et bois de l’eau fraîche.",
+          "alignment": "c68bf02b35377f8e"
+        },
+        {
+          "text": "La piscine va bientôt fermer, alors je rassemble mes affaires.",
+          "alignment": "da757320a13bfe48"
+        }
+      ]
+    },
+    {
+      "id": "bike",
+      "lines": [
+        {
+          "text": "Je pousse le vélo à l’ombre, près d’un arbre.",
+          "alignment": "8ae94b20270e0ea8"
+        },
+        {
+          "text": "Un voisin tient le vélo pendant que je serre le boulon.",
+          "alignment": "91d46a2e4ddd67eb"
+        },
+        {
+          "text": "Le pneu est bien ferme après que j’y ai ajouté un peu d’air.",
+          "alignment": "74c2c2fe0e9dfbd9"
+        },
+        {
+          "text": "J’essuie la graisse de mes mains avec un chiffon.",
+          "alignment": "b82aad84ee5cf1f2"
+        },
+        {
+          "text": "Je sonne doucement avant de dépasser un piéton.",
+          "alignment": "3f32a48df7aa6be1"
+        },
+        {
+          "text": "Nous roulons lentement jusqu’à ce que le chemin devienne lisse.",
+          "alignment": "3532acdb04db0ea2"
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "lines": [
+        {
+          "text": "Un commerçant balaie les feuilles devant sa porte.",
+          "alignment": "acf9d3d2c2ebe433"
+        },
+        {
+          "text": "Un livreur pousse un chariot près du café.",
+          "alignment": "f0c1e8cc2c0bdc60"
+        },
+        {
+          "text": "Je m’arrête au bord du trottoir et regarde d’abord des deux côtés.",
+          "alignment": "f7cc656a1aa58e1c"
+        },
+        {
+          "text": "Le feu change et les gens traversent ensemble.",
+          "alignment": "264d48f18b317157"
+        },
+        {
+          "text": "Je demande à un passant quel chemin mène au parc.",
+          "alignment": "80dadf425df1448d"
+        },
+        {
+          "text": "J’arrive à l’entrée et vérifie le nom de la rue.",
+          "alignment": "c938dc4222e55925"
+        }
+      ]
+    },
+    {
+      "id": "rail",
+      "lines": [
+        {
+          "text": "Je garde mon billet dans une poche près de mon téléphone.",
+          "alignment": "1303fd5a7a35045e"
+        },
+        {
+          "text": "Le quai est calme pendant que nous attendons l’embarquement.",
+          "alignment": "7383306ecf467e2b"
+        },
+        {
+          "text": "Un agent de la gare m’aide à soulever ma valise.",
+          "alignment": "050255d94a82786b"
+        },
+        {
+          "text": "Je laisse un passager âgé prendre la place la plus proche.",
+          "alignment": "674e044f532c4f90"
+        },
+        {
+          "text": "Le train avance doucement tandis que les portes se ferment derrière nous.",
+          "alignment": "2c6f33aa92d4c48e"
+        },
+        {
+          "text": "Je récupère mon sac avant l’arrivée à notre gare.",
+          "alignment": "542ca1b695e7399d"
+        }
+      ]
+    },
+    {
+      "id": "flight",
+      "lines": [
+        {
+          "text": "Je place mon passeport dans la poche avant de mon sac.",
+          "alignment": "ab72b2c8c76bb660"
+        },
+        {
+          "text": "L’employé sourit et m’indique où faire la queue.",
+          "alignment": "0c04df712741e502"
+        },
+        {
+          "text": "J’achète une bouteille d’eau près de la porte d’embarquement.",
+          "alignment": "0ded75f99a0b1e1b"
+        },
+        {
+          "text": "L’équipage nous demande de laisser l’allée dégagée.",
+          "alignment": "f95027a85a0ae2f7"
+        },
+        {
+          "text": "J’attache ma ceinture et place mon sac sous le siège.",
+          "alignment": "b97868977e6d9be5"
+        },
+        {
+          "text": "Nous atterrissons sans encombre et je remercie l’équipage en sortant.",
+          "alignment": "f6f0daf6e62848b1"
+        }
+      ]
+    },
+    {
+      "id": "hotel",
+      "lines": [
+        {
+          "text": "Je demande à la réceptionniste à quelle heure le petit-déjeuner est servi.",
+          "alignment": "78144c1300837fd7"
+        },
+        {
+          "text": "La carte-clé ouvre la porte du premier coup.",
+          "alignment": "7b738301a3f7244e"
+        },
+        {
+          "text": "J’ouvre les rideaux pour laisser entrer la lumière du matin.",
+          "alignment": "a6fe53464335deca"
+        },
+        {
+          "text": "Une personne du ménage laisse des serviettes propres près du lavabo.",
+          "alignment": "b2b7b0b23a426503"
+        },
+        {
+          "text": "Je demande à l’accueil comment aller au café voisin.",
+          "alignment": "1a495ad767af3d43"
+        },
+        {
+          "text": "Avant de partir, je vérifie que je n’oublie pas mon chargeur dans la chambre.",
+          "alignment": "0784361e144e4f9d"
+        }
+      ]
+    },
+    {
+      "id": "shore",
+      "lines": [
+        {
+          "text": "Nous étalons une couverture près des dunes pour déjeuner.",
+          "alignment": "4655d3c49c6ff33d"
+        },
+        {
+          "text": "Un enfant construit une petite tour avec du sable humide.",
+          "alignment": "2a0796298db4fcb4"
+        },
+        {
+          "text": "L’eau est froide, alors je reste près du bord.",
+          "alignment": "4e6fb148ed0b0218"
+        },
+        {
+          "text": "Nous couvrons la nourriture quand les mouettes s’approchent.",
+          "alignment": "be995cf2f5aabb19"
+        },
+        {
+          "text": "Je secoue le sable de mes sandales près du sentier.",
+          "alignment": "503b958f9fe8482c"
+        },
+        {
+          "text": "Nous laissons la plage propre avant de rentrer.",
+          "alignment": "10ff57cbae2d85eb"
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "lines": [
+        {
+          "text": "Je choisis un endroit plat pour étendre mon sac de couchage.",
+          "alignment": "33669c72a725eccb"
+        },
+        {
+          "text": "Nous gardons la nourriture bien fermée dans une boîte.",
+          "alignment": "89904e4aeaf1348a"
+        },
+        {
+          "text": "La bouilloire chauffe sur le feu pendant que nous parlons.",
+          "alignment": "a14d4280eba6edea"
+        },
+        {
+          "text": "J’accroche une lanterne à un endroit visible pour tous.",
+          "alignment": "0d748025998b7863"
+        },
+        {
+          "text": "Nous écoutons le calme de la forêt avant de nous coucher.",
+          "alignment": "fd6ea47002ddf7ed"
+        },
+        {
+          "text": "Le matin, je plie la tente et range soigneusement les affaires.",
+          "alignment": "bdc9c3f287ed590c"
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "lines": [
+        {
+          "text": "Le fermier remplit un seau d’eau potable propre.",
+          "alignment": "9afc1604a2fad748"
+        },
+        {
+          "text": "Un jeune veau reste près de sa mère dans l’étable.",
+          "alignment": "94ea74f292311d33"
+        },
+        {
+          "text": "Je ferme la barrière après avoir apporté le fourrage.",
+          "alignment": "691035338af987cc"
+        },
+        {
+          "text": "Les canards traversent l’étang en pagayant en petit groupe.",
+          "alignment": "058d403dc2416971"
+        },
+        {
+          "text": "Un coq chante quand commencent les tâches du matin.",
+          "alignment": "cbc6331ddbd4c179"
+        },
+        {
+          "text": "Nous laissons les animaux se reposer à l’ombre.",
+          "alignment": "ab2f22a35649046a"
+        }
+      ]
+    },
+    {
+      "id": "pets",
+      "lines": [
+        {
+          "text": "Je remplis la gamelle d’eau avant de sortir le chien.",
+          "alignment": "f6873525c2de79b4"
+        },
+        {
+          "text": "Le chien attend calmement pendant que j’ouvre le portail du jardin.",
+          "alignment": "32daa2a7248412b4"
+        },
+        {
+          "text": "Mon chiot s’assoit patiemment pendant que je brosse son pelage.",
+          "alignment": "c01f6ed89ea21680"
+        },
+        {
+          "text": "Le chaton s’étire et se blottit près de la fenêtre.",
+          "alignment": "5ae1c09280e2c364"
+        },
+        {
+          "text": "Je range le jouet pour que personne ne trébuche dessus.",
+          "alignment": "ac9b6b426e04f06b"
+        },
+        {
+          "text": "Après notre promenade, j’essuie la boue de ses pattes.",
+          "alignment": "03f415b77fd3c847"
+        }
+      ]
+    },
+    {
+      "id": "weatherdesk",
+      "lines": [
+        {
+          "text": "L’air chaud embue les fenêtres.",
+          "alignment": "52e2685791058762"
+        },
+        {
+          "text": "Nous rentrons le linge sec avant la pluie.",
+          "alignment": "319b76ed552e5a83"
+        },
+        {
+          "text": "Je ferme la fenêtre avant l’arrivée du vent fort.",
+          "alignment": "7bd8734177189f64"
+        },
+        {
+          "text": "Après l’orage, les flaques brillent dans la rue calme.",
+          "alignment": "8dfc216a34fb5f55"
+        },
+        {
+          "text": "Je mets une veste légère quand la brise se rafraîchit.",
+          "alignment": "c78588c78d17caa5"
+        },
+        {
+          "text": "Je regarde de nouveau le ciel avant de prévoir notre promenade.",
+          "alignment": "ac1f80e1bff6efff"
+        }
+      ]
+    },
+    {
+      "id": "seasons",
+      "lines": [
+        {
+          "text": "J’arrose la jeune plante quand la terre est sèche.",
+          "alignment": "9aa6ee536679e2db"
+        },
+        {
+          "text": "Les journées chaudes apportent de nouvelles couleurs aux parterres.",
+          "alignment": "f8a9bf1e4bf18ae9"
+        },
+        {
+          "text": "Nous cueillons des fruits mûrs et les partageons après le déjeuner.",
+          "alignment": "4aa692c2ad32e5b9"
+        },
+        {
+          "text": "Je balaie les feuilles tombées du chemin du jardin.",
+          "alignment": "2cfc22f97932c0b9"
+        },
+        {
+          "text": "Les soirées fraîches me rappellent de prendre un manteau plus chaud.",
+          "alignment": "90cd40154f9b11d8"
+        },
+        {
+          "text": "Les oiseaux se rassemblent avant les premières gelées.",
+          "alignment": "de67c11aaed0eb65"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "lines": [
+        {
+          "text": "Je choisis un endroit calme pour écrire ma réponse.",
+          "alignment": "6631a1ac664544a3"
+        },
+        {
+          "text": "Je vérifie encore une fois l’adresse avant l’envoi.",
+          "alignment": "ae1e6abedfa7a56b"
+        },
+        {
+          "text": "Le ruban maintient la boîte cadeau bien fermée.",
+          "alignment": "cf912410ffe46277"
+        },
+        {
+          "text": "Le préposé m’aide à préparer le colis pour son transport.",
+          "alignment": "ab40641481008ffb"
+        },
+        {
+          "text": "Mon cousin demande si la lettre est bien arrivée.",
+          "alignment": "5124a057ddddecb2"
+        },
+        {
+          "text": "Mon cousin sera content d’ouvrir ce petit paquet.",
+          "alignment": "1614ffed1787e1cc"
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "lines": [
+        {
+          "text": "Quelques personnes attendent en silence près du guichet.",
+          "alignment": "5b9e3fc405b72559"
+        },
+        {
+          "text": "Je vérifie mon portefeuille avant de parler au guichetier.",
+          "alignment": "4e4f7b3e95c6ada7"
+        },
+        {
+          "text": "Le guichetier explique chaque partie du formulaire de compte.",
+          "alignment": "63f49ecf5f067426"
+        },
+        {
+          "text": "Une signature lisible aide la banque à traiter le formulaire.",
+          "alignment": "e8b0f2a2ef3ab584"
+        },
+        {
+          "text": "Je demande poliment quand le paiement sera enregistré.",
+          "alignment": "627bfe6ec033f942"
+        },
+        {
+          "text": "Je range le reçu avant de quitter l’agence.",
+          "alignment": "692fb8dcdbdc396a"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "lines": [
+        {
+          "text": "Tout le monde arrive à l’heure pour la réunion du matin.",
+          "alignment": "c70fd45c406fce41"
+        },
+        {
+          "text": "J’ouvre le rapport et relis les notes les plus récentes.",
+          "alignment": "d86383d033f80849"
+        },
+        {
+          "text": "Mon collègue me demande d’expliquer une partie.",
+          "alignment": "379455029ab54450"
+        },
+        {
+          "text": "Nous partageons nos idées et décidons des prochaines étapes.",
+          "alignment": "7b7b3941395a22e8"
+        },
+        {
+          "text": "La responsable confie une tâche précise à chacun.",
+          "alignment": "6b57482be12dce82"
+        },
+        {
+          "text": "J’envoie le compte rendu à toute l’équipe.",
+          "alignment": "cba46cff95a6ff68"
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "lines": [
+        {
+          "text": "Je place la tablette là où le signal est fort.",
+          "alignment": "92eca9d6af8790bf"
+        },
+        {
+          "text": "Mon oncle rejoint l’appel après un petit retard.",
+          "alignment": "8fef0358c2ccaf66"
+        },
+        {
+          "text": "J’entends clairement sa voix dans les haut-parleurs.",
+          "alignment": "8bdd94174121c3d8"
+        },
+        {
+          "text": "Il me raconte la photo de son voyage.",
+          "alignment": "386051fa0d0a758a"
+        },
+        {
+          "text": "J’enregistre l’image pour la regarder plus tard.",
+          "alignment": "42d087c251e8af98"
+        },
+        {
+          "text": "Nous sourions et prenons des nouvelles avant la fin de la soirée.",
+          "alignment": "caf1520737f3b542"
+        }
+      ]
+    },
+    {
+      "id": "bookshop",
+      "lines": [
+        {
+          "text": "Je parcours les rayons jusqu’à ce qu’une histoire attire mon regard.",
+          "alignment": "4937b4a24cda4980"
+        },
+        {
+          "text": "La carte sur la couverture semble ancienne et mystérieuse.",
+          "alignment": "f2b1c5a3bb21d6c9"
+        },
+        {
+          "text": "L’auteur raconte l’histoire d’un jeune voyageur courageux.",
+          "alignment": "d899db21cee54f32"
+        },
+        {
+          "text": "Je lis quelques pages avant de choisir le livre.",
+          "alignment": "7e48939cd97ade58"
+        },
+        {
+          "text": "La libraire me recommande une autre histoire tranquille.",
+          "alignment": "f410d6a24c2a9049"
+        },
+        {
+          "text": "Je rapporte mon nouveau livre dans un sac en papier.",
+          "alignment": "5afe165b3a64e501"
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "lines": [
+        {
+          "text": "L’infirmière m’écoute attentivement pendant que je décris mes symptômes.",
+          "alignment": "c465da37ce755598"
+        },
+        {
+          "text": "Je dis au médecin quand mon mal de gorge a commencé.",
+          "alignment": "2fb8038560345f81"
+        },
+        {
+          "text": "Le médecin me conseille de me reposer et de boire de l’eau chaude.",
+          "alignment": "3d6511671221253f"
+        },
+        {
+          "text": "Je demande au pharmacien comment prendre le médicament.",
+          "alignment": "976206c97f7993ad"
+        },
+        {
+          "text": "Je note le prochain rendez-vous dans mon agenda.",
+          "alignment": "be5e2ccb1deeaedd"
+        },
+        {
+          "text": "Une soirée calme à la maison m’aide à aller mieux.",
+          "alignment": "ec2e6c00e61f835f"
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "lines": [
+        {
+          "text": "Je vérifie chaque poche avant de laver les vêtements.",
+          "alignment": "749f5529e837d46f"
+        },
+        {
+          "text": "Le programme délicat convient à ma chemise en coton.",
+          "alignment": "2b336c8232ada963"
+        },
+        {
+          "text": "J’ajoute de la lessive et ferme la porte de la machine.",
+          "alignment": "a8208722de3855d4"
+        },
+        {
+          "text": "Les draps propres sont frais dans la brise de l’après-midi.",
+          "alignment": "02936bba5f82f0b7"
+        },
+        {
+          "text": "Je rassemble les chaussettes par paires avant de les ranger.",
+          "alignment": "e0ed2fe82c343f03"
+        },
+        {
+          "text": "Le fer est froid avant que je le range en sécurité.",
+          "alignment": "111b28ea9aa56c99"
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "lines": [
+        {
+          "text": "Je dégage le sol avant de commencer cette petite réparation.",
+          "alignment": "028fa211e9afa82c"
+        },
+        {
+          "text": "Je remesure la planche pour m’assurer qu’elle convient.",
+          "alignment": "70ba3b1b26160cc0"
+        },
+        {
+          "text": "Nous tenons les pièces à tour de rôle.",
+          "alignment": "17c41310b0cd1930"
+        },
+        {
+          "text": "Mon père vérifie que l’étagère est solidement fixée.",
+          "alignment": "98a93085fd3b7eff"
+        },
+        {
+          "text": "La nouvelle étagère est bien droite contre le mur.",
+          "alignment": "b516b126c1fbc311"
+        },
+        {
+          "text": "Je range les outils une fois le travail terminé.",
+          "alignment": "3b78130d3b1e352c"
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "lines": [
+        {
+          "text": "Je consulte le calendrier avant de planifier la semaine.",
+          "alignment": "ebcc656212278902"
+        },
+        {
+          "text": "Mon cours me laisse assez de temps pour m’exercer le soir.",
+          "alignment": "890cfb51e639e84d"
+        },
+        {
+          "text": "Je garde mon vendredi après-midi libre pour une promenade tranquille.",
+          "alignment": "623897ff2762a914"
+        },
+        {
+          "text": "Le samedi matin est un bon moment pour se reposer.",
+          "alignment": "743e8723a16fabec"
+        },
+        {
+          "text": "Le dimanche, je prépare mon sac pour la nouvelle semaine.",
+          "alignment": "61bdb52b85af86c1"
+        },
+        {
+          "text": "Une petite note m’aide à me souvenir de chaque projet.",
+          "alignment": "112d29a2d01468c9"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "lines": [
+        {
+          "text": "Ma mère me dit qui apparaît sur chaque photo.",
+          "alignment": "e88054f1133cc1e4"
+        },
+        {
+          "text": "Mes grands-parents sourient près du bébé dans l’album.",
+          "alignment": "6b75d4131ecf4254"
+        },
+        {
+          "text": "Ma tante se souvient de ce joyeux mariage familial.",
+          "alignment": "8626fffd3f5bfa04"
+        },
+        {
+          "text": "Mon cousin montre un visage familier près de la porte.",
+          "alignment": "c27264496855fcf7"
+        },
+        {
+          "text": "Nous partageons des souvenirs en tournant les pages de l’album.",
+          "alignment": "51c747d8cc8a81eb"
+        },
+        {
+          "text": "Je remets l’album sur l’étagère du salon.",
+          "alignment": "c5d42903cc95f8aa"
+        }
+      ]
+    },
+    {
+      "id": "theater",
+      "lines": [
+        {
+          "text": "Nous trouvons nos places avant le lever du rideau.",
+          "alignment": "e3c2ec078dd8725d"
+        },
+        {
+          "text": "L’acteur parle clairement au milieu de la scène.",
+          "alignment": "c3a765c6b1d18278"
+        },
+        {
+          "text": "Le public rit ensemble de cette plaisanterie ingénieuse.",
+          "alignment": "0cf633beaadd3031"
+        },
+        {
+          "text": "L’histoire captive tout le monde jusqu’à la fin.",
+          "alignment": "43391afc5535d567"
+        },
+        {
+          "text": "Les lumières s’éteignent lorsque la scène finale s’achève.",
+          "alignment": "fb1e47397710d6dd"
+        },
+        {
+          "text": "Nous applaudissons la troupe avant de quitter le théâtre.",
+          "alignment": "1826d1bca82d482b"
+        }
+      ]
+    }
+  ]
+}
