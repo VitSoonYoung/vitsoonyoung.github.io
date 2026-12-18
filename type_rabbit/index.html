@@ -1,47 +1,72 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/type_rabbit/">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Build typing speed and accuracy with short lessons in Type Rabbit.">
-  <meta name="theme-color" content="#322057">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Type Rabbit">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Type Rabbit</title>
-  <link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type Rabbit · Free 5-minute typing practice in five languages</title>
+<meta name="description" content="Practice typing in English, Korean, Vietnamese, Japanese or German with a five-minute timer, live accuracy, built-in keyboards and step-by-step typing guides.">
+<link rel="canonical" href="https://vitsoonyoung.github.io/type_rabbit/">
+<meta property="og:title" content="Type Rabbit · Five-minute typing practice">
+<meta property="og:description" content="Try a new keyboard in English, Korean, Vietnamese, Japanese or German. No sign-up needed.">
+<meta property="og:image" content="https://vitsoonyoung.github.io/type_rabbit/notebook.png">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="paper.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Type Rabbit","url":"https://vitsoonyoung.github.io/type_rabbit/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script src="engine.js" defer></script><script src="words.js" defer></script><script src="practice.js" defer></script>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
-</body>
-</html>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.2A9 9 0 0 1 9.7 3a9.1 9.1 0 1 0 11.1 11.2Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-4"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m-5 0 5-5"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+</defs></svg>
+<header><a class="logo" href="#practice"><img src="notebook.png" alt="" width="46" height="46">Type Rabbit</a>
+<nav><a href="#guides">Typing guides</a><a href="#faq">FAQ</a><button class="icon" id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button></nav></header>
+<main id="practice">
+<div class="intro">
+<h1>Type a little. <em>Learn a lot.<svg viewBox="0 0 270 19" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q108 -1 265 7Q122 6 70 16"/></svg></em></h1>
+<p>Pick a language for five minutes of typing practice.</p>
+<div class="languages" aria-label="Practice language" role="group">
+<button data-locale="en-US" aria-pressed="true"><span>🇺🇸</span>English</button>
+<button data-locale="ko-KR"><span>🇰🇷</span>Korean</button>
+<button data-locale="vi-VN"><span>🇻🇳</span>Vietnamese</button>
+<button data-locale="ja-JP"><span>🇯🇵</span>Japanese</button>
+<button data-locale="de-DE"><span>🇩🇪</span>German</button>
+</div></div>
+<section class="book" aria-label="Five-minute typing practice">
+<svg class="plane" viewBox="0 0 156 115" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="2.1" stroke-dasharray="5 7" d="M3 49C-4 92 64 102 57 75S16 108 93 55"/><path fill="var(--pale)" stroke-width="2.8" d="m68 27 77-20-23 59-17-21-12 9 1-18z"/><path stroke-width="2.4" d="m93 54 7-16 43-30-49 28m6 2 7 9"/></g></svg>
+<div class="sticker" aria-hidden="true"><img width="122" height="122" src="notebook.png" alt=""><svg viewBox="0 0 38 38"><path d="M6 18l13-13m-7 23 21-5M1 10l4-8"/></svg></div>
+<div class="bar">
+<strong class="time"><svg><use href="#timer"/></svg><span id="clock">5:00</span></strong>
+<div><strong id="speed">0</strong> WPM</div><div><strong id="accuracy">100%</strong> <span>accuracy</span></div>
+<div class="actions"><button class="icon" id="audio" aria-label="Mute sounds"><svg><use href="#sound"/></svg></button><button class="icon" id="reset" aria-label="Restart practice"><svg><use href="#restart"/></svg></button><button class="icon" id="toggle" aria-label="Pause practice"><svg><use href="#pause"/></svg></button></div>
+</div>
+<div class="meter"><div id="progress"></div></div>
+<div class="reading" id="reading" tabindex="0" role="group" aria-label="Type the highlighted word"><div id="words"></div><div id="message" role="status"></div></div>
+<div id="hints"><span id="hint">Start typing to begin</span><div id="candidates"></div></div>
+<div id="keys" aria-label="On-screen keyboard"></div>
+<noscript>Please turn on JavaScript to practice. The typing guides below work without it.</noscript>
+</section>
+<section id="guides" class="extra">
+<p class="tag">Field notes</p><h2>Typing guides</h2>
+<div class="notes">
+<a href="guides/korean.html"><i>한</i><span>Korean</span>How a few keys become a Hangul block</a>
+<a href="guides/vietnamese.html"><i>ế</i><span>Vietnamese</span>Getting tones right in Telex and VNI</a>
+<a href="guides/japanese.html"><i>つ</i><span>Japanese</span>Small kana, double consonants and conversion</a>
+<a href="guides/english.html"><i>th</i><span>English</span>How to stop stumbling over familiar words</a>
+<a href="guides/german.html"><i>ü</i><span>German</span>Finding umlauts and ß on a new keyboard</a>
+</div></section>
+<section id="faq" class="extra"><p class="tag">Good to know</p><h2>Frequently asked questions</h2>
+<details><summary>When does the five-minute timer start?</summary><p>Your first letter starts the timer. Type the marked word, then press Space. Use the pause button to take a break. Choosing any language starts a fresh round, even if you choose the same one again.</p></details>
+<details><summary>Do I need to install a different keyboard?</summary><p>No. Use the on-screen keys or your physical keyboard. For languages with two layouts, the selector beside the comma switches layouts. Hold a letter to find its available accents.</p></details>
+<details><summary>How are speed and accuracy measured?</summary><p>One standard word is five correctly typed characters. The speed shown is the number of these words per minute of active practice. Accuracy is the percentage of your typing attempts that were accepted. Backspace does not count as a mistake.</p></details>
+<details><summary>How do I get better at a new writing system?</summary><p>Start with accuracy. Say the next syllable quietly, find its keys, then type it as one motion. If you miss a combination, pause and repeat it slowly before trying a faster round.</p></details>
+<details><summary>Is Type Rabbit free to use?</summary><p>Yes. You can practice here without an account. Your session stays in this browser, and you can start another round whenever you like.</p></details></section>
+</main>
+<footer><b>Type Rabbit</b><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
+</body></html>

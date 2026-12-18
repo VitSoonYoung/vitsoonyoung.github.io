@@ -1,0 +1,613 @@
+(() => {
+  'use strict';
+
+  const byId = id => document.getElementById(id);
+  const ui = Object.fromEntries([
+    'reading', 'words', 'message', 'hint', 'candidates', 'keys', 'clock',
+    'speed', 'accuracy', 'progress', 'theme', 'audio', 'reset', 'toggle',
+  ].map(id => [id, byId(id)]));
+  const languages = [...document.querySelectorAll('[data-locale]')];
+  const duration = 5 * 60 * 1000;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const sounds = {
+    correct: new Audio('audio/CORRECT_INPUT.wav'),
+    wrong: new Audio('audio/WRONG_INPUT.wav'),
+    cleared: new Audio('audio/CLEAR_INPUT.wav'),
+  };
+  for (const sound of Object.values(sounds)) {
+    sound.preload = 'auto';
+    sound.volume = 0.35;
+  }
+
+  let locale = 'en-US';
+  let layout;
+  const layoutChoices = new Map();
+  let segmenter;
+  let prompts;
+  let courseWords;
+  let nextWord;
+  let index;
+  let entry;
+  let phase;
+  let activeTime;
+  let startedAt;
+  let clock;
+  let accepted;
+  let mistakes;
+  let completedCharacters;
+  let shifted;
+  let symbols;
+  let keyMenu;
+  let mistakeTimer;
+  let menuAnchor;
+  const keys = new Map();
+  const flights = new Set();
+  let muted = readPreference('rabbit-sound') === 'off';
+
+  function readPreference(name) {
+    try { return localStorage.getItem(name); } catch { return null; }
+  }
+
+  function savePreference(name, value) {
+    try { localStorage.setItem(name, value); } catch { /* Storage is optional. */ }
+  }
+
+  function setIcon(button, icon, label) {
+    button.querySelector('use').setAttribute('href', `#${icon}`);
+    button.setAttribute('aria-label', label);
+  }
+
+  function setTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    setIcon(ui.theme, dark ? 'sun' : 'moon', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  function updateSoundButton() {
+    setIcon(ui.audio, muted ? 'silent' : 'sound', muted ? 'Unmute sounds' : 'Mute sounds');
+  }
+
+  function play(name) {
+    if (muted) return;
+    const sound = sounds[name];
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+  }
+
+  function button(label, className) {
+    const result = document.createElement('button');
+    result.type = 'button';
+    result.className = className;
+    result.textContent = label;
+    return result;
+  }
+
+  function engine(action, value = '', target = prompts?.[index] ?? '') {
+    return JSON.parse(window.rabbitInput(action, value, target));
+  }
+
+  function characters(text) {
+    return segmenter ? [...segmenter.segment(text)].map(part => part.segment) : Array.from(text);
+  }
+
+  function extendPrompts() {
+    while (prompts.length < index + 31) {
+      prompts.push(courseWords[nextWord]);
+      nextWord = (nextWord + 1) % courseWords.length;
+    }
+  }
+
+  function enterLayout(id) {
+    layout = engine('init', locale, id ?? '');
+    layoutChoices.set(locale, layout.id);
+    shifted = symbols = false;
+    entry = engine('reset');
+    renderKeyboard();
+  }
+
+  function reset(language = locale, focus = true) {
+    clearInterval(clock);
+    clearTimeout(mistakeTimer);
+    clearFlights();
+    locale = language;
+    segmenter = typeof Intl.Segmenter === 'function'
+      ? new Intl.Segmenter(locale, { granularity: 'grapheme' })
+      : null;
+    index = activeTime = accepted = mistakes = completedCharacters = nextWord = 0;
+    courseWords = window.practiceWords[locale].join(' ').trim().split(/\s+/u);
+    prompts = [];
+    extendPrompts();
+    phase = 'ready';
+    startedAt = null;
+    ui.reading.classList.remove('is-mistake');
+    enterLayout(layoutChoices.get(locale));
+    for (const control of languages) {
+      control.setAttribute('aria-pressed', String(control.dataset.locale === locale));
+    }
+    ui.words.lang = locale;
+    ui.candidates.lang = locale;
+    renderPrompt();
+    updateStatus();
+    updateClock();
+    if (focus) focusPractice();
+  }
+
+  function elapsed() {
+    return activeTime + (startedAt === null ? 0 : performance.now() - startedAt);
+  }
+
+  function startClock() {
+    phase = 'running';
+    startedAt = performance.now();
+    clock = setInterval(updateClock, 120);
+    updateStatus();
+  }
+
+  function stopClock() {
+    activeTime = Math.min(duration, elapsed());
+    startedAt = null;
+    clearInterval(clock);
+  }
+
+  function updateClock() {
+    const time = Math.min(duration, elapsed());
+    const seconds = Math.ceil((duration - time) / 1000);
+    ui.clock.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    ui.progress.style.width = `${100 * time / duration}%`;
+    const correct = completedCharacters + matchedCharacters(entry);
+    ui.speed.textContent = time >= 1000 ? Math.round(correct * 12000 / time) : '0';
+    ui.accuracy.textContent = `${accepted + mistakes ? Math.round(accepted * 100 / (accepted + mistakes)) : 100}%`;
+    if (seconds === 0 && phase === 'running') {
+      stopClock();
+      phase = 'finished';
+      closeMenu();
+      clearFlights();
+      updateStatus();
+    }
+  }
+
+  function updateStatus() {
+    const paused = phase === 'paused';
+    const finished = phase === 'finished';
+    ui.reading.classList.toggle('is-paused', paused);
+    ui.reading.classList.toggle('is-finished', finished);
+    ui.keys.inert = ui.candidates.inert = paused || finished;
+    ui.toggle.disabled = phase === 'ready' || finished;
+    setIcon(ui.toggle, paused ? 'play' : 'pause', paused ? 'Resume practice' : 'Pause practice');
+    ui.hint.textContent = {
+      ready: 'Start typing to begin',
+      running: 'Press Space after each word',
+      paused: 'Practice paused',
+      finished: 'Five minutes complete',
+    }[phase];
+    ui.message.replaceChildren();
+    if (paused) ui.message.textContent = 'Paused';
+    if (finished) {
+      const summary = document.createElement('span');
+      summary.className = 'round-summary';
+      summary.textContent = `${ui.speed.textContent} WPM · ${ui.accuracy.textContent} accuracy`;
+      const restart = button('Practice again', 'round-restart');
+      restart.addEventListener('click', () => reset());
+      ui.message.append(summary, restart);
+    }
+  }
+
+  function togglePause() {
+    if (phase === 'running') {
+      if (elapsed() >= duration) {
+        updateClock();
+        return;
+      }
+      stopClock();
+      phase = 'paused';
+      closeMenu();
+      clearFlights();
+      updateClock();
+      updateStatus();
+    } else if (phase === 'paused') {
+      startClock();
+      focusPractice();
+    }
+  }
+
+  function matchedCharacters(input) {
+    const text = characters(input.text.slice(0, input.text.length - input.composing.length));
+    const goal = characters(prompts[index]);
+    return goal.filter((letter, i) => letter.normalize() === text[i]?.normalize()).length;
+  }
+
+  function renderPrompt() {
+    const list = document.createDocumentFragment();
+    const start = Math.max(0, index - 2);
+    const goal = characters(prompts[index]);
+    const committed = characters(entry.text.slice(0, entry.text.length - entry.composing.length));
+    const exactAt = (letter, i) => letter.normalize() === committed[i]?.normalize();
+    const next = goal.findIndex((letter, i) => !exactAt(letter, i));
+    for (let position = start; position < prompts.length; position++) {
+      const word = document.createElement('span');
+      word.className = 'prompt-word';
+      if (position === index) {
+        word.classList.add('is-current');
+        word.setAttribute('aria-current', 'true');
+        word.setAttribute('aria-label', prompts[position]);
+        for (const [i, letter] of goal.entries()) {
+          const span = document.createElement('span');
+          span.textContent = letter;
+          if (exactAt(letter, i)) span.className = 'is-typed';
+          if (i === next) span.classList.add('is-next');
+          span.setAttribute('aria-hidden', 'true');
+          word.append(span);
+        }
+        const pending = entry.composing || committed.filter((_, i) => !exactAt(goal[i] ?? '', i)).join('');
+        if (pending) {
+          const composition = document.createElement('small');
+          composition.className = 'is-composing';
+          composition.textContent = pending;
+          word.append(composition);
+        }
+      } else {
+        word.textContent = prompts[position];
+        if (position < index) word.classList.add('is-complete');
+      }
+      list.append(word, ' ');
+    }
+    ui.words.replaceChildren(list);
+    ui.words.scrollTop = 0;
+    const viewport = ui.words.getBoundingClientRect();
+    const current = ui.words.querySelector('.is-current').getBoundingClientRect();
+    if (current.bottom > viewport.bottom) ui.words.scrollTop = current.top - viewport.top;
+    ui.candidates.replaceChildren(...entry.candidates.map(value => {
+      const candidate = button(value, 'candidate');
+      candidate.addEventListener('click', () => {
+        processInput('choose', value, candidate);
+        focusPractice();
+      });
+      return candidate;
+    }));
+    ui.hint.hidden = entry.candidates.length > 0;
+  }
+
+  function clearFlights() {
+    for (const flight of flights) flight.cancel();
+    flights.clear();
+  }
+
+  function sendFlight(label, origin, destination) {
+    if (!label || !origin || !destination || reducedMotion.matches) return;
+    const glyph = document.createElement('span');
+    glyph.className = 'letter-flight';
+    glyph.textContent = label;
+    glyph.setAttribute('aria-hidden', 'true');
+    const x = origin.left + origin.width / 2;
+    const y = origin.top + origin.height / 2;
+    const dx = destination.left + destination.width / 2 - x;
+    const dy = destination.top + destination.height / 2 - y;
+    const style = getComputedStyle(ui.reading);
+    Object.assign(glyph.style, {
+      position: 'fixed', left: `${x}px`, top: `${y}px`, pointerEvents: 'none',
+      fontSize: '1.15rem', fontWeight: '700', color: style.color, zIndex: '3',
+    });
+    document.body.append(glyph);
+    const center = 'translate(-50%, -50%)';
+    const motion = glyph.animate([
+      { transform: `${center} scale(.72)`, opacity: .7 },
+      { transform: `${center} translate(${dx * .54}px, ${dy * .6 - 10}px)`, opacity: 1, offset: .55 },
+      { transform: `${center} translate(${dx}px, ${dy}px) scale(.95)`, opacity: 0 },
+    ], { duration: 270, easing: 'cubic-bezier(.215,.61,.355,1)' });
+    flights.add(motion);
+    const cleanup = () => { flights.delete(motion); glyph.remove(); };
+    motion.addEventListener('finish', cleanup);
+    motion.addEventListener('cancel', cleanup);
+  }
+
+  function showMistake() {
+    ui.reading.classList.remove('is-mistake');
+    clearTimeout(mistakeTimer);
+    if (!reducedMotion.matches) void ui.reading.offsetWidth;
+    ui.reading.classList.add('is-mistake');
+    mistakeTimer = setTimeout(() => ui.reading.classList.remove('is-mistake'), 260);
+    play('wrong');
+  }
+
+  function processInput(action, value = '', origin = null) {
+    if (phase === 'paused' || phase === 'finished') return;
+    if (phase === 'running' && elapsed() >= duration) {
+      updateClock();
+      return;
+    }
+    if (phase === 'ready') {
+      if (action !== 'key') return;
+      startClock();
+    }
+    if (action === 'commit' && !entry.text) return;
+    const from = origin?.getBoundingClientRect();
+    const previous = (ui.words.querySelector('.is-next') ??
+      ui.words.querySelector('.is-current'))?.getBoundingClientRect();
+    entry = engine(action, value);
+    if (action === 'back') {
+      play('cleared');
+    } else if (entry.mistake || (action === 'commit' && !entry.exact)) {
+      mistakes++;
+      showMistake();
+    } else {
+      accepted++;
+      play('correct');
+      if (action === 'commit') {
+        completedCharacters += characters(prompts[index]).length;
+        // Retain only the two words shown before the active prompt.
+        if (++index > 2) {
+          prompts.shift();
+          index--;
+        }
+        extendPrompts();
+        entry = engine('reset');
+      } else {
+        sendFlight(value, from, previous);
+      }
+    }
+    renderPrompt();
+    updateClock();
+  }
+
+  function closeMenu(restore = false) {
+    if (!keyMenu) return;
+    keyMenu.remove();
+    keyMenu = null;
+    menuAnchor.setAttribute('aria-expanded', 'false');
+    if (restore) menuAnchor.focus({ preventScroll: true });
+    menuAnchor = null;
+  }
+
+  function showMenu(anchor, options, choose) {
+    if (keyMenu && menuAnchor === anchor) {
+      closeMenu(true);
+      return;
+    }
+    closeMenu();
+    keyMenu = document.createElement('div');
+    keyMenu.className = 'key-menu';
+    keyMenu.setAttribute('role', 'group');
+    keyMenu.setAttribute('aria-label', anchor.getAttribute('aria-label'));
+    for (const [value, label] of options) {
+      const option = button(label, 'key-option');
+      option.addEventListener('click', () => {
+        choose(value, option);
+        closeMenu();
+        focusPractice();
+      });
+      keyMenu.append(option);
+    }
+    menuAnchor = anchor;
+    anchor.setAttribute('aria-expanded', 'true');
+    ui.keys.append(keyMenu);
+    const board = ui.keys.getBoundingClientRect();
+    const key = anchor.getBoundingClientRect();
+    const x = Math.min(Math.max(0, key.left - board.left), Math.max(0, board.width - keyMenu.offsetWidth));
+    keyMenu.style.left = `${x}px`;
+    keyMenu.style.bottom = `${board.bottom - key.top + 6}px`;
+    keyMenu.firstElementChild.focus({ preventScroll: true });
+  }
+
+  function insertKey(value, origin) {
+    processInput('key', value, origin);
+    if (shifted) {
+      shifted = false;
+      renderKeyboard();
+    }
+  }
+
+  function layoutKey(anchor) {
+    showMenu(anchor, layout.layouts, id => {
+      if (layout.id === id) return;
+      enterLayout(id);
+      renderPrompt();
+      updateClock();
+    });
+  }
+
+  function trackingKey(label, value, width = 1, options = {}) {
+    const { name = label, classes = '', alternates = [], use = insertKey } = options;
+    const key = button(label, `key ${classes}`.trim());
+    key.style.setProperty('--key-width', width);
+    key.dataset.key = value;
+    key.setAttribute('aria-label', name);
+    keys.set(value, key);
+    let longPress;
+    let menuOpened = false;
+    if (alternates.length > 0) {
+      key.setAttribute('aria-expanded', 'false');
+      const open = () => {
+        if (!key.isConnected) return;
+        menuOpened = true;
+        showMenu(key, alternates.map(alt => [alt, alt]), (alt, option) => insertKey(alt, option));
+      };
+      const cancel = () => clearTimeout(longPress);
+      key.addEventListener('pointerdown', () => {
+        menuOpened = false;
+        longPress = setTimeout(open, 440);
+      });
+      for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
+        key.addEventListener(event, cancel);
+      }
+      key.addEventListener('contextmenu', event => {
+        event.preventDefault();
+        cancel();
+        if (!menuOpened) open();
+      });
+      key.addEventListener('keydown', event => {
+        if (event.altKey && event.key === 'ArrowDown') {
+          event.preventDefault();
+          open();
+        }
+      });
+      for (const alt of alternates) {
+        if (!keys.has(alt)) keys.set(alt, key);
+      }
+    }
+    key.addEventListener('click', event => {
+      if (menuOpened && event.detail !== 0) return;
+      use(value, key);
+      if (!keyMenu && (event.detail !== 0 || !key.isConnected)) focusPractice();
+    });
+    return key;
+  }
+
+  function renderKeyboard() {
+    closeMenu();
+    keys.clear();
+    const rows = engine('rows', shifted ? '1' : '0', symbols ? '1' : '0');
+    const widest = Math.max(layout.id === 'kana' && !symbols ? 6 : 10,
+      ...rows.map((row, i) => row.length + (i === rows.length - 1 ? 2.8 : 0)));
+    const addRow = (children, width = widest) => {
+      const row = document.createElement('div');
+      row.className = 'key-row';
+      row.style.setProperty('--key-units', width);
+      row.append(...children);
+      return row;
+    };
+    const keyboard = rows.map((row, i) => {
+      const caps = row.map(([value, label, alternates]) => trackingKey(label, value, 1, { alternates }));
+      if (i === rows.length - 1) {
+        const shift = trackingKey('⇧', 'Shift', 1.4, {
+          name: 'Shift', classes: 'key-control', use: () => {
+            shifted = !shifted;
+            renderKeyboard();
+          },
+        });
+        shift.setAttribute('aria-pressed', String(shifted));
+        caps.unshift(shift);
+        caps.push(trackingKey('⌫', 'Backspace', 1.4, {
+          name: 'Backspace', classes: 'key-control', use: (_, origin) => processInput('back', '', origin),
+        }));
+      }
+      return addRow(caps);
+    });
+    const bottom = [trackingKey(symbols ? 'ABC' : '123', 'Symbols', 1.25, {
+      name: symbols ? 'Letters' : 'Symbols', classes: 'key-control', use: () => {
+        symbols = !symbols;
+        shifted = false;
+        renderKeyboard();
+      },
+    })];
+    const hasSelector = layout.layouts.length > 1;
+    if (hasSelector) {
+      const selected = layout.layouts.find(([id]) => id === layout.id);
+      const control = trackingKey(`${selected[1]} ▾`, 'Layout', 1.95, {
+        name: `Keyboard layout, ${selected[1]}`, classes: 'key-control key-layout', use: (_, anchor) => layoutKey(anchor),
+      });
+      control.setAttribute('aria-expanded', 'false');
+      bottom.push(control);
+    }
+    const comma = locale === 'ja-JP' ? '、' : ',';
+    const period = locale === 'ja-JP' ? '。' : '.';
+    bottom.push(trackingKey(comma, comma));
+    bottom.push(trackingKey('Space', ' ', hasSelector ? 2.75 : 4.7, {
+      use: (_, origin) => processInput('commit', '', origin),
+    }));
+    bottom.push(trackingKey(period, period));
+    bottom.push(trackingKey('Return', 'Enter', 2.05, {
+      classes: 'key-control key-accent', use: (_, origin) => processInput('commit', '', origin),
+    }));
+    keyboard.push(addRow(bottom, 10));
+    ui.keys.replaceChildren(...keyboard);
+  }
+
+  function flash(key) {
+    if (!key) return;
+    key.classList.add('is-pressed');
+    clearTimeout(key.flashTimer);
+    key.flashTimer = setTimeout(() => key.classList.remove('is-pressed'), 110);
+  }
+
+  const nativeInput = document.createElement('textarea');
+  nativeInput.inputMode = 'none';
+  nativeInput.autocomplete = 'off';
+  nativeInput.spellcheck = false;
+  nativeInput.tabIndex = -1;
+  nativeInput.setAttribute('aria-label', 'Type the highlighted word');
+  Object.assign(nativeInput.style, {
+    position: 'absolute', top: '0', left: '0', width: '1px', height: '1px',
+    margin: '0', padding: '0',
+    border: '0', opacity: '0', pointerEvents: 'none',
+  });
+  ui.reading.append(nativeInput);
+
+  function focusPractice() {
+    nativeInput.focus({ preventScroll: true });
+  }
+
+  function consumeNativeInput() {
+    const value = nativeInput.value;
+    nativeInput.value = '';
+    for (const letter of characters(value)) {
+      if (letter.trim()) processInput('key', letter);
+      else processInput('commit');
+    }
+  }
+
+  ui.reading.addEventListener('focus', focusPractice);
+  ui.reading.addEventListener('click', event => {
+    if (!event.target.closest('button')) focusPractice();
+  });
+  nativeInput.addEventListener('input', event => {
+    if (!event.isComposing && event.inputType !== 'insertFromPaste') consumeNativeInput();
+  });
+  nativeInput.addEventListener('compositionend', consumeNativeInput);
+  nativeInput.addEventListener('paste', event => event.preventDefault());
+  nativeInput.addEventListener('drop', event => event.preventDefault());
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && keyMenu) {
+      closeMenu(true);
+      return;
+    }
+    if (keyMenu || phase === 'paused' || phase === 'finished' || event.isComposing ||
+        (event.ctrlKey && !event.getModifierState('AltGraph')) || event.metaKey ||
+        (event.altKey && !event.getModifierState('AltGraph'))) return;
+    const target = event.target;
+    const surface = ui.reading.getBoundingClientRect();
+    if (surface.bottom < 0 || surface.top > innerHeight) return;
+    if (target !== nativeInput && (target.matches('input, textarea, select, [contenteditable]') ||
+        (target.closest('button, a, summary') && ['Enter', ' '].includes(event.key)))) return;
+    if (target !== document.body && target !== nativeInput && !target.closest('.book, .languages')) return;
+    const action = event.key === 'Backspace' ? 'back' : [' ', 'Enter'].includes(event.key) ? 'commit' : 'key';
+    if (action === 'key' && characters(event.key).length !== 1) return;
+    event.preventDefault();
+    const punctuation = locale === 'ja-JP' ? { ',': '、', '.': '。' } : {};
+    const physical = punctuation[event.key] ?? event.key;
+    const value = action === 'key' ? window.rabbitInput('physical', physical, '') : event.key;
+    const key = keys.get(value) ?? keys.get(value.toLowerCase()) ?? keys.get(value.toUpperCase());
+    flash(key);
+    processInput(action, value, key);
+  });
+
+  document.addEventListener('pointerdown', event => {
+    if (keyMenu && !keyMenu.contains(event.target) && !menuAnchor.contains(event.target)) closeMenu();
+  });
+  for (const control of languages) {
+    control.addEventListener('click', () => reset(control.dataset.locale));
+  }
+  ui.reset.addEventListener('click', () => reset());
+  ui.toggle.addEventListener('click', togglePause);
+  ui.audio.addEventListener('click', () => {
+    muted = !muted;
+    savePreference('rabbit-sound', muted ? 'off' : 'on');
+    if (muted) for (const sound of Object.values(sounds)) sound.pause();
+    updateSoundButton();
+    focusPractice();
+  });
+  ui.theme.addEventListener('click', () => {
+    const dark = !document.documentElement.classList.contains('dark');
+    setTheme(dark);
+    savePreference('rabbit-theme', dark ? 'dark' : 'light');
+    focusPractice();
+  });
+  setTheme(readPreference('rabbit-theme') === 'dark');
+  updateSoundButton();
+  if (typeof window.rabbitInput === 'function' && window.practiceWords?.['en-US']?.length) {
+    const linkLocale = new URLSearchParams(location.search).get('lang');
+    reset(languages.some(control => control.dataset.locale === linkLocale) &&
+      window.practiceWords[linkLocale]?.length ? linkLocale : 'en-US', false);
+  } else {
+    ui.message.textContent = 'Practice could not load. Reload the page to try again.';
+  }
+})();
