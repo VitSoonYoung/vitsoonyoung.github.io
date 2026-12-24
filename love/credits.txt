@@ -1,0 +1,26 @@
+THIRD WHEEL
+Three.js — see THREE-LICENSE.txt
+Barlow Condensed and DM Sans — see BARLOW-LICENSE.txt and DMSANS-LICENSE.txt
+
+Poly Haven, CC0 1.0 / https://polyhaven.com/license
+• https://polyhaven.com/a/emmarentia — 1K HDR lighting and resized display panorama
+• https://polyhaven.com/a/forrest_ground_01 — forest floor albedo
+• https://polyhaven.com/a/gravel_ground_01 — gravel colour and tangent-space normal
+• https://polyhaven.com/a/leafy_grass — verge colour
+• https://polyhaven.com/a/tree_small_02 — simplified trunk and two Blender Cycles canopy bakes
+• https://polyhaven.com/a/shrub_02 — simplified mesh, cutout texture
+• https://polyhaven.com/a/grass_medium_01 — low-detail grass clump, cutout texture
+Ground textures recompressed, foliage textures resized and converted to WebP.
+• https://polyhaven.com/a/rock_moss_set_01 — simplified bank rocks
+• https://polyhaven.com/a/fern_02 — reduced fern mesh
+• https://polyhaven.com/a/flower_gazania — reduced ground cover mesh
+• https://polyhaven.com/a/painted_wooden_bench — bench and resized albedo
+• https://polyhaven.com/a/street_lamp_01 — lamp with simplified geometry and custom glass
+
+Characters
+MakeHuman Community and MPFB2. Adapted body meshes, skin, hair and fitted clothing from CC0 assets.
+https://static.makehumancommunity.org/about/license.html
+https://static.makehumancommunity.org/assets/assetpacks.html
+Running shoes 01 by punkduck, CC BY 3.0. Mesh adapted to our rig, textures resized and converted to WebP.
+https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
+https://creativecommons.org/licenses/by/3.0/
